@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friends — G.O.A.T Packages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{background:#000;color:#e8e4dc;font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:1.7;overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+:root{
+  --white:#ffffff;--cream:#e8e4dc;--cream-dim:rgba(232,228,220,0.5);
+  --black:#000000;--surface:#111111;
+  --border:rgba(255,255,255,0.08);--border-strong:rgba(255,255,255,0.15);
+  --gold:#c8a97e;--serif:'Playfair Display',Georgia,serif;
+}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:80px;background:transparent;border-bottom:none;}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo img{height:52px;width:auto;object-fit:contain;}
+.nav-logo-text{font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:0.05em;color:var(--white);}
+.nav-back{background:none;border:1px solid var(--border-strong);color:var(--cream);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;padding:9px 20px;transition:background 0.2s,color 0.2s;}
+.nav-back:hover{background:var(--white);color:var(--black);}
+.nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
+.nav-book:hover{opacity:0.85;}
+.hero-path{position:fixed;top:96px;left:48px;z-index:150;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,0.95);transition:background 0.35s,padding 0.35s,border-radius 0.35s,box-shadow 0.35s;}
+.hero-path a{color:rgba(232,228,220,0.55);transition:color 0.2s;}
+.hero-path a:hover{color:var(--white);}
+.hero-path .sep{color:var(--gold);margin:0 10px;}
+.hero-path .cur{color:var(--white);}
+.hero-path.scrolled{background:rgba(0,0,0,0.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:7px 16px 7px 12px;border-radius:3px;text-shadow:none;box-shadow:0 2px 16px rgba(0,0,0,0.4);}
+.hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
+.hero-bg{position:absolute;inset:0;background:url('morro-dois-irmaos-grupo.jpeg') center/cover no-repeat;}
+.hero-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.4) 55%,rgba(0,0,0,0.1) 100%);}
+.hero-content{position:relative;z-index:2;}
+.hero-label{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.hero-title{font-family:var(--serif);font-size:clamp(42px,7vw,80px);font-weight:400;color:var(--white);line-height:1.05;margin-bottom:16px;}
+.hero-sub{font-size:13px;letter-spacing:0.08em;color:var(--cream-dim);max-width:520px;line-height:1.8;}
+.section{max-width:1160px;margin:0 auto;padding:80px 48px;}
+.section-label{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.section-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:48px;line-height:1.1;}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.feature-card{background:#000;padding:40px 36px;}
+.feature-tag{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.feature-title{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--white);margin-bottom:20px;line-height:1.2;}
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.feature-list li{font-size:13px;color:var(--cream-dim);line-height:1.7;display:flex;align-items:flex-start;gap:10px;}
+.feature-list li::before{content:'◈';color:var(--gold);font-size:10px;flex-shrink:0;margin-top:5px;}
+.feat-full{grid-column:1/-1;}
+.feat-img{width:100%;height:320px;object-fit:cover;display:block;}
+.count-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:0;}
+.count-item{background:#000;padding:40px 32px;text-align:center;}
+.count-number{font-family:var(--serif);font-size:52px;color:var(--gold);line-height:1;}
+.count-label{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--cream-dim);margin-top:10px;}
+.price-block{max-width:1160px;margin:0 auto;padding:0 48px 80px;}
+.price-inner{border:1px solid rgba(200,169,126,0.35);padding:48px 44px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+.price-tag{font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.price-title{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:400;color:var(--white);margin-bottom:16px;line-height:1.1;}
+.price-desc{font-size:13px;color:var(--cream-dim);line-height:1.8;}
+.price-amount{font-family:var(--serif);font-size:clamp(48px,6vw,72px);font-weight:400;color:var(--white);line-height:1;}
+.price-currency{font-size:14px;font-weight:400;color:rgba(255,255,255,0.4);letter-spacing:0.1em;margin-left:4px;}
+.price-per{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cream-dim);margin-top:6px;}
+.price-nights{font-size:13px;letter-spacing:0.08em;color:var(--gold);margin-top:4px;}
+.price-notice{font-size:11px;color:var(--gold);border:1px solid rgba(200,169,126,0.35);padding:10px 14px;margin-top:20px;line-height:1.6;}
+.price-btn{display:inline-block;background:var(--gold);color:var(--black);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;padding:16px 44px;border:none;cursor:pointer;transition:opacity 0.2s;margin-top:28px;}
+.price-btn:hover{opacity:0.85;}
+.price-express{margin-top:24px;padding-top:20px;border-top:1px solid var(--border);}
+.price-express-title{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:12px;}
+.price-express-box{border:1px solid var(--border-strong);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.price-express-name{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cream-dim);font-weight:600;}
+.price-express-dur{font-size:13px;color:rgba(255,255,255,0.7);letter-spacing:0.06em;margin-top:2px;}
+.price-express-amount{font-size:16px;font-weight:600;color:var(--white);flex-shrink:0;}
+.price-express-btn{display:inline-block;background:rgba(255,255,255,0.85);color:var(--black);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:600;padding:8px 20px;border:none;cursor:pointer;transition:opacity 0.2s;margin-top:10px;}
+.cta-bar{background:var(--surface);border-top:1px solid var(--border);padding:56px 48px;text-align:center;}
+.cta-bar h2{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:400;color:var(--white);margin-bottom:8px;}
+.cta-bar p{font-size:13px;color:var(--cream-dim);margin-bottom:32px;}
+.cta-btn{display:inline-block;background:var(--gold);color:var(--black);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;padding:16px 44px;border:none;cursor:pointer;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+body{background:linear-gradient(160deg,#000000 0%,#000d05 35%,#001209 65%,#000704 100%);background-attachment:fixed;}
+:root{--surface:transparent;}
+nav{background:rgba(6,12,24,0.20) !important;}
+.feature-card{background:transparent !important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+.count-item{background:transparent !important;backdrop-filter:blur(8px);}
+.hero-bg{-webkit-mask-image:linear-gradient(to top,transparent 0%,black 65%);mask-image:linear-gradient(to top,transparent 0%,black 65%);}
+.hero-dim{background:linear-gradient(to top,transparent 0%,rgba(0,0,0,0.28) 30%,rgba(0,0,0,0.16) 60%,rgba(0,0,0,0.06) 100%) !important;}
+.price-inner{background:rgba(200,169,126,0.02);backdrop-filter:blur(10px);}
+@media(max-width:768px){
+  nav{padding:0 16px !important;gap:10px;}
+  .nav-logo-text{display:none !important;}
+  .hero-path{display:none !important;}
+  .hero{padding:0 20px 48px;height:55vh;}
+  .section{padding:56px 20px;}
+  .feature-grid{grid-template-columns:1fr;}
+  .feat-full{grid-column:1;}
+  .count-row{grid-template-columns:1fr;}
+  .price-inner{grid-template-columns:1fr;padding:32px 24px;}
+  .price-block{padding:0 20px 56px;}
+  .cta-bar{padding:48px 20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="G.O.A.T Packages">
+    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+  </a>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <button class="nav-back" onclick="window.location.href='index.html'">← Back</button>
+    <button class="nav-book" onclick="window.location.href='index.html#contato'">Book Now</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dim"></div>
+  <div class="hero-path">
+    <a href="index.html">Home</a>
+    <span class="sep">/</span>
+    <span class="cur">Friends</span>
+  </div>
+  <div class="hero-content">
+    <p class="hero-label">G.O.A.T Packages · Rio de Janeiro</p>
+    <h1 class="hero-title">Friends</h1>
+    <p class="hero-sub">The best trips happen with the right people. Rio, done together — from a shared residence to nights you'll still talk about years from now.</p>
+  </div>
+</div>
+
+<!-- RESIDENCE -->
+<div class="section">
+  <p class="section-label">Plus Edition · Where You Stay</p>
+  <h2 class="section-title">An exclusive residence<br>for the whole group.</h2>
+  <div class="feature-grid">
+    <div class="feature-card feat-full">
+      <img class="feat-img" src="residencia-plus.png" alt="Residence">
+    </div>
+    <div class="feature-card">
+      <p class="feature-tag">Residence · Santa Teresa</p>
+      <h3 class="feature-title">22 Private Suites. One Central Pool.</h3>
+      <ul class="feature-list">
+        <li>Exclusive accommodation in Santa Teresa, Historic District of Rio de Janeiro</li>
+        <li>22 private suites — everyone stays together, everyone has their own space</li>
+        <li>On-site security and bar service available 24 hours a day</li>
+        <li>Daily brunch during your stay</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <p class="feature-tag">Included Daily</p>
+      <h3 class="feature-title">Caipirinha Open Bar</h3>
+      <ul class="feature-list">
+        <li>3-hour open bar service every evening, Thursday to Sunday</li>
+        <li>From 6pm to 9pm — the perfect pre-game before the night begins</li>
+        <li>Your crew, your pool, your bar. This is where the memories start.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- PARTIES -->
+<div class="section" style="padding-top:0;">
+  <p class="section-label">Plus Edition · Nights Out</p>
+  <h2 class="section-title">Parties that move<br>with the whole group.</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <p class="feature-tag">VIP Access</p>
+      <h3 class="feature-title">Lapa — Skip the Line</h3>
+      <ul class="feature-list">
+        <li>VIP access to Lapa with priority entry at 4 nightclubs</li>
+        <li>GOAT Pass Wristband — no queues, no waiting, straight in</li>
+        <li>Rio's most iconic nightlife district, curated for your group</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <p class="feature-tag">On the Water</p>
+      <h3 class="feature-title">Boat Party</h3>
+      <ul class="feature-list">
+        <li>Exclusive nautical experience — DJ, open bar, Rio's skyline at sunset</li>
+        <li>Transfer to and from the marina included</li>
+        <li>One of the most iconic GOAT experiences — better with your crew</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <p class="feature-tag">Underground</p>
+      <h3 class="feature-title">Local Experience VIP Party</h3>
+      <ul class="feature-list">
+        <li>Reserved table with bottles included</li>
+        <li>An authentic Rio nightlife experience away from the tourist circuit</li>
+        <li>Your group, treated like locals — because that's how we operate</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <p class="feature-tag">Sunset</p>
+      <h3 class="feature-title">Techno Sunset + Club</h3>
+      <ul class="feature-list">
+        <li>Sunset techno event hosted inside the package residence</li>
+        <li>Followed by continued access to the club at Barra da Tijuca</li>
+        <li>The kind of session that gets better the bigger the group</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITIES -->
+<div class="section" style="padding-top:0;">
+  <p class="section-label">Plus Edition · During the Day</p>
+  <h2 class="section-title">Rio's best landmarks,<br>guided and stress-free.</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <p class="feature-tag">Sightseeing</p>
+      <h3 class="feature-title">Cristo Redentor & Sugarloaf</h3>
+      <ul class="feature-list">
+        <li>Guided visit to Christ the Redeemer and Sugarloaf Mountain</li>
+        <li>Certified bilingual guide accompanying the group at all times</li>
+        <li>City tour with stops across Rio's most iconic neighbourhoods</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <p class="feature-tag">Nature</p>
+      <h3 class="feature-title">Morro Dois Irmãos Hike</h3>
+      <ul class="feature-list">
+        <li>Group hike on Morro Dois Irmãos with an accredited professional guide</li>
+        <li>One of the best views in Rio — worth every step</li>
+        <li>Comfortable pacing, full safety support for the whole group</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <p class="feature-tag">Sport</p>
+      <h3 class="feature-title">Football Match</h3>
+      <ul class="feature-list">
+        <li>Ticket to a live football match at an official Rio stadium</li>
+        <li>Experience the passion of Brazilian football with your crew</li>
+        <li>Transfer included — arrive together, leave together</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <p class="feature-tag">Logistics</p>
+      <h3 class="feature-title">Bilingual Transfer — All Included</h3>
+      <ul class="feature-list">
+        <li>Bilingual and trusted transfer at every event and outing</li>
+        <li>Airport arrival and departure transfers included</li>
+        <li>No logistics headaches — your group moves together, always</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="count-row" style="max-width:1160px;margin:0 auto 80px;">
+  <div class="count-item">
+    <p class="count-number">22</p>
+    <p class="count-label">Private Suites</p>
+  </div>
+  <div class="count-item">
+    <p class="count-number">4+</p>
+    <p class="count-label">Parties Included</p>
+  </div>
+  <div class="count-item">
+    <p class="count-number">7</p>
+    <p class="count-label">Nights in Rio</p>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="price-block">
+  <div class="price-inner">
+    <div>
+      <p class="price-tag">Plus Edition · Full Week</p>
+      <h2 class="price-title">Everything included.<br>One price per person.</h2>
+      <p class="price-desc">Residence, parties, activities, guided tours, hikes, football, bilingual transfer and airport transfers — all locked in. Your group just shows up.</p>
+      <p class="price-notice">⚠ The activation of this package is subject to a minimum confirmation of 14 registered participants.</p>
+      <div class="price-express">
+        <p class="price-express-title">Also available · shorter stay</p>
+        <div class="price-express-box">
+          <div>
+            <p class="price-express-name">Plus Express</p>
+            <p class="price-express-dur">4 Days / 3 Nights</p>
+          </div>
+          <span class="price-express-amount">$520 <span style="font-size:9px;font-weight:400;color:var(--cream-dim);">USD</span></span>
+        </div>
+        <button class="price-express-btn" onclick="window.location.href='index.html#contato'">Book Now</button>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <p style="font-size:13px;color:var(--cream-dim);letter-spacing:0.06em;margin-bottom:6px;"><s>$1,000 USD</s></p>
+      <div>
+        <span class="price-amount">$890</span><span class="price-currency">USD</span>
+      </div>
+      <p class="price-per">per person</p>
+      <p class="price-nights">· 7 nights</p>
+      <button class="price-btn" onclick="window.location.href='index.html#contato'">Book Now</button>
+    </div>
+  </div>
+</div>
+
+<div class="cta-bar">
+  <h2>Your crew deserves Rio at its best.</h2>
+  <p>Lock in spots for your group and let GOAT handle the rest.</p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">View All Packages</button>
+</div>
+
+<script>
+(function(){var p=document.querySelector('.hero-path');if(!p)return;window.addEventListener('scroll',function(){p.classList.toggle('scrolled',window.scrollY>80);},{passive:true});})();
+</script>
+</body>
+</html>

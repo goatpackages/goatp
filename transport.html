@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transport — G.O.A.T Packages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{background:#000;color:#e8e4dc;font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:1.7;overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+:root{
+  --white:#ffffff;--cream:#e8e4dc;--cream-dim:rgba(232,228,220,0.5);
+  --black:#000000;--surface:#111111;
+  --border:rgba(255,255,255,0.08);--border-strong:rgba(255,255,255,0.15);
+  --gold:#c8a97e;--serif:'Playfair Display',Georgia,serif;
+}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:80px;background:transparent;border-bottom:none;}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo img{height:52px;width:auto;object-fit:contain;}
+.nav-logo-text{font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:0.05em;color:var(--white);}
+.nav-back{background:none;border:1px solid var(--border-strong);color:var(--cream);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;padding:9px 20px;transition:background 0.2s,color 0.2s,border-color 0.2s;}
+.nav-back:hover{background:var(--white);color:var(--black);border-color:var(--white);}
+.nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
+.nav-book:hover{opacity:0.85;}
+
+.hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
+.hero-bg{position:absolute;inset:0;background:url('transfer-van.jpg') center/cover no-repeat;}
+.hero-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.35) 60%,rgba(0,0,0,0.2) 100%);}
+.hero-content{position:relative;z-index:2;}
+.hero-label{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.hero-title{font-family:var(--serif);font-size:clamp(42px,7vw,80px);font-weight:400;color:var(--white);line-height:1.05;margin-bottom:16px;}
+.hero-sub{font-size:13px;letter-spacing:0.08em;color:var(--cream-dim);max-width:520px;line-height:1.8;}
+
+.section{max-width:1160px;margin:0 auto;padding:80px 48px;}
+.section-label{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.section-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:48px;line-height:1.1;}
+
+.list{display:flex;flex-direction:column;gap:1px;background:var(--border);}
+.list-item{background:#000;display:flex;align-items:center;gap:32px;padding:32px 36px;transition:background 0.2s;}
+.list-item:hover{background:#0d0d0d;}
+.list-icon{flex-shrink:0;width:52px;height:52px;border:1px solid rgba(200,169,126,0.3);display:flex;align-items:center;justify-content:center;color:var(--gold);}
+.list-icon svg{width:26px;height:26px;}
+.list-body{flex:1;}
+.list-tag{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.list-title{font-size:17px;font-weight:500;color:var(--white);letter-spacing:0.04em;margin-bottom:6px;}
+.list-desc{font-size:13px;color:var(--cream-dim);line-height:1.8;}
+.fleet-list{margin-top:12px;padding-left:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;}
+.fleet-list li{font-size:12px;color:var(--cream-dim);letter-spacing:0.06em;padding-left:14px;position:relative;}
+.fleet-list li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:11px;}
+.list-badge{flex-shrink:0;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid rgba(200,169,126,0.4);color:var(--gold);padding:6px 14px;}
+
+.fleet-section{background:#0a0a0a;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:72px 0;}
+.fleet-section-inner{max-width:1060px;margin:0 auto;}
+.fleet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px;}
+.fleet-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px;}
+.fleet-card{background:transparent;border:none;display:flex;flex-direction:column;}
+.fleet-card-img{width:100%;aspect-ratio:16/9;background:#1c1c1c;position:relative;overflow:hidden;flex-shrink:0;border-radius:12px;}
+.fleet-card-img img{width:100%;height:100%;object-fit:contain;padding:24px;display:block;}
+.fleet-card-badge{position:absolute;top:14px;left:14px;z-index:4;background:rgba(255,255,255,0.12);backdrop-filter:blur(6px);color:rgba(255,255,255,0.85);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;padding:5px 10px;border-radius:4px;}
+.fleet-card-body{padding:20px 2px 28px;}
+.fleet-card-type{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:8px;}
+.fleet-card-name{font-family:var(--serif);font-size:26px;font-weight:400;color:var(--white);margin-bottom:12px;letter-spacing:0.01em;}
+.fleet-card-services{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.7;margin-bottom:10px;}
+.fleet-card-specs{font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:16px;}
+.fleet-card-divider{height:1px;background:rgba(255,255,255,0.08);margin-bottom:16px;}
+.fleet-card-footer{display:flex;align-items:center;justify-content:space-between;}
+.fleet-card-price{font-size:16px;color:var(--white);font-weight:400;}
+.fleet-card-cta{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.45);cursor:pointer;transition:color 0.2s;}
+.fleet-card-cta:hover{color:var(--gold);}
+.fleet-card-tag{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.fleet-card-cap{font-size:12px;color:var(--cream-dim);letter-spacing:0.05em;}
+.fleet-slide-wrap{width:100%;height:100%;}
+.fleet-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:24px;opacity:0;transition:opacity 0.7s ease;}
+.fleet-slide.active{opacity:1;}
+.fleet-slide-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2;}
+.fleet-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.4);cursor:pointer;transition:background 0.3s;}
+.fleet-dot.active{background:var(--gold);}
+.fleet-group-label{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin:32px 0 14px;border-bottom:1px solid var(--border);padding-bottom:10px;}
+
+.note-bar{background:var(--surface);border:1px solid rgba(200,169,126,0.2);padding:24px 36px;display:flex;align-items:center;gap:20px;margin-top:48px;}
+.note-bar svg{width:22px;height:22px;flex-shrink:0;color:var(--gold);}
+.note-bar p{font-size:13px;color:var(--white);font-weight:500;letter-spacing:0.06em;line-height:1.6;text-transform:uppercase;}
+
+.cta-bar{background:var(--surface);border-top:1px solid var(--border);padding:56px 48px;text-align:center;}
+.cta-bar h2{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:400;color:var(--white);margin-bottom:8px;}
+.cta-bar p{font-size:13px;color:var(--cream-dim);margin-bottom:32px;}
+.cta-btn{display:inline-block;background:var(--gold);color:var(--black);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;padding:16px 44px;border:none;cursor:pointer;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .hero{padding:0 20px 48px;height:55vh;}
+  .section{padding:56px 20px;}
+  .list-item{flex-wrap:wrap;gap:20px;padding:24px 20px;}
+  .list-badge{display:none;}
+  .cta-bar{padding:48px 20px;}
+  .note-bar{padding:20px;}
+  .fleet-section{padding:56px 20px;}
+  .fleet-grid{grid-template-columns:1fr 1fr;}
+  .fleet-section-inner{padding:0 4px;}
+}
+@media(max-width:500px){
+  .fleet-grid,.fleet-grid-2{grid-template-columns:1fr;gap:32px;}
+  .fleet-card-name{font-size:22px;}
+  .nav-logo-text{display:none;}
+}
+
+/* ─── GLASS THEME OVERRIDE ─── */
+body {
+  background: linear-gradient(160deg, #000000 0%, #000d05 35%, #001209 65%, #000704 100%);
+  background-attachment: fixed;
+}
+:root {
+  --surface: transparent;
+  --surface-2: transparent;
+  --cream-dim: rgba(232, 228, 220, 0.72);
+}
+nav { background: transparent !important; border-bottom: none !important; }
+.card, .exp-card, .service-card, .party-card,
+.list-item, .detail-body, .info-item {
+  background: transparent !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.card:hover, .exp-card:hover, .service-card:hover, .party-card:hover,
+.list-item:hover, .detail-body:hover, .info-item:hover {
+  background: transparent !important;
+}
+.cta-bar {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.book-bar {
+  background: transparent !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.fleet-section {
+  background: transparent !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.pass-banner {
+  background: rgba(200, 169, 126, 0.02) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-bg {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,0.1) 5%, rgba(0,0,0,0.5) 12%, rgba(0,0,0,0.85) 22%, black 32%) !important;
+  mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,0.1) 5%, rgba(0,0,0,0.5) 12%, rgba(0,0,0,0.85) 22%, black 32%) !important;
+}
+.hero-dim {
+  background: linear-gradient(to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 20%,
+    rgba(0, 0, 0, 0.40) 50%,
+    rgba(0, 0, 0, 0.10) 100%
+  ) !important;
+}
+
+.hero-path{position:fixed;top:96px;left:48px;z-index:150;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,0.95);transition:background 0.35s,padding 0.35s,border-radius 0.35s,box-shadow 0.35s;}
+.hero-path a{color:rgba(232,228,220,0.55);transition:color 0.2s;}
+.hero-path a:hover{color:var(--white);}
+.hero-path .sep{color:var(--gold);margin:0 10px;}
+.hero-path .cur{color:var(--white);}
+.hero-path.scrolled{background:rgba(0,0,0,0.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:7px 16px 7px 12px;border-radius:3px;text-shadow:none;box-shadow:0 2px 16px rgba(0,0,0,0.4);}
+.hero-path.scrolled a{color:rgba(232,228,220,0.75);}
+.hero-path.scrolled .cur{color:var(--white);}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  .nav-logo-text { display: none !important; }
+  nav { padding: 0 16px !important; gap: 10px; }
+  .hero-path { display: none !important; }
+
+  /* grids */
+  .info-strip { grid-template-columns: 1fr 1fr !important; }
+  .exp-grid, .party-grid { grid-template-columns: 1fr !important; }
+  .fleet-grid, .fleet-grid-2 { grid-template-columns: 1fr !important; }
+
+  /* padding interno */
+  .info-item { padding: 18px 14px !important; font-size: 13px; }
+  .info-label { font-size: 8px !important; }
+  .info-value { font-size: 15px !important; }
+  .detail-body { padding: 32px 20px !important; }
+  .list-item { padding: 24px 20px !important; gap: 16px !important; }
+  .exp-body, .party-body { padding: 20px 16px 24px !important; }
+  .fleet-section-inner { padding: 0 20px !important; }
+  .section { padding: 48px 20px !important; }
+  .hero { padding: 0 20px 48px !important; }
+}
+
+/* ─── CUSTOMIZE YOUR EXPERIENCE ─── */
+.customize-section{border-top:1px solid rgba(255,255,255,0.12);border-bottom:1px solid rgba(255,255,255,0.12);padding:80px 48px;}
+.customize-wrap{max-width:1160px;margin:0 auto;}
+.customize-eyebrow{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.customize-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:48px;line-height:1.1;}
+.customize-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.customize-panel{border:1px solid rgba(255,255,255,0.18) !important;padding:36px 32px;background:rgba(255,255,255,0.04) !important;backdrop-filter:blur(8px);}
+.customize-panel-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.customize-panel-title{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--white);margin-bottom:24px;line-height:1.2;}
+.customize-list{list-style:none;}
+.customize-item{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.22);position:relative;font-size:13px;color:rgba(232,228,220,0.85);background:linear-gradient(to top,rgba(255,255,255,0.055) 0%,transparent 65%);}
+.customize-item:last-child{border-bottom:none;padding-bottom:0;}
+.customize-mark{flex-shrink:0;margin-left:12px;}
+.customize-check{color:var(--gold);font-size:14px;}
+.customize-plus{color:rgba(232,228,220,0.4);font-size:20px;font-weight:300;line-height:1;}
+@media(max-width:768px){
+  .customize-section{padding:56px 20px;}
+  .customize-grid{grid-template-columns:1fr;}
+  .customize-panel{padding:28px 20px !important;}
+}
+
+/* Expandable customize items */
+.customize-expandable{flex-direction:column;align-items:stretch;cursor:pointer;}
+.customize-item-top{display:flex;align-items:center;justify-content:space-between;width:100%;cursor:pointer;}
+.customize-toggle{background:none;border:none;cursor:pointer;font-family:inherit;padding:0;line-height:1;transition:transform 0.25s,color 0.25s;flex-shrink:0;}
+.customize-toggle.check-toggle{color:var(--gold);font-size:15px;}
+.customize-toggle.plus-toggle{color:rgba(232,228,220,0.4);font-size:22px;font-weight:300;}
+.customize-toggle.open{transform:rotate(45deg);}
+.customize-toggle.check-toggle.open{transform:scale(1.3);color:#e5c97e;}
+.customize-item-desc{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease;font-size:11.5px;color:rgba(232,228,220,0.55);line-height:1.75;padding-right:36px;}
+.customize-item-desc.open{max-height:120px;padding-top:9px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="G.O.A.T Packages">
+    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+  </a>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <button class="nav-back" onclick="window.location.href='index.html'">← Back</button>
+    <button class="nav-book" onclick="window.location.href='index.html#contato'">Book Now</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dim"></div>
+  <div class="hero-path">
+    <a href="index.html">Home</a>
+    <span class="sep">/</span>
+    <span class="cur">Transport</span>
+  </div>
+  <div class="hero-content">
+    <p class="hero-label">G.O.A.T Packages · Rio de Janeiro</p>
+    <h1 class="hero-title">Transport</h1>
+    <p class="hero-sub">Private transfers and transport from the moment you land to the moment you leave — seamless, safe and on time.</p>
+  </div>
+</div>
+
+<!-- FLEET -->
+<div class="fleet-section" id="frota">
+  <div class="fleet-section-inner">
+    <p class="section-label">Nossa Frota · Our Fleet</p>
+    <h2 class="section-title" style="margin-bottom:0;">Private vehicles, always black.</h2>
+
+    <!-- Carros de passeio -->
+    <p class="fleet-group-label">Carros de Passeio · Private Cars</p>
+    <div class="fleet-grid-2">
+
+      <div class="fleet-card">
+        <div class="fleet-card-img" id="corolla-slide">
+          <span class="fleet-card-badge">Sedan</span>
+          <img src="fleet-corolla.png" alt="Toyota Corolla" class="fleet-slide active">
+          <img src="fleet-corolla2.png" alt="Toyota Corolla 2" class="fleet-slide">
+          <div class="fleet-slide-dots">
+            <span class="fleet-dot active"></span>
+            <span class="fleet-dot"></span>
+          </div>
+        </div>
+        <div class="fleet-card-body">
+          <p class="fleet-card-type">Car</p>
+          <p class="fleet-card-name">Toyota Corolla</p>
+          <p class="fleet-card-services">Airport Transfer · Disposal 5h · Disposal 10h · Intercity Transfer</p>
+          <p class="fleet-card-specs">2 passengers · 2 luggage</p>
+          <div class="fleet-card-divider"></div>
+          <div class="fleet-card-footer">
+            <span class="fleet-card-price">From R$ 300</span>
+            <a href="corolla.html" class="fleet-card-cta">View Vehicle</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fleet-card">
+        <div class="fleet-card-img" id="outlander-slide">
+          <span class="fleet-card-badge">SUV</span>
+          <img src="fleet-outlander.png" alt="Mitsubishi Outlander" class="fleet-slide active">
+          <img src="fleet-outlander2.png" alt="Mitsubishi Outlander 2" class="fleet-slide">
+          <div class="fleet-slide-dots">
+            <span class="fleet-dot active"></span>
+            <span class="fleet-dot"></span>
+          </div>
+        </div>
+        <div class="fleet-card-body">
+          <p class="fleet-card-type">SUV</p>
+          <p class="fleet-card-name">Mitsubishi Outlander</p>
+          <p class="fleet-card-services">Airport Transfer · Disposal 5h · Disposal 10h · Intercity Transfer</p>
+          <p class="fleet-card-specs">3 passengers · 2 luggage</p>
+          <div class="fleet-card-divider"></div>
+          <div class="fleet-card-footer">
+            <span class="fleet-card-price">From R$ 500</span>
+            <a href="outlander.html" class="fleet-card-cta">View Vehicle</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end fleet-grid-2 -->
+
+    <!-- Vans coletivas -->
+    <p class="fleet-group-label" style="margin-top:40px;">Vans · Transporte Coletivo</p>
+    <div class="fleet-grid">
+
+      <div class="fleet-card">
+        <div class="fleet-card-img">
+          <span class="fleet-card-badge">Van</span>
+          <img src="fleet-master.png" alt="Renault Master" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:24px;">
+        </div>
+        <div class="fleet-card-body">
+          <p class="fleet-card-type">Van</p>
+          <p class="fleet-card-name">Renault Master</p>
+          <p class="fleet-card-services">Airport Transfer · Disposal 6h · Disposal 10h · Events</p>
+          <p class="fleet-card-specs">14 passengers · 6 luggage</p>
+          <div class="fleet-card-divider"></div>
+          <div class="fleet-card-footer">
+            <span class="fleet-card-price">From R$ 850</span>
+            <a href="master.html" class="fleet-card-cta">View Vehicle</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fleet-card">
+        <div class="fleet-card-img">
+          <span class="fleet-card-badge">Van</span>
+          <img src="fleet-sprinter.png" alt="Mercedes Sprinter" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:24px;">
+        </div>
+        <div class="fleet-card-body">
+          <p class="fleet-card-type">Van</p>
+          <p class="fleet-card-name">Mercedes Sprinter</p>
+          <p class="fleet-card-services">Airport Transfer · Disposal 6h · Disposal 10h · Events</p>
+          <p class="fleet-card-specs">19 passengers · 8 luggage</p>
+          <div class="fleet-card-divider"></div>
+          <div class="fleet-card-footer">
+            <span class="fleet-card-price">From R$ 1.000</span>
+            <a href="sprinter.html" class="fleet-card-cta">View Vehicle</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">Getting around Rio</p>
+  <h2 class="section-title">Private Transportation</h2>
+
+  <div class="list">
+    <div class="list-item">
+      <div class="list-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+      </div>
+      <div class="list-body">
+        <p class="list-tag">Included · All Packages</p>
+        <p class="list-title">Airport Arrival Transfer</p>
+        <p class="list-desc">Private van pickup from Galeão or Santos Dumont airport directly to your accommodation. Our team will be waiting for you with a sign on arrival.</p>
+      </div>
+      <span class="list-badge">Included</span>
+    </div>
+    <div class="list-item">
+      <div class="list-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+      </div>
+      <div class="list-body">
+        <p class="list-tag">Included · All Packages</p>
+        <p class="list-title">Airport Departure Transfer</p>
+        <p class="list-desc">Private transport from your accommodation back to the airport at the end of your stay. We handle the logistics so you can enjoy every last minute.</p>
+      </div>
+      <span class="list-badge">Included</span>
+    </div>
+    <div class="list-item">
+      <div class="list-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M5 20h14a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0014.586 3H5a2 2 0 00-2 2v13a2 2 0 002 2z"/></svg>
+      </div>
+      <div class="list-body">
+        <p class="list-tag">All Packages</p>
+        <p class="list-title">Event & Activity Transfers</p>
+        <p class="list-desc">Private transport to and from all scheduled activities — parties, tours, football matches, boat trips and more. No Uber, no stress, just show up.</p>
+      </div>
+      <span class="list-badge">Included</span>
+    </div>
+    <div class="list-item">
+      <div class="list-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h11M9 21V3m12 8l-4-4m4 4l-4 4"/></svg>
+      </div>
+      <div class="list-body">
+        <p class="list-tag">Premium</p>
+        <p class="list-title">Private Van Fleet</p>
+        <p class="list-desc">Air-conditioned private vans for groups of all sizes. Comfortable, punctual and driven by our trusted local partners who know the city inside out.</p>
+      </div>
+      <span class="list-badge">Premium</span>
+    </div>
+    <div class="list-item">
+      <div class="list-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z"/></svg>
+      </div>
+      <div class="list-body">
+        <p class="list-tag">Diamond Edition</p>
+        <p class="list-title">Helicopter Transfers</p>
+        <p class="list-desc">For Diamond guests, helicopter transfers are available for the ultimate Rio experience — see the city from above and arrive in style.</p>
+      </div>
+      <span class="list-badge">Diamond</span>
+    </div>
+  </div>
+
+  <div class="note-bar">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+    <p>Airport arrival and departure transfers are included in all packages.</p>
+  </div>
+</div>
+
+
+<div class="customize-section">
+<div class="customize-wrap">
+  <p class="customize-eyebrow">Customize Your Experience</p>
+  <h2 class="customize-title">Included and available on request</h2>
+  <div class="customize-grid">
+    <div class="customize-panel">
+      <p class="customize-panel-label">Included</p>
+      <h3 class="customize-panel-title">Everything essential</h3>
+      <ul class="customize-list">
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private vehicle with professional driver</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Door-to-door service</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Bottled water on board</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Garrafas de água gelada disponíveis durante todo o transfer ou diária.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Flight and schedule monitoring</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</div>
+        </li>
+      </ul>
+    </div>
+    <div class="customize-panel">
+      <p class="customize-panel-label">By Request</p>
+      <h3 class="customize-panel-title">Make it personal</h3>
+      <ul class="customize-list">
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Child safety seat</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Cadeira de segurança certificada instalada e pronta para o seu transfer. Informe idade e peso da criança ao reservar.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Multi-stop custom itinerary</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Crie um roteiro completo com múltiplas paradas pelo Rio — guiado pelo GOAT, dirigido conforme sua programação.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Airport meet and greet service</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Representante GOAT recebe seu grupo nos chegadas, auxilia com bagagens e acompanha até o veículo.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Van or premium vehicle upgrade</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Upgrade para um veículo maior ou premium — mais conforto, espaço para bagagem ou maior capacidade para grupos.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Night transfers</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Transfers após as 22h disponíveis mediante solicitação. Taxa noturna aplicável — confirme no momento da reserva.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="cta-bar">
+  <h2>Transport taken care of.</h2>
+  <p>Focus on the experience — we handle every journey from start to finish.</p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">View Packages</button>
+</div>
+
+<script>
+function initSlide(id){
+  var slides = document.querySelectorAll('#'+id+' .fleet-slide');
+  var dots = document.querySelectorAll('#'+id+' .fleet-dot');
+  var cur = 0;
+  function goTo(n){
+    slides[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = n % slides.length;
+    slides[cur].classList.add('active');
+    dots[cur].classList.add('active');
+  }
+  dots.forEach(function(d,i){ d.addEventListener('click', function(){ goTo(i); }); });
+  setInterval(function(){ goTo(cur+1); }, 3000);
+}
+initSlide('outlander-slide');
+initSlide('corolla-slide');
+(function(){var p=document.querySelector(".hero-path");if(!p)return;window.addEventListener("scroll",function(){p.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+
+<script>
+function toggleCustomize(top){
+  var btn=top.querySelector('.customize-toggle');
+  var item=top.closest('.customize-expandable');
+  var desc=item.querySelector('.customize-item-desc');
+  var open=desc.classList.contains('open');
+  var section=top.closest('.customize-section');
+  section.querySelectorAll('.customize-expandable').forEach(function(el){
+    el.querySelector('.customize-item-desc').classList.remove('open');
+    el.querySelector('.customize-toggle').classList.remove('open');
+  });
+  if(!open){desc.classList.add('open');btn.classList.add('open');}
+}
+</script>
+</body>
+</html>

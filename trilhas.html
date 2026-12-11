@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trilhas — G.O.A.T Packages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{background:#000;color:#e8e4dc;font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:1.7;overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+:root{
+  --white:#ffffff;--cream:#e8e4dc;--cream-dim:rgba(232,228,220,0.5);
+  --black:#000000;--surface:#111111;
+  --border:rgba(255,255,255,0.08);--border-strong:rgba(255,255,255,0.15);
+  --gold:#c8a97e;--serif:'Playfair Display',Georgia,serif;
+}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:80px;background:transparent;border-bottom:none;}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo img{height:52px;width:auto;object-fit:contain;}
+.nav-logo-text{font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:0.05em;color:var(--white);}
+.nav-back{background:none;border:1px solid var(--border-strong);color:var(--cream);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;padding:9px 20px;transition:background 0.2s,color 0.2s;}
+.nav-back:hover{background:var(--white);color:var(--black);}
+.nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
+.nav-book:hover{opacity:0.85;}
+
+.hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
+.hero-bg{position:absolute;inset:0;background:url('morro-dois-irmaos.jpg') center/cover no-repeat;}
+.hero-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.3) 60%,rgba(0,0,0,0.15) 100%);}
+.hero-content{position:relative;z-index:2;}
+.hero-label{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.hero-title{font-family:var(--serif);font-size:clamp(42px,7vw,80px);font-weight:400;color:var(--white);line-height:1.05;margin-bottom:16px;}
+.hero-sub{font-size:13px;letter-spacing:0.08em;color:var(--cream-dim);max-width:520px;line-height:1.8;}
+
+.section{max-width:1160px;margin:0 auto;padding:80px 48px;}
+.section-label{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.section-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:48px;line-height:1.1;}
+
+.exp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);}
+.exp-card{background:#000;overflow:hidden;display:flex;flex-direction:column;}
+.exp-card.wide{grid-column:span 2;}
+.exp-img-wrap{overflow:hidden;}
+.exp-img{width:100%;height:260px;object-fit:cover;transition:transform 0.5s ease;}
+.exp-card.wide .exp-img{height:340px;}
+a.exp-card:hover .exp-img{transform:scale(1.04);}
+.exp-body{padding:28px 24px 32px;flex:1;}
+.exp-tag{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.exp-title{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--white);margin-bottom:8px;line-height:1.2;}
+.exp-desc{font-size:13px;color:var(--cream-dim);line-height:1.8;}
+.exp-badge{display:inline-block;margin-top:14px;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid rgba(200,169,126,0.35);color:var(--gold);padding:5px 12px;}
+
+.cta-bar{background:var(--surface);border-top:1px solid var(--border);padding:56px 48px;text-align:center;}
+.cta-bar h2{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:400;color:var(--white);margin-bottom:8px;}
+.cta-bar p{font-size:13px;color:var(--cream-dim);margin-bottom:32px;}
+.cta-btn{display:inline-block;background:var(--gold);color:var(--black);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;padding:16px 44px;border:none;cursor:pointer;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+
+@media(max-width:900px){
+  .exp-grid{grid-template-columns:1fr 1fr;}
+  .exp-card.wide{grid-column:span 2;}
+}
+@media(max-width:640px){
+  .exp-grid{grid-template-columns:1fr;}
+  .exp-card.wide{grid-column:span 1;}
+}
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .hero{padding:0 20px 48px;height:55vh;}
+  .section{padding:56px 20px;}
+  .cta-bar{padding:48px 20px;}
+}
+.hero-path{position:fixed;top:96px;left:48px;z-index:150;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,0.95);transition:background 0.35s,padding 0.35s,border-radius 0.35s,box-shadow 0.35s;}
+.hero-path a{color:rgba(232,228,220,0.55);transition:color 0.2s;}
+.hero-path a:hover{color:var(--white);}
+.hero-path .sep{color:var(--gold);margin:0 10px;}
+.hero-path .cur{color:var(--white);}
+.hero-path.scrolled{background:rgba(0,0,0,0.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:7px 16px 7px 12px;border-radius:3px;text-shadow:none;box-shadow:0 2px 16px rgba(0,0,0,0.4);}
+.hero-path.scrolled a{color:rgba(232,228,220,0.75);}
+.hero-path.scrolled .cur{color:var(--white);}
+@media(max-width:768px){.hero-path{top:88px;left:20px;font-size:10px;}}
+
+/* ─── GLASS THEME OVERRIDE ─── */
+body {
+  background: linear-gradient(160deg, #000000 0%, #000d05 35%, #001209 65%, #000704 100%);
+  background-attachment: fixed;
+}
+:root {
+  --surface: transparent;
+  --surface-2: transparent;
+  --cream-dim: rgba(232, 228, 220, 0.72);
+}
+nav { background: transparent !important; border-bottom: none !important; }
+.card, .exp-card, .service-card, .party-card,
+.list-item, .detail-body, .info-item {
+  background: transparent !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.card:hover, .exp-card:hover, .service-card:hover, .party-card:hover,
+.list-item:hover, .detail-body:hover, .info-item:hover {
+  background: transparent !important;
+}
+.cta-bar {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.book-bar {
+  background: transparent !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.fleet-section {
+  background: transparent !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.pass-banner {
+  background: rgba(200, 169, 126, 0.02) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-bg {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 65%) !important;
+  mask-image: linear-gradient(to top, transparent 0%, black 65%) !important;
+}
+.hero-dim {
+  background: linear-gradient(to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.28) 30%,
+    rgba(0, 0, 0, 0.16) 60%,
+    rgba(0, 0, 0, 0.06) 100%
+  ) !important;
+}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  .nav-logo-text { display: none !important; }
+  nav { padding: 0 16px !important; gap: 10px; }
+  .hero-path { display: none !important; }
+
+  /* grids */
+  .info-strip { grid-template-columns: 1fr 1fr !important; }
+  .exp-grid, .party-grid { grid-template-columns: 1fr !important; }
+  .fleet-grid, .fleet-grid-2 { grid-template-columns: 1fr !important; }
+
+  /* padding interno */
+  .info-item { padding: 18px 14px !important; font-size: 13px; }
+  .info-label { font-size: 8px !important; }
+  .info-value { font-size: 15px !important; }
+  .detail-body { padding: 32px 20px !important; }
+  .list-item { padding: 24px 20px !important; gap: 16px !important; }
+  .exp-body, .party-body { padding: 20px 16px 24px !important; }
+  .fleet-section-inner { padding: 0 20px !important; }
+  .section { padding: 48px 20px !important; }
+  .hero { padding: 0 20px 48px !important; }
+}
+
+/* ─── CUSTOMIZE YOUR EXPERIENCE ─── */
+.customize-wrap{padding:80px 48px;max-width:1160px;margin:0 auto;}
+.customize-eyebrow{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.customize-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:48px;line-height:1.1;}
+.customize-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.customize-panel{border:1px solid var(--border);padding:36px 32px;}
+.customize-panel-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.customize-panel-title{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--white);margin-bottom:24px;line-height:1.2;}
+.customize-list{list-style:none;}
+.customize-item{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.22);position:relative;font-size:13px;color:rgba(232,228,220,0.85);background:linear-gradient(to top,rgba(255,255,255,0.055) 0%,transparent 65%);}
+.customize-item:last-child{border-bottom:none;padding-bottom:0;}
+.customize-mark{flex-shrink:0;margin-left:12px;}
+.customize-check{color:var(--gold);font-size:14px;}
+.customize-plus{color:rgba(232,228,220,0.4);font-size:20px;font-weight:300;line-height:1;}
+@media(max-width:768px){
+  .customize-wrap{padding:56px 20px;}
+  .customize-grid{grid-template-columns:1fr;}
+  .customize-panel{padding:28px 20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="G.O.A.T Packages">
+    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+  </a>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <button class="nav-back" onclick="window.location.href='experiences.html'">← Experiences</button>
+    <button class="nav-book" onclick="window.location.href='index.html#contato'">Book Now</button>
+  </div>
+</nav>
+
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dim"></div>
+  <div class="hero-path">
+    <a href="index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="experiences.html">Experiences</a>
+    <span class="sep">/</span>
+    <span class="cur">Trails & Waterfalls</span>
+  </div>
+  <div class="hero-content">
+    <p class="hero-label">G.O.A.T Packages · Trails & Waterfalls</p>
+    <h1 class="hero-title">Trails & Waterfalls</h1>
+    <p class="hero-sub">Rio's most breathtaking hikes — expert guide and transfer arranged for every trail booking.</p>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">Nature & Adventure</p>
+  <h2 class="section-title">Choose Your Trail</h2>
+
+  <div class="exp-grid">
+    <a href="morro-dois-irmaos.html" class="exp-card wide" style="cursor:pointer;">
+      <div class="exp-img-wrap">
+        <img class="exp-img" src="morro-dois-irmaos-cropped.png" alt="Morro Dois Irmãos" style="object-fit:contain;background:#000;height:480px;">
+      </div>
+      <div class="exp-body">
+        <p class="exp-tag">Popular Trail</p>
+        <h3 class="exp-title">Morro Dois Irmãos</h3>
+        <p class="exp-desc">Starting from Vidigal favela, this 2-hour hike rewards you with one of Rio's most iconic views — Ipanema, Leblon and Lagoa framed between two peaks.</p>
+        <span class="exp-badge">Guide · Transfer · Hydration Included</span>
+      </div>
+    </a>
+    <a href="pedra-da-gavea.html" class="exp-card" style="cursor:pointer;">
+      <div class="exp-img-wrap">
+        <img class="exp-img" src="pedra-da-gavea.png" alt="Pedra da Gávea">
+      </div>
+      <div class="exp-body">
+        <p class="exp-tag">Featured Hike</p>
+        <h3 class="exp-title">Pedra da Gávea</h3>
+        <p class="exp-desc">Rio's most legendary trail. A challenging 4-hour ascent through Atlantic Forest leads to a granite summit with 360° views over the city, the beaches and the ocean. One of the most dramatic lookouts in South America.</p>
+        <span class="exp-badge">Guide · Transfer · Hydration Included</span>
+      </div>
+    </a>
+    <a href="pedra-bonita.html" class="exp-card" style="cursor:pointer;">
+      <div class="exp-img-wrap">
+        <img class="exp-img" src="https://images.unsplash.com/photo-1700705301308-819eef556667?w=800&q=80" alt="Pedra Bonita">
+      </div>
+      <div class="exp-body">
+        <p class="exp-tag">Scenic Trail</p>
+        <h3 class="exp-title">Pedra Bonita</h3>
+        <p class="exp-desc">A 1-hour trail through the Tijuca Forest opening onto a wide granite viewpoint with panoramic views of the sea, São Conrado and the mountains. One of Rio's most accessible and rewarding hikes.</p>
+        <span class="exp-badge">Guide · Transfer · Hydration Included</span>
+      </div>
+    </a>
+    <a href="pedra-do-telegrafo.html" class="exp-card" style="cursor:pointer;">
+      <div class="exp-img-wrap">
+        <img class="exp-img" src="pedra-do-telegrafo-clifftop.png" alt="Pedra do Telégrafo">
+      </div>
+      <div class="exp-body">
+        <p class="exp-tag">Adventure Trail</p>
+        <h3 class="exp-title">Pedra do Telégrafo</h3>
+        <p class="exp-desc">Famous for its dramatic cliff edge overlooking the ocean, the Pedra do Telégrafo trail winds through the Guaratiba Forest to a breathtaking rock formation with views all the way to Angra dos Reis.</p>
+        <span class="exp-badge">Guide · Transfer · Hydration Included</span>
+      </div>
+    </a>
+    <a href="trilha-corcovado.html" class="exp-card" style="cursor:pointer;">
+      <div class="exp-img-wrap">
+        <img class="exp-img" src="corcovado-hiker.png" alt="Hike to Cristo Redentor" style="object-fit:fill;">
+      </div>
+      <div class="exp-body">
+        <p class="exp-tag">Adventure Option</p>
+        <h3 class="exp-title">Hike to the Top</h3>
+        <p class="exp-desc">7 km through the Tijuca Forest to the base of Cristo Redentor — earn the view the hard way, with a local guide leading every step of the ascent.</p>
+        <span class="exp-badge">Guide · Transfer · Hydration Included</span>
+        <p style="margin-top:12px;font-size:13px;color:#c8a97e;font-family:'Playfair Display',Georgia,serif;">R$ 900 <span style="font-size:11px;color:rgba(232,228,220,0.72);font-family:'Inter',sans-serif;">per person</span></p>
+      </div>
+    </a>
+    <a href="trilha-urca.html" class="exp-card" style="cursor:pointer;">
+      <div class="exp-img-wrap">
+        <img class="exp-img" src="granito-escalada.png" alt="Urca Trail + Cable Car">
+      </div>
+      <div class="exp-body">
+        <p class="exp-tag">Active Option</p>
+        <h3 class="exp-title">Urca Trail</h3>
+        <p class="exp-desc">Hike through the Atlantic Forest to Morro da Urca, then take the cable car to the summit of Pão de Açúcar — the best of both worlds, with a local guide all the way.</p>
+        <span class="exp-badge">Guide · Transfer · Hydration Included</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+<div class="cta-bar">
+  <h2>Ready to hit the trails?</h2>
+  <p>All hikes include expert guide and private transfer. Contact us to book.</p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">View Packages</button>
+</div>
+
+<script>
+(function(){var p=document.querySelector('.hero-path');if(!p)return;window.addEventListener('scroll',function(){p.classList.toggle('scrolled',window.scrollY>80);},{passive:true});})();
+</script>
+</body>
+</html>

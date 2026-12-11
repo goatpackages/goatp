@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morro Dois Irmãos — G.O.A.T Packages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{background:#000;color:#e8e4dc;font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:1.7;overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+:root{
+  --white:#ffffff;--cream:#e8e4dc;--cream-dim:rgba(232,228,220,0.5);
+  --black:#000000;--surface:#111111;
+  --border:rgba(255,255,255,0.08);--border-strong:rgba(255,255,255,0.15);
+  --gold:#c8a97e;--serif:'Playfair Display',Georgia,serif;
+}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:80px;background:transparent;border-bottom:none;}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo img{height:52px;width:auto;object-fit:contain;}
+.nav-logo-text{font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:0.05em;color:var(--white);}
+.nav-back{background:none;border:1px solid var(--border-strong);color:var(--cream);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;padding:9px 20px;transition:background 0.2s,color 0.2s;}
+.nav-back:hover{background:var(--white);color:var(--black);}
+.nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
+.nav-book:hover{opacity:0.85;}
+
+.hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
+.hero-bg{position:absolute;inset:0;background:url('morro-dois-irmaos-central.png') center/cover no-repeat;}
+.hero-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.3) 60%,rgba(0,0,0,0.15) 100%);}
+.hero-content{position:relative;z-index:2;}
+.hero-label{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.hero-title{font-family:var(--serif);font-size:clamp(42px,7vw,80px);font-weight:400;color:var(--white);line-height:1.05;margin-bottom:16px;}
+.hero-sub{font-size:13px;letter-spacing:0.08em;color:var(--cream-dim);max-width:520px;line-height:1.8;}
+
+.section{max-width:1160px;margin:0 auto;padding:80px 48px;}
+.section-label{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.section-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:48px;line-height:1.1;}
+
+.detail-block{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-bottom:1px;}
+.detail-block.single{grid-template-columns:1fr;}
+.detail-img-wrap{overflow:hidden;}
+.detail-img{width:100%;height:460px;object-fit:cover;}
+
+.detail-body{background:#000;padding:48px 44px;display:flex;flex-direction:column;justify-content:center;}
+.detail-tag{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.detail-title{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:400;color:var(--white);margin-bottom:16px;line-height:1.15;}
+.detail-desc{font-size:13px;color:var(--cream-dim);line-height:1.9;}
+.detail-badge{display:inline-block;margin-top:20px;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid rgba(200,169,126,0.35);color:var(--gold);padding:5px 12px;}
+
+.info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:0;grid-auto-rows:auto;}
+.info-item{background:#000;padding:28px 32px;}
+.info-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.info-value{font-family:var(--serif);font-size:18px;color:var(--white);}
+
+.cta-bar{background:var(--surface);border-top:1px solid var(--border);padding:56px 48px;text-align:center;}
+.cta-bar h2{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:400;color:var(--white);margin-bottom:8px;}
+.cta-bar p{font-size:13px;color:var(--cream-dim);margin-bottom:32px;}
+.cta-btn{display:inline-block;background:var(--gold);color:var(--black);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;padding:16px 44px;border:none;cursor:pointer;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .hero{padding:0 20px 48px;height:55vh;}
+  .section{padding:56px 20px;}
+  .detail-block{grid-template-columns:1fr;}
+  .detail-img{height:280px;}
+  .info-strip{grid-template-columns:1fr;}
+  .cta-bar{padding:48px 20px;}
+}
+.hero-path{position:fixed;top:96px;left:48px;z-index:150;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,0.95);transition:background 0.35s,padding 0.35s,border-radius 0.35s,box-shadow 0.35s;}
+.hero-path a{color:rgba(232,228,220,0.55);transition:color 0.2s;}
+.hero-path a:hover{color:var(--white);}
+.hero-path .sep{color:var(--gold);margin:0 10px;}
+.hero-path .cur{color:var(--white);}
+.hero-path.scrolled{background:rgba(0,0,0,0.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:7px 16px 7px 12px;border-radius:3px;text-shadow:none;box-shadow:0 2px 16px rgba(0,0,0,0.4);}
+.hero-path.scrolled a{color:rgba(232,228,220,0.75);}
+.hero-path.scrolled .cur{color:var(--white);}
+@media(max-width:768px){.hero-path{top:88px;left:20px;font-size:10px;background:rgba(0,0,0,0.82)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px 14px!important;border-radius:3px;text-shadow:none!important;} .hero-path a{color:rgba(232,228,220,0.9)!important;}}
+
+/* ─── GLASS THEME OVERRIDE ─── */
+body {
+  background: linear-gradient(160deg, #000000 0%, #000d05 35%, #001209 65%, #000704 100%);
+  background-attachment: fixed;
+}
+:root {
+  --surface: transparent;
+  --surface-2: transparent;
+  --cream-dim: rgba(232, 228, 220, 0.72);
+}
+nav { background: transparent !important; border-bottom: none !important; }
+.card, .exp-card, .service-card, .party-card,
+.list-item, .detail-body, .info-item {
+  background: transparent !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.card:hover, .exp-card:hover, .service-card:hover, .party-card:hover,
+.list-item:hover, .detail-body:hover, .info-item:hover {
+  background: transparent !important;
+}
+.cta-bar {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.book-bar {
+  background: transparent !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.fleet-section {
+  background: transparent !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.pass-banner {
+  background: rgba(200, 169, 126, 0.02) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-bg {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 65%) !important;
+  mask-image: linear-gradient(to top, transparent 0%, black 65%) !important;
+}
+.hero-dim {
+  background: linear-gradient(to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.28) 30%,
+    rgba(0, 0, 0, 0.16) 60%,
+    rgba(0, 0, 0, 0.06) 100%
+  ) !important;
+}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  .nav-logo-text { display: none !important; }
+  nav { padding: 0 16px !important; gap: 10px; }
+  .hero-path { display: none !important; }
+
+  /* grids */
+  .info-strip { grid-template-columns: 1fr 1fr !important; }
+  .exp-grid, .party-grid { grid-template-columns: 1fr !important; }
+  .fleet-grid, .fleet-grid-2 { grid-template-columns: 1fr !important; }
+
+  /* padding interno */
+  .info-item { padding: 18px 14px !important; font-size: 13px; }
+  .info-label { font-size: 8px !important; }
+  .info-value { font-size: 15px !important; }
+  .detail-body { padding: 32px 20px !important; }
+  .list-item { padding: 24px 20px !important; gap: 16px !important; }
+  .exp-body, .party-body { padding: 20px 16px 24px !important; }
+  .fleet-section-inner { padding: 0 20px !important; }
+  .section { padding: 48px 20px !important; }
+  .hero { padding: 0 20px 48px !important; }
+}
+
+/* ─── CUSTOMIZE YOUR EXPERIENCE ─── */
+.customize-section{border-top:1px solid rgba(255,255,255,0.12);border-bottom:1px solid rgba(255,255,255,0.12);padding:80px 48px;}
+.customize-wrap{max-width:1160px;margin:0 auto;}
+.customize-eyebrow{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.customize-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:48px;line-height:1.1;}
+.customize-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.customize-panel{border:1px solid rgba(255,255,255,0.18) !important;padding:36px 32px;background:rgba(255,255,255,0.04) !important;backdrop-filter:blur(8px);}
+.customize-panel-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.customize-panel-title{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--white);margin-bottom:24px;line-height:1.2;}
+.customize-list{list-style:none;}
+.customize-item{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.22);position:relative;font-size:13px;color:rgba(232,228,220,0.85);background:linear-gradient(to top,rgba(255,255,255,0.055) 0%,transparent 65%);}
+.customize-item:last-child{border-bottom:none;padding-bottom:0;}
+.customize-mark{flex-shrink:0;margin-left:12px;}
+.customize-check{color:var(--gold);font-size:14px;}
+.customize-plus{color:rgba(232,228,220,0.4);font-size:20px;font-weight:300;line-height:1;}
+@media(max-width:768px){
+  .customize-section{padding:56px 20px;}
+  .customize-grid{grid-template-columns:1fr;}
+  .customize-panel{padding:28px 20px !important;}
+}
+
+/* Expandable customize items */
+.customize-expandable{flex-direction:column;align-items:stretch;cursor:pointer;}
+.customize-item-top{display:flex;align-items:center;justify-content:space-between;width:100%;cursor:pointer;}
+.customize-toggle{background:none;border:none;cursor:pointer;font-family:inherit;padding:0;line-height:1;transition:transform 0.25s,color 0.25s;flex-shrink:0;}
+.customize-toggle.check-toggle{color:var(--gold);font-size:15px;}
+.customize-toggle.plus-toggle{color:rgba(232,228,220,0.4);font-size:22px;font-weight:300;}
+.customize-toggle.open{transform:rotate(45deg);}
+.customize-toggle.check-toggle.open{transform:scale(1.3);color:#e5c97e;}
+.customize-item-desc{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease;font-size:11.5px;color:rgba(232,228,220,0.55);line-height:1.75;padding-right:36px;}
+.customize-item-desc.open{max-height:120px;padding-top:9px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="G.O.A.T Packages">
+    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+  </a>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <button class="nav-back" onclick="window.location.href='trilhas.html'">← Trails & Waterfalls</button>
+    <button class="nav-book" onclick="window.location.href='index.html#contato'">Book Now</button>
+  </div>
+</nav>
+
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dim"></div>
+  <div class="hero-path">
+    <a href="index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="experiences.html">Experiences</a>
+    <span class="sep">/</span>
+    <a href="trilhas.html">Trails & Waterfalls</a>
+    <span class="sep">/</span>
+    <span class="cur">Morro Dois Irmãos</span>
+  </div>
+  <div class="hero-content">
+    <p class="hero-label">G.O.A.T Packages · Nature & Adventure</p>
+    <h1 class="hero-title">Morro Dois Irmãos</h1>
+    <p class="hero-sub">Ipanema, Leblon and Lagoa framed between two peaks — one of Rio's most iconic views, earned on foot from Vidigal.</p>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">Nature & Adventure</p>
+  <h2 class="section-title">The Hike</h2>
+
+  <div class="detail-block">
+    <div class="detail-img-wrap">
+      <img class="detail-img" src="morro-dois-irmaos-hike.jpeg" alt="Vista do Morro Dois Irmãos">
+    </div>
+    <div class="detail-body">
+      <p class="detail-tag">Popular Trail</p>
+      <h3 class="detail-title">From Vidigal to the Summit</h3>
+      <p class="detail-desc">The trail begins in Vidigal, one of Rio's most vibrant communities perched on the hillside between Ipanema and São Conrado. From there, the path winds upward through native vegetation for around 2 hours, until the two peaks open up and the full panorama of Rio spreads below — Ipanema beach stretching to the left, Lagoa Rodrigo de Freitas behind it, and the ocean out to the horizon.</p>
+      <p class="detail-desc" style="margin-top:12px;">Your GOAT guide knows every turn of this trail and brings the whole experience to life — the community, the history, the ecosystem and the view.</p>
+      <span class="detail-badge">Guide · Transfer · Hydration Included</span>
+    </div>
+  </div>
+
+  <div class="detail-block">
+    <div class="detail-body">
+      <p class="detail-tag">What's Included</p>
+      <h3 class="detail-title">Everything Taken Care Of</h3>
+      <p class="detail-desc">We arrange everything — private transfer from your accommodation to Vidigal, an expert local guide for the entire trail, hydration throughout, and all logistical coordination. All you need to bring is comfortable shoes and a fully charged phone for the view at the top.</p>
+      <span class="detail-badge">No Extras</span>
+    </div>
+    <div class="detail-img-wrap">
+      <img class="detail-img" src="morro-dois-irmaos-grupo.jpeg" alt="Morro Dois Irmãos Panorama">
+    </div>
+  </div>
+
+  <div class="info-strip">
+    <div class="info-item"><p class="info-label">Modalidade</p><p class="info-value">Trilha</p></div>
+    <div class="info-item"><p class="info-label">Nível</p><p class="info-value">Moderado</p></div>
+    <div class="info-item"><p class="info-label">Distância</p><p class="info-value">1,5 km (ida)</p></div>
+    <div class="info-item"><p class="info-label">Altitude</p><p class="info-value">533 metros</p></div>
+    <div class="info-item"><p class="info-label">Quando ir</p><p class="info-value">Ano todo</p></div>
+    <div class="info-item"><p class="info-label">Melhor horário</p><p class="info-value">Manhã cedo ou final de tarde</p></div>
+    <div class="info-item" style="grid-column:span 2;"><p class="info-label">Local</p><p class="info-value" style="font-size:15px;">Vidigal, Rio de Janeiro — acesso pelo Morro do Vidigal</p></div>
+    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label">Price</p><p class="info-value" style="font-size:24px;font-weight:500;">R$ 400 <span style="font-size:12px;color:rgba(232,228,220,0.72);">per person</span></p></div><a href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20gostaria%20de%20reservar%20a%20trilha%20Morro%20Dois%20Irm%C3%A3os." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;">Book Now</a></div>
+  </div>
+</div>
+
+
+<div class="customize-section">
+<div class="customize-wrap">
+  <p class="customize-eyebrow">Customize Your Experience</p>
+  <h2 class="customize-title">Included and available on request</h2>
+  <div class="customize-grid">
+    <div class="customize-panel">
+      <p class="customize-panel-label">Included</p>
+      <h3 class="customize-panel-title">Everything essential</h3>
+      <ul class="customize-list">
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Expert local trail guide</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Guia de trilha GOAT experiente e certificado acompanha você do início ao fim — com conhecimento do terreno, flora e história local.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private transfer to the trailhead</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Transfer privativo da sua acomodação até o início da trilha. Pontual, privativo e confortável.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Trail access and community entry fee</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Todas as taxas de acesso e contribuições comunitárias incluídas — o GOAT cuida da logística e das relações locais.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Safety support throughout</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Briefing de segurança completo antes da partida e supervisão do guia durante toda a atividade.</div>
+        </li>
+      </ul>
+    </div>
+    <div class="customize-panel">
+      <p class="customize-panel-label">By Request</p>
+      <h3 class="customize-panel-title">Make it personal</h3>
+      <ul class="customize-list">
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Professional photography session</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Fotógrafo dedicado acompanha sua experiência para registrar os momentos no cume e na trilha. Entrega digital em até 24 horas.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Sunrise departure</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Começar antes do amanhecer garante luz dourada, temperaturas mais amenas e trilhas com menos visitantes. O GOAT organiza o pickup antecipado.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Exclusive private group booking</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">A experiência reservada exclusivamente para o seu grupo — sem guias ou transfers compartilhados.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Combinar Trilha + Favela Tour</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Combine a trilha com uma visita guiada imersiva ao Vidigal ou à Rocinha. Experiência de dia inteiro com seu guia GOAT.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="cta-bar">
+  <h2>The view that defines Rio.</h2>
+  <p>Available to book with any GOAT experience. Contact us to arrange.</p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">View Packages</button>
+</div>
+
+<script>
+(function(){var p=document.querySelector('.hero-path');if(!p)return;window.addEventListener('scroll',function(){p.classList.toggle('scrolled',window.scrollY>80);},{passive:true});})();
+</script>
+
+<script>
+function toggleCustomize(top){
+  var btn=top.querySelector('.customize-toggle');
+  var item=top.closest('.customize-expandable');
+  var desc=item.querySelector('.customize-item-desc');
+  var open=desc.classList.contains('open');
+  var section=top.closest('.customize-section');
+  section.querySelectorAll('.customize-expandable').forEach(function(el){
+    el.querySelector('.customize-item-desc').classList.remove('open');
+    el.querySelector('.customize-toggle').classList.remove('open');
+  });
+  if(!open){desc.classList.add('open');btn.classList.add('open');}
+}
+</script>
+<script src="currency.js"></script>
+</body>
+</html>
