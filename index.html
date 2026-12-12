@@ -3725,8 +3725,38 @@ function goToSection(id) {
     if(!jumping){ markActive(); clearTimeout(snapT); snapT = setTimeout(normalize, 180); }
   }, {passive:true});
 
-  c.addEventListener('touchstart', function(){ touching = true; clearInterval(autoT); }, {passive:true});
-  c.addEventListener('touchend',   function(){ touching = false; setTimeout(startAuto, 1600); }, {passive:true});
+  var txStart = 0, tyStart = 0, swipeLocked = false;
+
+  c.addEventListener('touchstart', function(e){
+    touching = true;
+    clearInterval(autoT);
+    txStart = e.touches[0].clientX;
+    tyStart = e.touches[0].clientY;
+    swipeLocked = false;
+  }, {passive:true});
+
+  c.addEventListener('touchmove', function(e){
+    var dx = e.touches[0].clientX - txStart;
+    var dy = e.touches[0].clientY - tyStart;
+    if(!swipeLocked && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8){
+      swipeLocked = true;
+      e.preventDefault(); // bloqueia scroll de página
+    }
+  }, {passive:false});
+
+  c.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - txStart;
+    if(Math.abs(dx) > 30){
+      var next = dx < 0 ? cur + 1 : cur - 1;
+      if(next < N) next = 2*N - 1;
+      if(next >= 2*N) next = N;
+      cur = next;
+      goTo(cur);
+    }
+    touching = false;
+    swipeLocked = false;
+    setTimeout(startAuto, 1600);
+  }, {passive:true});
 
   function startAuto(){
     clearInterval(autoT);
