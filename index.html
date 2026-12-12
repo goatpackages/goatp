@@ -1456,35 +1456,29 @@ nav { background: transparent !important; }
   .hero-title { font-size: clamp(28px, 8vw, 44px) !important; }
   .hero-nav-btns {
     flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    justify-content: flex-start !important;
-    gap: 12px !important;
-    scroll-snap-type: x mandatory !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;
-    padding: 20px calc(50vw - 60px) !important;
-    scroll-padding-inline: calc(50vw - 60px) !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 16px 0 !important;
   }
-  .hero-nav-btns::-webkit-scrollbar { display: none !important; }
   .hero-nav-btn {
-    flex: 0 0 120px !important;
-    width: 120px !important;
-    scroll-snap-align: center !important;
-    padding: 14px 10px !important;
+    flex: 0 0 110px !important;
+    width: 110px !important;
+    padding: 14px 8px !important;
     font-size: 10px !important;
     letter-spacing: 0.05em !important;
     text-align: center !important;
     justify-content: center !important;
-    transform: scale(0.82) !important;
-    opacity: 0.52 !important;
-    transition: transform 0.4s ease, opacity 0.4s ease, background 0.3s, border-color 0.3s !important;
+    transform: scale(0.8) !important;
+    opacity: 0.45 !important;
+    transition: transform 0.4s ease, opacity 0.4s ease, background 0.3s, border-color 0.3s, box-shadow 0.3s !important;
   }
   .hero-nav-btn.carousel-active {
-    transform: scale(1.12) !important;
+    transform: scale(1.1) !important;
     opacity: 1 !important;
     background: rgba(200,169,126,0.22) !important;
     border-color: rgba(200,169,126,0.9) !important;
-    box-shadow: 0 4px 20px rgba(200,169,126,0.25) !important;
+    box-shadow: 0 4px 20px rgba(200,169,126,0.3) !important;
   }
   .hero-tags { gap: 6px !important; }
   .pkg-body { padding: 18px !important; }
@@ -3673,115 +3667,42 @@ function goToSection(id) {
 
 <script>
 (function(){
-  var c = document.querySelector('.hero-nav-btns');
-  if(!c) return;
-  var orig = Array.from(c.querySelectorAll('.hero-nav-btn'));
-  var N = orig.length;
+  var btns = Array.from(document.querySelectorAll('.hero-nav-btn'));
+  if(btns.length < 2) return;
+  var N = btns.length;
+  var cur = 1;
+  var touching = false, txStart = 0, autoT;
 
-  // Clone: [copy, original, copy] = 3 sets of N
-  var pre = document.createDocumentFragment();
-  orig.forEach(function(b){ pre.appendChild(b.cloneNode(true)); });
-  c.insertBefore(pre, c.firstChild);
-  orig.forEach(function(b){ c.appendChild(b.cloneNode(true)); });
-
-  var all = Array.from(c.querySelectorAll('.hero-nav-btn'));
-  var cur = N + Math.floor(N / 2); // start at centre of middle set
-  var jumping = false, touching = false, autoT = null, snapT = null;
-
-  function midOf(el){ return el.offsetLeft + el.offsetWidth / 2; }
-
-  function goTo(i, smooth){
-    var el = all[i];
-    if(!el) return;
-    var left = midOf(el) - c.offsetWidth / 2;
-    if(smooth === false) c.scrollLeft = left;
-    else c.scrollTo({left: left, behavior:'smooth'});
+  function setActive(i){
+    btns.forEach(function(b){ b.classList.remove('carousel-active'); });
+    btns[i].classList.add('carousel-active');
+    cur = i;
   }
-
-  function markActive(){
-    var cx = c.scrollLeft + c.offsetWidth / 2;
-    var best = 0, bd = Infinity;
-    all.forEach(function(el,i){
-      var d = Math.abs(midOf(el) - cx);
-      if(d < bd){ bd = d; best = i; }
-    });
-    all.forEach(function(el){ el.classList.remove('carousel-active'); });
-    all[best].classList.add('carousel-active');
-    return best;
-  }
-
-  function normalize(){
-    if(jumping) return;
-    var idx = markActive();
-    if(idx < N || idx >= 2*N){
-      jumping = true;
-      cur = N + (idx % N);
-      goTo(cur, false);
-      setTimeout(function(){ jumping = false; markActive(); }, 60);
-    } else {
-      cur = idx;
-    }
-  }
-
-  c.addEventListener('scroll', function(){
-    if(!jumping){ markActive(); clearTimeout(snapT); snapT = setTimeout(normalize, 180); }
-  }, {passive:true});
-
-  var txStart = 0, tyStart = 0, swipeLocked = false;
-
-  c.addEventListener('touchstart', function(e){
-    touching = true;
-    clearInterval(autoT);
-    txStart = e.touches[0].clientX;
-    tyStart = e.touches[0].clientY;
-    swipeLocked = false;
-  }, {passive:true});
-
-  c.addEventListener('touchmove', function(e){
-    var dx = e.touches[0].clientX - txStart;
-    var dy = e.touches[0].clientY - tyStart;
-    if(!swipeLocked && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8){
-      swipeLocked = true;
-      e.preventDefault(); // bloqueia scroll de página
-    }
-  }, {passive:false});
-
-  c.addEventListener('touchend', function(e){
-    var dx = e.changedTouches[0].clientX - txStart;
-    if(Math.abs(dx) > 30){
-      var next = dx < 0 ? cur + 1 : cur - 1;
-      if(next < N) next = 2*N - 1;
-      if(next >= 2*N) next = N;
-      cur = next;
-      goTo(cur);
-    }
-    touching = false;
-    swipeLocked = false;
-    setTimeout(startAuto, 1600);
-  }, {passive:true});
 
   function startAuto(){
     clearInterval(autoT);
     autoT = setInterval(function(){
-      if(!touching && !jumping){
-        cur++;
-        if(cur >= 2*N) cur = N;
-        goTo(cur);
-      }
+      if(!touching) setActive((cur + 1) % N);
     }, 2400);
   }
 
-  function init(){
-    if(!c.offsetWidth){ setTimeout(init, 80); return; }
-    goTo(cur, false);
-    markActive();
-    startAuto();
+  var c = document.querySelector('.hero-nav-btns');
+  if(c){
+    c.addEventListener('touchstart', function(e){
+      touching = true;
+      clearInterval(autoT);
+      txStart = e.touches[0].clientX;
+    }, {passive:true});
+    c.addEventListener('touchend', function(e){
+      var dx = e.changedTouches[0].clientX - txStart;
+      if(Math.abs(dx) > 40) setActive(dx < 0 ? (cur+1)%N : (cur-1+N)%N);
+      touching = false;
+      setTimeout(startAuto, 1600);
+    }, {passive:true});
   }
-  if(document.readyState === 'complete'){
-    setTimeout(function(){ requestAnimationFrame(init); }, 60);
-  } else {
-    window.addEventListener('load', function(){ setTimeout(function(){ requestAnimationFrame(init); }, 60); });
-  }
+
+  setActive(cur);
+  startAuto();
 })();
 </script>
 
