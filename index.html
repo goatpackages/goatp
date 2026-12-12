@@ -1461,15 +1461,6 @@ nav { background: transparent !important; }
     gap: 10px !important;
     padding: 16px 0 !important;
   }
-  .hero-nav-btn {
-    flex: 0 0 160px !important;
-    width: 160px !important;
-    padding: 18px 14px !important;
-    font-size: 13px !important;
-    letter-spacing: 0.05em !important;
-    text-align: center !important;
-    justify-content: center !important;
-  }
   .hero-tags { gap: 6px !important; }
   .pkg-body { padding: 18px !important; }
   .pkg-name { font-size: 36px !important; }
@@ -3655,80 +3646,6 @@ function goToSection(id) {
   </div>
 </div>
 
-<script>
-(function(){
-  if(window.matchMedia('(min-width:769px)').matches) return;
-  var c = document.querySelector('.hero-nav-btns');
-  var btns = Array.from(document.querySelectorAll('.hero-nav-btn'));
-  if(!c || btns.length < 2) return;
-  var N = btns.length;
-  var cur = 1;
-  var touching = false, txStart = 0, autoT;
-
-  c.style.display = 'flex';
-  c.style.justifyContent = 'center';
-  c.style.alignItems = 'center';
-  c.style.gap = '10px';
-  c.style.flexWrap = 'nowrap';
-  c.style.padding = '16px 0';
-
-  var tr = 'transform 0.42s cubic-bezier(.4,0,.2,1), opacity 0.42s ease, background 0.3s, border-color 0.3s, box-shadow 0.3s';
-  btns.forEach(function(b){
-    b.style.flex = '0 0 160px';
-    b.style.width = '160px';
-    b.style.padding = '18px 14px';
-    b.style.fontSize = '13px';
-    b.style.letterSpacing = '0.05em';
-    b.style.textAlign = 'center';
-    b.style.justifyContent = 'center';
-    b.style.transition = tr;
-  });
-
-  function setActive(i){
-    btns.forEach(function(b, idx){
-      if(idx === i){
-        b.style.transform = 'scale(1.15)';
-        b.style.opacity = '1';
-        b.style.zIndex = '2';
-        b.style.background = 'rgba(200,169,126,0.22)';
-        b.style.borderColor = 'rgba(200,169,126,0.9)';
-        b.style.boxShadow = '0 4px 24px rgba(200,169,126,0.35)';
-      } else {
-        b.style.transform = 'scale(0.8)';
-        b.style.opacity = '0.45';
-        b.style.zIndex = '1';
-        b.style.background = '';
-        b.style.borderColor = '';
-        b.style.boxShadow = '';
-      }
-    });
-    cur = i;
-  }
-
-  function startAuto(){
-    clearInterval(autoT);
-    autoT = setInterval(function(){
-      if(!touching) setActive((cur + 1) % N);
-    }, 2400);
-  }
-
-  c.addEventListener('touchstart', function(e){
-    touching = true;
-    clearInterval(autoT);
-    txStart = e.touches[0].clientX;
-  }, {passive:true});
-
-  c.addEventListener('touchend', function(e){
-    var dx = e.changedTouches[0].clientX - txStart;
-    if(Math.abs(dx) > 40) setActive(dx < 0 ? (cur+1)%N : (cur-1+N)%N);
-    touching = false;
-    setTimeout(startAuto, 1600);
-  }, {passive:true});
-
-  setActive(cur);
-  startAuto();
-})();
-</script>
 
 <a class="wa-float" href="https://wa.me/5521995413306" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <div class="wa-float-btn">
