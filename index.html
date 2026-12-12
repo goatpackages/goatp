@@ -1455,29 +1455,32 @@ nav { background: transparent !important; }
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
     justify-content: flex-start !important;
-    gap: 20px !important;
+    gap: 16px !important;
     scroll-snap-type: x mandatory !important;
     -webkit-overflow-scrolling: touch !important;
     scrollbar-width: none !important;
-    padding: 16px calc(50vw - 90px) !important;
-    scroll-padding-inline: calc(50vw - 90px) !important;
+    padding: 20px calc(50vw - 55px) !important;
+    scroll-padding-inline: calc(50vw - 55px) !important;
   }
   .hero-nav-btns::-webkit-scrollbar { display: none !important; }
   .hero-nav-btn {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
+    flex: 0 0 110px !important;
+    width: 110px !important;
     scroll-snap-align: center !important;
-    padding: 14px 28px !important;
-    font-size: 11px !important;
-    transform: scale(0.78) !important;
-    opacity: 0.45 !important;
-    transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s, border-color 0.3s !important;
+    padding: 14px 8px !important;
+    font-size: 10px !important;
+    text-align: center !important;
+    justify-content: center !important;
+    transform: scale(0.82) !important;
+    opacity: 0.5 !important;
+    transition: transform 0.4s ease, opacity 0.4s ease, background 0.3s, border-color 0.3s !important;
   }
   .hero-nav-btn.carousel-active {
-    transform: scale(1.1) !important;
+    transform: scale(1.12) !important;
     opacity: 1 !important;
-    background: rgba(200,169,126,0.25) !important;
-    border-color: var(--gold) !important;
+    background: rgba(200,169,126,0.22) !important;
+    border-color: rgba(200,169,126,0.9) !important;
+    box-shadow: 0 4px 20px rgba(200,169,126,0.25) !important;
   }
   .hero-tags { gap: 6px !important; }
   .pkg-body { padding: 18px !important; }
@@ -3666,25 +3669,54 @@ function goToSection(id) {
 
 <script>
 (function(){
+  if(window.innerWidth > 768) return;
   var btns = document.querySelector('.hero-nav-btns');
   if(!btns) return;
-  var items = btns.querySelectorAll('.hero-nav-btn');
-  function updateCarousel(){
-    var containerCenter = btns.scrollLeft + btns.offsetWidth / 2;
-    var closest = null, minDist = Infinity;
-    items.forEach(function(el){
-      var dist = Math.abs((el.offsetLeft + el.offsetWidth / 2) - containerCenter);
-      if(dist < minDist){ minDist = dist; closest = el; }
+  var items = Array.from(btns.querySelectorAll('.hero-nav-btn'));
+  var current = Math.floor(items.length / 2);
+  var autoTimer = null;
+  var userTouching = false;
+
+  function scrollToIndex(i, smooth){
+    var el = items[i];
+    if(!el) return;
+    btns.scrollTo({
+      left: el.offsetLeft + el.offsetWidth / 2 - btns.offsetWidth / 2,
+      behavior: smooth === false ? 'instant' : 'smooth'
+    });
+  }
+
+  function updateActive(){
+    var center = btns.scrollLeft + btns.offsetWidth / 2;
+    var closest = 0, minDist = Infinity;
+    items.forEach(function(el, i){
+      var dist = Math.abs((el.offsetLeft + el.offsetWidth / 2) - center);
+      if(dist < minDist){ minDist = dist; closest = i; }
     });
     items.forEach(function(el){ el.classList.remove('carousel-active'); });
-    if(closest) closest.classList.add('carousel-active');
+    items[closest].classList.add('carousel-active');
+    current = closest;
   }
-  btns.addEventListener('scroll', updateCarousel, {passive:true});
+
+  function startAuto(){
+    clearInterval(autoTimer);
+    autoTimer = setInterval(function(){
+      if(!userTouching){
+        current = (current + 1) % items.length;
+        scrollToIndex(current);
+      }
+    }, 2400);
+  }
+
+  btns.addEventListener('scroll', updateActive, {passive:true});
+  btns.addEventListener('touchstart', function(){ userTouching = true; clearInterval(autoTimer); }, {passive:true});
+  btns.addEventListener('touchend', function(){ userTouching = false; setTimeout(startAuto, 1500); }, {passive:true});
+
   setTimeout(function(){
-    var mid = items[Math.floor(items.length / 2)];
-    if(mid) btns.scrollLeft = mid.offsetLeft - (btns.offsetWidth - mid.offsetWidth) / 2;
-    updateCarousel();
-  }, 80);
+    scrollToIndex(current, false);
+    updateActive();
+    startAuto();
+  }, 120);
 })();
 </script>
 
