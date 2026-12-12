@@ -3772,7 +3772,17 @@ function goToSection(id) {
     }, 2400);
   }
 
-  setTimeout(function(){ goTo(cur, false); markActive(); startAuto(); }, 120);
+  function init(){
+    if(!c.offsetWidth){ setTimeout(init, 80); return; }
+    goTo(cur, false);
+    markActive();
+    startAuto();
+  }
+  if(document.readyState === 'complete'){
+    setTimeout(function(){ requestAnimationFrame(init); }, 60);
+  } else {
+    window.addEventListener('load', function(){ setTimeout(function(){ requestAnimationFrame(init); }, 60); });
+  }
 })();
 </script>
 
