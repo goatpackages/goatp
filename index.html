@@ -3667,6 +3667,7 @@ function goToSection(id) {
 
 <script>
 (function(){
+  if(window.matchMedia('(min-width:769px)').matches) return;
   var c = document.querySelector('.hero-nav-btns');
   var btns = Array.from(document.querySelectorAll('.hero-nav-btn'));
   if(!c || btns.length < 2) return;
