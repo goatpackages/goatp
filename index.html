@@ -1449,7 +1449,7 @@ nav { background: transparent !important; }
 }
 
 /* MOBILE FIX */
-@media(max-width:768px){
+@media(max-width:1024px){
   .nav-logo-text { display: none !important; }
   nav { padding: 0 16px !important; }
   .hero { padding: 0 20px 48px !important; }
@@ -3673,7 +3673,7 @@ function goToSection(id) {
 
 <script>
 (function(){
-  if(window.innerWidth > 768) return;
+  if(window.innerWidth > 1024) return;
   var c = document.querySelector('.hero-nav-btns');
   if(!c) return;
   var orig = Array.from(c.querySelectorAll('.hero-nav-btn'));
