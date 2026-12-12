@@ -1455,24 +1455,25 @@ nav { background: transparent !important; }
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
     justify-content: flex-start !important;
-    gap: 16px !important;
+    gap: 12px !important;
     scroll-snap-type: x mandatory !important;
     -webkit-overflow-scrolling: touch !important;
     scrollbar-width: none !important;
-    padding: 20px calc(50vw - 55px) !important;
-    scroll-padding-inline: calc(50vw - 55px) !important;
+    padding: 20px calc(50vw - 60px) !important;
+    scroll-padding-inline: calc(50vw - 60px) !important;
   }
   .hero-nav-btns::-webkit-scrollbar { display: none !important; }
   .hero-nav-btn {
-    flex: 0 0 110px !important;
-    width: 110px !important;
+    flex: 0 0 120px !important;
+    width: 120px !important;
     scroll-snap-align: center !important;
-    padding: 14px 8px !important;
+    padding: 14px 10px !important;
     font-size: 10px !important;
+    letter-spacing: 0.05em !important;
     text-align: center !important;
     justify-content: center !important;
     transform: scale(0.82) !important;
-    opacity: 0.5 !important;
+    opacity: 0.52 !important;
     transition: transform 0.4s ease, opacity 0.4s ease, background 0.3s, border-color 0.3s !important;
   }
   .hero-nav-btn.carousel-active {
@@ -3670,53 +3671,75 @@ function goToSection(id) {
 <script>
 (function(){
   if(window.innerWidth > 768) return;
-  var btns = document.querySelector('.hero-nav-btns');
-  if(!btns) return;
-  var items = Array.from(btns.querySelectorAll('.hero-nav-btn'));
-  var current = Math.floor(items.length / 2);
-  var autoTimer = null;
-  var userTouching = false;
+  var c = document.querySelector('.hero-nav-btns');
+  if(!c) return;
+  var orig = Array.from(c.querySelectorAll('.hero-nav-btn'));
+  var N = orig.length;
 
-  function scrollToIndex(i, smooth){
-    var el = items[i];
+  // Clone: [copy, original, copy] = 3 sets of N
+  var pre = document.createDocumentFragment();
+  orig.forEach(function(b){ pre.appendChild(b.cloneNode(true)); });
+  c.insertBefore(pre, c.firstChild);
+  orig.forEach(function(b){ c.appendChild(b.cloneNode(true)); });
+
+  var all = Array.from(c.querySelectorAll('.hero-nav-btn'));
+  var cur = N + Math.floor(N / 2); // start at centre of middle set
+  var jumping = false, touching = false, autoT = null, snapT = null;
+
+  function midOf(el){ return el.offsetLeft + el.offsetWidth / 2; }
+
+  function goTo(i, smooth){
+    var el = all[i];
     if(!el) return;
-    btns.scrollTo({
-      left: el.offsetLeft + el.offsetWidth / 2 - btns.offsetWidth / 2,
-      behavior: smooth === false ? 'instant' : 'smooth'
-    });
+    var left = midOf(el) - c.offsetWidth / 2;
+    if(smooth === false) c.scrollLeft = left;
+    else c.scrollTo({left: left, behavior:'smooth'});
   }
 
-  function updateActive(){
-    var center = btns.scrollLeft + btns.offsetWidth / 2;
-    var closest = 0, minDist = Infinity;
-    items.forEach(function(el, i){
-      var dist = Math.abs((el.offsetLeft + el.offsetWidth / 2) - center);
-      if(dist < minDist){ minDist = dist; closest = i; }
+  function markActive(){
+    var cx = c.scrollLeft + c.offsetWidth / 2;
+    var best = 0, bd = Infinity;
+    all.forEach(function(el,i){
+      var d = Math.abs(midOf(el) - cx);
+      if(d < bd){ bd = d; best = i; }
     });
-    items.forEach(function(el){ el.classList.remove('carousel-active'); });
-    items[closest].classList.add('carousel-active');
-    current = closest;
+    all.forEach(function(el){ el.classList.remove('carousel-active'); });
+    all[best].classList.add('carousel-active');
+    return best;
   }
+
+  function normalize(){
+    if(jumping) return;
+    var idx = markActive();
+    if(idx < N || idx >= 2*N){
+      jumping = true;
+      cur = N + (idx % N);
+      goTo(cur, false);
+      setTimeout(function(){ jumping = false; markActive(); }, 60);
+    } else {
+      cur = idx;
+    }
+  }
+
+  c.addEventListener('scroll', function(){
+    if(!jumping){ markActive(); clearTimeout(snapT); snapT = setTimeout(normalize, 180); }
+  }, {passive:true});
+
+  c.addEventListener('touchstart', function(){ touching = true; clearInterval(autoT); }, {passive:true});
+  c.addEventListener('touchend',   function(){ touching = false; setTimeout(startAuto, 1600); }, {passive:true});
 
   function startAuto(){
-    clearInterval(autoTimer);
-    autoTimer = setInterval(function(){
-      if(!userTouching){
-        current = (current + 1) % items.length;
-        scrollToIndex(current);
+    clearInterval(autoT);
+    autoT = setInterval(function(){
+      if(!touching && !jumping){
+        cur++;
+        if(cur >= 2*N) cur = N;
+        goTo(cur);
       }
     }, 2400);
   }
 
-  btns.addEventListener('scroll', updateActive, {passive:true});
-  btns.addEventListener('touchstart', function(){ userTouching = true; clearInterval(autoTimer); }, {passive:true});
-  btns.addEventListener('touchend', function(){ userTouching = false; setTimeout(startAuto, 1500); }, {passive:true});
-
-  setTimeout(function(){
-    scrollToIndex(current, false);
-    updateActive();
-    startAuto();
-  }, 120);
+  setTimeout(function(){ goTo(cur, false); markActive(); startAuto(); }, 120);
 })();
 </script>
 
