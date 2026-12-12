@@ -1455,19 +1455,29 @@ nav { background: transparent !important; }
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
     justify-content: flex-start !important;
-    gap: 10px !important;
+    gap: 20px !important;
     scroll-snap-type: x mandatory !important;
     -webkit-overflow-scrolling: touch !important;
     scrollbar-width: none !important;
-    padding-bottom: 2px !important;
+    padding: 16px calc(50vw - 90px) !important;
+    scroll-padding-inline: calc(50vw - 90px) !important;
   }
   .hero-nav-btns::-webkit-scrollbar { display: none !important; }
   .hero-nav-btn {
     flex: 0 0 auto !important;
     white-space: nowrap !important;
-    scroll-snap-align: start !important;
-    padding: 12px 22px !important;
-    font-size: 10px !important;
+    scroll-snap-align: center !important;
+    padding: 14px 28px !important;
+    font-size: 11px !important;
+    transform: scale(0.78) !important;
+    opacity: 0.45 !important;
+    transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s, border-color 0.3s !important;
+  }
+  .hero-nav-btn.carousel-active {
+    transform: scale(1.1) !important;
+    opacity: 1 !important;
+    background: rgba(200,169,126,0.25) !important;
+    border-color: var(--gold) !important;
   }
   .hero-tags { gap: 6px !important; }
   .pkg-body { padding: 18px !important; }
@@ -3653,6 +3663,30 @@ function goToSection(id) {
     <span>deslize para fechar</span>
   </div>
 </div>
+
+<script>
+(function(){
+  var btns = document.querySelector('.hero-nav-btns');
+  if(!btns) return;
+  var items = btns.querySelectorAll('.hero-nav-btn');
+  function updateCarousel(){
+    var containerCenter = btns.scrollLeft + btns.offsetWidth / 2;
+    var closest = null, minDist = Infinity;
+    items.forEach(function(el){
+      var dist = Math.abs((el.offsetLeft + el.offsetWidth / 2) - containerCenter);
+      if(dist < minDist){ minDist = dist; closest = el; }
+    });
+    items.forEach(function(el){ el.classList.remove('carousel-active'); });
+    if(closest) closest.classList.add('carousel-active');
+  }
+  btns.addEventListener('scroll', updateCarousel, {passive:true});
+  setTimeout(function(){
+    var mid = items[Math.floor(items.length / 2)];
+    if(mid) btns.scrollLeft = mid.offsetLeft - (btns.offsetWidth - mid.offsetWidth) / 2;
+    updateCarousel();
+  }, 80);
+})();
+</script>
 
 <a class="wa-float" href="https://wa.me/5521995413306" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <div class="wa-float-btn">
