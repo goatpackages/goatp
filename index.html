@@ -3667,26 +3667,44 @@ function goToSection(id) {
 
 <script>
 (function(){
+  var c = document.querySelector('.hero-nav-btns');
   var btns = Array.from(document.querySelectorAll('.hero-nav-btn'));
-  if(btns.length < 2) return;
+  if(!c || btns.length < 2) return;
   var N = btns.length;
   var cur = 1;
   var touching = false, txStart = 0, autoT;
 
-  var tr = 'transform 0.4s ease, opacity 0.4s ease, background 0.3s, border-color 0.3s, box-shadow 0.3s';
-  btns.forEach(function(b){ b.style.transition = tr; });
+  // Container: relative + fixed height so absolute buttons have a reference
+  c.style.cssText += ';position:relative!important;height:72px!important;overflow:visible!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:0!important;padding:10px 0!important;';
+
+  var tr = 'transform 0.42s cubic-bezier(.4,0,.2,1), opacity 0.42s ease, background 0.3s, border-color 0.3s, box-shadow 0.3s';
+  btns.forEach(function(b){
+    b.style.position = 'absolute';
+    b.style.width = '104px';
+    b.style.padding = '14px 8px';
+    b.style.fontSize = '10px';
+    b.style.letterSpacing = '0.05em';
+    b.style.textAlign = 'center';
+    b.style.justifyContent = 'center';
+    b.style.transition = tr;
+  });
 
   function setActive(i){
     btns.forEach(function(b, idx){
-      if(idx === i){
-        b.style.transform = 'scale(1.15)';
+      var rel = ((idx - i) % N + N) % N;
+      if(rel > N / 2) rel -= N;
+      var x = rel * 118;
+      if(rel === 0){
+        b.style.transform = 'translateX('+x+'px) scale(1.15)';
         b.style.opacity = '1';
+        b.style.zIndex = '2';
         b.style.background = 'rgba(200,169,126,0.22)';
         b.style.borderColor = 'rgba(200,169,126,0.9)';
         b.style.boxShadow = '0 4px 24px rgba(200,169,126,0.35)';
       } else {
-        b.style.transform = 'scale(0.82)';
+        b.style.transform = 'translateX('+x+'px) scale(0.8)';
         b.style.opacity = '0.45';
+        b.style.zIndex = '1';
         b.style.background = '';
         b.style.borderColor = '';
         b.style.boxShadow = '';
@@ -3702,20 +3720,18 @@ function goToSection(id) {
     }, 2400);
   }
 
-  var c = document.querySelector('.hero-nav-btns');
-  if(c){
-    c.addEventListener('touchstart', function(e){
-      touching = true;
-      clearInterval(autoT);
-      txStart = e.touches[0].clientX;
-    }, {passive:true});
-    c.addEventListener('touchend', function(e){
-      var dx = e.changedTouches[0].clientX - txStart;
-      if(Math.abs(dx) > 40) setActive(dx < 0 ? (cur+1)%N : (cur-1+N)%N);
-      touching = false;
-      setTimeout(startAuto, 1600);
-    }, {passive:true});
-  }
+  c.addEventListener('touchstart', function(e){
+    touching = true;
+    clearInterval(autoT);
+    txStart = e.touches[0].clientX;
+  }, {passive:true});
+
+  c.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - txStart;
+    if(Math.abs(dx) > 40) setActive(dx < 0 ? (cur+1)%N : (cur-1+N)%N);
+    touching = false;
+    setTimeout(startAuto, 1600);
+  }, {passive:true});
 
   setActive(cur);
   startAuto();
