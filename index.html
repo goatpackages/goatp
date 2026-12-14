@@ -1636,7 +1636,7 @@ nav { background: transparent !important; }
               <button style="flex:1; height:28px; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; font-weight:600; border:1px solid rgba(255,255,255,0.3); background:transparent; color:var(--white); cursor:pointer;" onclick="openExpressModal()">
                 <span data-lang="pt">Ver mais</span><span data-lang="en" class="on">See more</span><span data-lang="fr">Voir plus</span><span data-lang="es">Ver más</span>
               </button>
-              <button style="flex:1; height:28px; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; font-weight:600; border:none; background:rgba(255,255,255,0.85); color:var(--black); cursor:pointer;" onclick="addToCart('PLUS EDITION','<span class=\'notranslate\' translate=\'no\'>Plus Express</span> — 4 Dias / 3 Noites', 520 * currentRate, 'https://buy.stripe.com/28E5kw0UXcJifVh2b12Ry04')"><span data-lang="pt">Book</span><span data-lang="en" class="on">Book</span><span data-lang="fr">Réserver</span><span data-lang="es">Book</span></button>
+              <button style="flex:1; height:28px; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; font-weight:600; border:none; background:rgba(255,255,255,0.85); color:var(--black); cursor:pointer;" onclick="addToCart('PLUS EDITION','<span class=\'notranslate\' translate=\'no\'>Plus Express</span> — 4 Days / 3 Nights', 520 * currentRate, 'https://buy.stripe.com/28E5kw0UXcJifVh2b12Ry04')"><span data-lang="pt">Book</span><span data-lang="en" class="on">Book</span><span data-lang="fr">Réserver</span><span data-lang="es">Book</span></button>
             </div>
           </div>
         </div>
@@ -1866,7 +1866,7 @@ nav { background: transparent !important; }
           <option>PLUS</option>
           <option>PLATINUM</option>
           <option>DIAMOND</option>
-          <option id="optNotSure">Ainda não sei</option>
+          <option id="optNotSure">Not sure yet</option>
         </select>
       </div>
       <div class="fgroup">
@@ -1990,7 +1990,7 @@ nav { background: transparent !important; }
               <ul class="service-detail-list">
                 <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Mesa VIP reservada</span><span data-lang="en" class="on">VIP table reservation</span></li>
                 <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Serviço de bebidas</span><span data-lang="en" class="on">Bottle service</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Fotógrafo dedicado</span><span data-lang="en" class="on">Fotógrafo dedicado</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Fotógrafo dedicado</span><span data-lang="en" class="on">Dedicated photographer</span></li>
               </ul>
             </div>
           </div>
@@ -2040,7 +2040,7 @@ nav { background: transparent !important; }
               <ul class="service-detail-list">
                 <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Cadeira VIP premium</span><span data-lang="en" class="on">VIP premium seating</span></li>
                 <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Tour no estádio</span><span data-lang="en" class="on">Stadium tour</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Fotógrafo dedicado</span><span data-lang="en" class="on">Fotógrafo dedicado</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Fotógrafo dedicado</span><span data-lang="en" class="on">Dedicated photographer</span></li>
               </ul>
             </div>
           </div>
@@ -2107,7 +2107,7 @@ nav { background: transparent !important; }
 <div class="modal-backdrop" id="expressModal" onclick="if(event.target===this)closeExpressModal()" style="z-index:25001;">
   <div style="background:#0d0d0d; border:1px solid rgba(180,145,80,0.3); width:100%; max-width:420px; max-height:90vh; overflow-y:auto; position:relative; padding:48px 32px 40px; margin:auto;">
     <button class="modal-close" onclick="closeExpressModal()">✕</button>
-    <p style="font-size:9px; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:16px;" class="notranslate" translate="no">Plus Express · 4 Dias / 3 Noites</p>
+    <p style="font-size:9px; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:16px;" class="notranslate" translate="no">Plus Express · 4 Days / 3 Nights</p>
     <h2 style="font-family:var(--serif); font-size:28px; font-weight:400; color:var(--white); line-height:1.2; margin-bottom:28px;">What's Included</h2>
     <div style="border-top:1px solid var(--border); padding-top:24px; display:flex; flex-direction:column; gap:14px;">
       <div style="display:flex; align-items:center; gap:14px;">
@@ -2183,7 +2183,7 @@ nav { background: transparent !important; }
 
 <script>
 // ─── LANG ───
-var currentLang = 'pt';
+var currentLang = 'en';
 var currentOpenPkg = null;
 
 var notSureLabels = {pt:'Ainda não sei', en:'Not sure yet', fr:'Pas encore sûr', es:'Aún no lo sé'};
@@ -2774,7 +2774,7 @@ modalEl.addEventListener('touchend', function(e) {
       <h3>Nature of Service</h3>
       <p><span class="notranslate" translate="no">G.O.A.T Packages</span> acts as organizer and facilitator of travel experiences in Rio de Janeiro. We are responsible for coordinating the services included in each package, as described on each product page.</p>
       <h3>Bookings and Payments</h3>
-      <p>A booking is confirmed only after full payment of the package value. Payment is securely processed via Stripe. Preços shown in Brazilian Reais (BRL) and subject to change without prior notice.</p>
+      <p>A booking is confirmed only after full payment of the package value. Payment is securely processed via Stripe. Prices shown in Brazilian Reais (BRL) and subject to change without prior notice.</p>
       <h3>Responsibilities</h3>
       <p><span class="notranslate" translate="no">G.O.A.T Packages</span> is not responsible for events beyond its control, such as adverse weather conditions, strikes, third-party cancellations or force majeure situations. In case of necessary changes, we will seek replacements of equivalent quality.</p>
       <h3>Conduct</h3>
@@ -3299,11 +3299,11 @@ document.addEventListener('DOMContentLoaded', function() {
   var footer = document.querySelector('footer');
   if (!footer) return;
   var linksHtml = '<div class="footer-bottom" style="margin-top:32px;">' +
-    '<p>© 2025 <span class="notranslate" translate="no">G.O.A.T Packages</span>. Todos os direitos reservados.</p>' +
+    '<p>© 2025 <span class="notranslate" translate="no">G.O.A.T Packages</span>. All rights reserved.</p>' +
     '<p>CNPJ 52.929.182/0001-83</p>' +
     '<p style="margin-bottom:16px;"><a href="https://www.instagram.com/goat.packages" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--cream-dim);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color=\'#E1306C\'" onmouseout="this.style.color=\'var(--cream-dim)\'"><svg xmlns=\'http://www.w3.org/2000/svg\' width=\'22\' height=\'22\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><rect x=\'2\' y=\'2\' width=\'20\' height=\'20\' rx=\'5\' ry=\'5\'/><path d=\'M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z\'/><line x1=\'17.5\' y1=\'6.5\' x2=\'17.51\' y2=\'6.5\'/></svg><span style=\'font-size:12px;letter-spacing:0.1em;\'>@goat.packages</span></a></p>' +
     '<div style="margin-bottom:24px;">' +
-      '<p style="font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(232,228,220,0.35);margin-bottom:12px;">Pagamento seguro</p>' +
+      '<p style="font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(232,228,220,0.35);margin-bottom:12px;">Secure payment</p>' +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
         '<div style="border:1px solid rgba(255,255,255,0.15);border-radius:5px;width:52px;height:32px;display:flex;align-items:center;justify-content:center;background:#1a1f71;">' +
           '<svg height="11" viewBox="0 0 50 16" xmlns="http://www.w3.org/2000/svg"><text x="0" y="13" font-size="16" font-family="Arial" font-weight="bold" font-style="italic" fill="white">VISA</text></svg>' +
@@ -3352,8 +3352,7 @@ document.addEventListener('DOMContentLoaded', function() {
     '</span>' +
     '</div></div>';
   footer.insertAdjacentHTML('beforeend', linksHtml);
-  // ensure PT is active after footer HTML is injected
-  setLang('pt');
+  setLang('en');
 });
 var STRIPE_LINKS = {
   'PLUS EDITION': 'https://buy.stripe.com/eVq6oAfPR9x6eRd8zp2Ry06',
@@ -3642,7 +3641,7 @@ function goToSection(id) {
         <polyline points="15 18 9 12 15 6"></polyline>
       </svg>
     </span>
-    <span>deslize para fechar</span>
+    <span>swipe to close</span>
   </div>
 </div>
 
