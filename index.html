@@ -3730,7 +3730,36 @@ function goToSection(id) {
     autoT = setInterval(function(){ if(!dragging) snap(pos+1); }, 2400);
   }
 
-  render('none'); startAuto();
+  function blinkActive(){
+    var idx = ((Math.round(pos) % N) + N) % N;
+    var active = btns[idx];
+    var count = 0;
+    (function step(){
+      active.style.transition = 'opacity 0.13s ease';
+      active.style.opacity = '0.1';
+      setTimeout(function(){
+        active.style.opacity = '1';
+        setTimeout(function(){
+          if(++count < 2) step();
+          else setTimeout(startAuto, 1500);
+        }, 150);
+      }, 130);
+    })();
+  }
+
+  // Intro: fast roulette spin (2 cycles) decelerating to land on Experiences
+  var iFrom = 7, iTo = 1, iDur = 850;
+  pos = iFrom; render('none');
+  function easeOut(t){ return 1 - Math.pow(1-t, 3); }
+  var iStart = null;
+  requestAnimationFrame(function frame(ts){
+    if(!iStart) iStart = ts;
+    var t = Math.min((ts - iStart) / iDur, 1);
+    pos = iFrom + (iTo - iFrom) * easeOut(t);
+    render('none');
+    if(t < 1) requestAnimationFrame(frame);
+    else { pos = iTo; render('none'); setTimeout(blinkActive, 80); }
+  });
 })();
 </script>
 <a class="wa-float" href="https://wa.me/5521995413306" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
