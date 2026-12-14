@@ -1509,7 +1509,12 @@ function googleTranslateElementInit(){
   <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
+  <div id="google_translate_element" style="display:none;position:absolute;top:100%;right:48px;z-index:9999;"></div>
 </nav>
+<button onclick="var el=document.getElementById('google_translate_element');el.style.display=el.style.display==='none'?'block':'none';" title="Traduzir" style="position:fixed;bottom:88px;right:20px;z-index:9998;width:46px;height:46px;border-radius:50%;background:rgba(30,30,30,0.9);border:1px solid rgba(200,169,126,0.4);color:rgba(200,169,126,0.9);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,0.4);">🌐</button>
+<style>.goog-te-banner-frame,iframe.skiptranslate{display:none!important;}body{top:0!important;}.goog-te-gadget{color:rgba(200,169,126,0.8)!important;font-size:11px!important;}.goog-te-gadget select{background:rgba(20,20,20,0.95);color:rgba(232,228,220,0.9);border:1px solid rgba(200,169,126,0.4);padding:6px 10px;font-size:12px;border-radius:3px;outline:none;}</style>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'pt',autoDisplay:false},'google_translate_element');}</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
   <button class="mobile-menu-close" onclick="toggleMobileMenu()">&#x2715;</button>
@@ -2208,20 +2213,23 @@ function setLang(lang) {
   var activeBtn = document.querySelector('.lang-btn[onclick="setLang(\'' + lang + '\')"]');
   if (activeBtn) activeBtn.classList.add('active');
   var optNotSure = document.getElementById('optNotSure');
-  if (optNotSure) optNotSure.textContent = notSureLabels['en'];
+  if (optNotSure) optNotSure.textContent = notSureLabels[lang] || notSureLabels['pt'];
   var dateInput = document.getElementById('datePlaceholderInput');
-  if (dateInput) dateInput.placeholder = datePlaceholders['en'];
+  if (dateInput) dateInput.placeholder = datePlaceholders[lang] || datePlaceholders['pt'];
   var chkIn = document.getElementById('chkDateIn');
-  if (chkIn) chkIn.placeholder = checkoutDatePlaceholders['en'];
+  if (chkIn) chkIn.placeholder = checkoutDatePlaceholders[lang] || checkoutDatePlaceholders['pt'];
   var chkOut = document.getElementById('chkDateOut');
-  if (chkOut) chkOut.placeholder = checkoutDatePlaceholders['en'];
+  if (chkOut) chkOut.placeholder = checkoutDatePlaceholders[lang] || checkoutDatePlaceholders['pt'];
   var chkName = document.getElementById('chkName');
-  if (chkName) chkName.placeholder = checkoutNamePlaceholders['en'];
+  if (chkName) chkName.placeholder = checkoutNamePlaceholders[lang] || checkoutNamePlaceholders['pt'];
   var contactPhone = document.getElementById('contactPhone');
-  if (contactPhone) contactPhone.placeholder = contactPhonePlaceholders['en'];
+  if (contactPhone) contactPhone.placeholder = contactPhonePlaceholders[lang] || contactPhonePlaceholders['pt'];
   var modal = document.getElementById('pkgModal');
   if (modal && modal.classList.contains('open') && currentOpenPkg) renderModal(currentOpenPkg);
 }
+
+// init PT as default language on page load
+document.addEventListener('DOMContentLoaded', function(){ setLang('pt'); });
 
 // ─── LIGHTBOX ───
 var lbGalleries = {
@@ -2981,7 +2989,7 @@ modalEl.addEventListener('touchend', function(e) {
         <span data-lang="es">Sus datos</span>
       </p>
       <div class="checkout-form">
-        <input class="checkout-input" type="text" id="chkName" placeholder="Full name" autocomplete="name">
+        <input class="checkout-input" type="text" id="chkName" placeholder="Nome completo" autocomplete="name">
         <input class="checkout-input" type="email" id="chkEmail" placeholder="E-mail" autocomplete="email">
         <input class="checkout-input" type="tel" id="chkPhone" placeholder="WhatsApp · Phone" autocomplete="tel">
       </div>
@@ -3304,7 +3312,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var footer = document.querySelector('footer');
   if (!footer) return;
   var linksHtml = '<div class="footer-bottom" style="margin-top:32px;">' +
-    '<p>© 2025 <span class="notranslate" translate="no">G.O.A.T Packages</span>. All rights reserved.</p>' +
+    '<p>© 2025 <span class="notranslate" translate="no">G.O.A.T Packages</span>. Todos os direitos reservados.</p>' +
     '<p>CNPJ 52.929.182/0001-83</p>' +
     '<p style="margin-bottom:16px;"><a href="https://www.instagram.com/goat.packages" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--cream-dim);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color=\'#E1306C\'" onmouseout="this.style.color=\'var(--cream-dim)\'"><svg xmlns=\'http://www.w3.org/2000/svg\' width=\'22\' height=\'22\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><rect x=\'2\' y=\'2\' width=\'20\' height=\'20\' rx=\'5\' ry=\'5\'/><path d=\'M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z\'/><line x1=\'17.5\' y1=\'6.5\' x2=\'17.51\' y2=\'6.5\'/></svg><span style=\'font-size:12px;letter-spacing:0.1em;\'>@goat.packages</span></a></p>' +
     '<div style="margin-bottom:24px;">' +
@@ -3357,6 +3365,8 @@ document.addEventListener('DOMContentLoaded', function() {
     '</span>' +
     '</div></div>';
   footer.insertAdjacentHTML('beforeend', linksHtml);
+  // ensure PT is active after footer HTML is injected
+  setLang('pt');
 });
 var STRIPE_LINKS = {
   'PLUS EDITION': 'https://buy.stripe.com/eVq6oAfPR9x6eRd8zp2Ry06',
