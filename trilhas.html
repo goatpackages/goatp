@@ -155,10 +155,10 @@ nav { background: transparent !important; border-bottom: none !important; }
 
 /* Touch devices: always show Explore label */
 
-@keyframes explore-blink{0%{opacity:0.9;}35%{opacity:0.05;}70%{opacity:0.9;}100%{opacity:0.9;}}
+@keyframes explore-blink{0%{opacity:1;}30%{opacity:0;}60%{opacity:1;}100%{opacity:1;}}
 @media(hover:none){
-  .exp-img-wrap::after{opacity:0.9;transform:translateY(0);}
-  .exp-img-wrap.did-blink::after{animation:explore-blink 0.65s ease forwards;}
+  .exp-img-wrap::after{opacity:1;transform:translateY(0);transition:none;}
+  .exp-img-wrap.did-blink::after{animation:explore-blink 0.9s ease 1 forwards;}
   a.exp-card:active{box-shadow:0 0 0 1px rgba(200,169,126,0.6);}
 }
 
@@ -324,7 +324,7 @@ nav { background: transparent !important; border-bottom: none !important; }
 (function(){var p=document.querySelector('.hero-path');if(!p)return;window.addEventListener('scroll',function(){p.classList.toggle('scrolled',window.scrollY>80);},{passive:true});})();
 </script>
 <script>
-if(window.matchMedia("(hover:none)").matches){var _ob=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("did-blink");_ob.unobserve(e.target);}});},{threshold:0.3});document.querySelectorAll(".exp-img-wrap").forEach(function(el){_ob.observe(el);});}
+var _ob=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("did-blink");void e.target.offsetWidth;e.target.classList.add("did-blink");_ob.unobserve(e.target);}});},{threshold:0.4});document.querySelectorAll(".exp-img-wrap").forEach(function(el){_ob.observe(el);});
 </script>
 </body>
 </html>
