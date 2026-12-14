@@ -3690,16 +3690,11 @@ function goToSection(id) {
       b.style.transition = tr || 'transform .38s cubic-bezier(.4,0,.2,1),opacity .38s ease,background .3s,border-color .3s,box-shadow .3s';
       b.style.transform = 'translateX('+x.toFixed(1)+'px) scale('+sc+')';
       b.style.opacity = op;
-      b.style.zIndex = Math.abs(x) < 10 ? '2' : '1';
-      if(Math.abs(x) < 10){
-        b.style.background = 'rgba(200,169,126,0.22)';
-        b.style.borderColor = 'rgba(200,169,126,0.9)';
-        b.style.boxShadow = '0 4px 24px rgba(200,169,126,0.35)';
-      } else {
-        b.style.background = '';
-        b.style.borderColor = '';
-        b.style.boxShadow = '';
-      }
+      var g = 1 - t;
+      b.style.zIndex = t < 0.5 ? '2' : '1';
+      b.style.background = 'rgba(200,169,126,'+(g*0.22).toFixed(3)+')';
+      b.style.borderColor = 'rgba(200,169,126,'+(0.28+g*0.62).toFixed(3)+')';
+      b.style.boxShadow = g > 0.05 ? '0 4px '+(g*24).toFixed(0)+'px rgba(200,169,126,'+(g*0.35).toFixed(3)+')' : 'none';
     });
   }
 
