@@ -161,7 +161,7 @@ nav { background: transparent !important; border-bottom: none !important; }
 
 @keyframes explore-blink{0%{opacity:1;}18%{opacity:0;}36%{opacity:1;}54%{opacity:0;}72%{opacity:1;}100%{opacity:1;}}
 @media(hover:none){
-  .exp-img-wrap::after{opacity:1;transform:translateY(0);transition:none;}
+  .exp-img-wrap::after{opacity:1;transform:translateY(0);transition:none;font-size:13px !important;padding:9px 18px !important;letter-spacing:0.16em !important;border:1px solid rgba(200,169,126,0.5) !important;background:rgba(0,0,0,0.80) !important;}
   .exp-img-wrap.did-blink::after{animation:explore-blink 1.2s ease 1 forwards;}
   a.exp-card:active{box-shadow:0 0 0 1px rgba(200,169,126,0.6);}
 }
