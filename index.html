@@ -1,7 +1,7 @@
 
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
@@ -116,14 +116,27 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ─── LANG BAR ─── */
 .lang-bar {
-  display: none !important;
   position: fixed; top: 0; left: 0; right: 0; z-index: 300;
-  background: transparent;
+  background: rgba(0,0,0,0.55);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px);
-  padding: 8px 48px;
-  display: flex; justify-content: flex-end; align-items: center; gap: 4px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  padding: 6px 48px;
+  display: flex; justify-content: flex-end; align-items: center;
 }
+/* Google Translate widget overrides */
+#google_translate_element .goog-te-gadget-simple {
+  background: transparent !important; border: none !important; padding: 0 !important;
+}
+#google_translate_element .goog-te-gadget-simple a,
+#google_translate_element .goog-te-gadget-simple a span {
+  color: rgba(255,255,255,0.65) !important; font-size: 11px !important;
+  letter-spacing: 0.12em !important; text-transform: uppercase; font-weight: 600;
+  text-decoration: none !important;
+}
+#google_translate_element .goog-te-gadget-simple img { display: none !important; }
+/* suppress GT top banner */
+.goog-te-banner-frame, iframe.skiptranslate { display: none !important; }
+body { top: 0 !important; }
 .lang-btn {
   background: none; border: none;
   color: var(--white);
@@ -138,7 +151,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ─── NAV ─── */
 nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  position: fixed; top: 32px; left: 0; right: 0; z-index: 200;
   padding: 0 48px;
   display: flex; align-items: center; justify-content: space-between;
   height: 96px;
@@ -1452,8 +1465,9 @@ nav { background: transparent !important; }
 
 /* MOBILE FIX */
 @media(max-width:1024px){
+  .lang-bar { padding: 5px 16px !important; }
   .nav-logo-text { display: none !important; }
-  nav { padding: 0 16px !important; }
+  nav { padding: 0 16px !important; top: 28px !important; }
   .hero { padding: 0 20px 48px !important; }
   .hero-title { font-size: clamp(28px, 8vw, 44px) !important; }
   .hero-nav-btns {
@@ -1490,15 +1504,13 @@ nav { background: transparent !important; }
 <body>
 
 <!-- LANG BAR -->
-<div class="lang-bar">
-  <button class="lang-btn" onclick="setLang('pt')">PT</button>
-  <span class="lang-divider">|</span>
-  <button class="lang-btn active" onclick="setLang('en')">EN</button>
-  <span class="lang-divider">|</span>
-  <button class="lang-btn" onclick="setLang('fr')">FR</button>
-  <span class="lang-divider">|</span>
-  <button class="lang-btn" onclick="setLang('es')">ES</button>
-</div>
+<div class="lang-bar" id="google_translate_element"></div>
+<script>
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:'pt',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');
+}
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <!-- NAV -->
 <nav>
@@ -1507,14 +1519,14 @@ nav { background: transparent !important; }
     <span class="nav-logo-text notranslate" translate="no"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
   </div>
   <ul class="nav-links">
-    <li><a href="#pacotes"><span data-lang="pt">Pacotes</span><span data-lang="en" class="on">Packages</span><span data-lang="fr">Forfaits</span><span data-lang="es">Paquetes</span></a></li>
-    <li><a href="#missao"><span data-lang="pt">Missão</span><span data-lang="en" class="on">Mission</span><span data-lang="fr">Mission</span><span data-lang="es">Misión</span></a></li>
-    <li><a href="#overview"><span data-lang="pt">Visão Geral</span><span data-lang="en" class="on">Overview</span><span data-lang="fr">Aperçu</span><span data-lang="es">Resumen</span></a></li>
-    <li><a href="#contato"><span data-lang="pt">Contato</span><span data-lang="en" class="on">Contact</span><span data-lang="fr">Contact</span><span data-lang="es">Contacto</span></a></li>
-    <li><a href="#impacto-social"><span data-lang="pt">Impacto Social</span><span data-lang="en" class="on">Social Impact</span><span data-lang="fr">Impact Social</span><span data-lang="es">Impacto Social</span></a></li>
+    <li><a href="#pacotes"><span data-lang="pt" class="on">Pacotes</span><span data-lang="en">Packages</span><span data-lang="fr">Forfaits</span><span data-lang="es">Paquetes</span></a></li>
+    <li><a href="#missao"><span data-lang="pt" class="on">Missão</span><span data-lang="en">Mission</span><span data-lang="fr">Mission</span><span data-lang="es">Misión</span></a></li>
+    <li><a href="#overview"><span data-lang="pt" class="on">Visão Geral</span><span data-lang="en">Overview</span><span data-lang="fr">Aperçu</span><span data-lang="es">Resumen</span></a></li>
+    <li><a href="#contato"><span data-lang="pt" class="on">Contato</span><span data-lang="en">Contact</span><span data-lang="fr">Contact</span><span data-lang="es">Contacto</span></a></li>
+    <li><a href="#impacto-social"><span data-lang="pt" class="on">Impacto Social</span><span data-lang="en">Social Impact</span><span data-lang="fr">Impact Social</span><span data-lang="es">Impacto Social</span></a></li>
   </ul>
   <button class="nav-cta" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
-    <span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span>
+    <span data-lang="pt" class="on">Reservar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span>
   </button>
   <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -1534,10 +1546,10 @@ nav { background: transparent !important; }
         </div>
       </div>
     </li>
-    <li><a href="#" onclick="goToSection('missao');return false;">Mission</a></li>
-    <li><a href="#" onclick="goToSection('overview');return false;">Overview</a></li>
-    <li><a href="#" onclick="goToSection('contato');return false;">Contact</a></li>
-    <li><a href="#" onclick="goToSection('socialImpactContent');return false;">Social Impact</a></li>
+    <li><a href="#" onclick="goToSection('missao');return false;">Missão</a></li>
+    <li><a href="#" onclick="goToSection('overview');return false;">Visão Geral</a></li>
+    <li><a href="#" onclick="goToSection('contato');return false;">Contato</a></li>
+    <li><a href="#" onclick="goToSection('socialImpactContent');return false;">Impacto Social</a></li>
     <li><a href="https://www.instagram.com/goat.packages" target="_blank" rel="noopener" onclick="toggleMobileMenu()" style="display:inline-flex;align-items:center;gap:10px;"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="url(#igGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FCAF45"/><stop offset="50%" stop-color="#FD1D1D"/><stop offset="100%" stop-color="#833AB4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span class="ig-text">Instagram</span></a></li>
   </ul>
   <div style="padding-top:24px; text-align:center;">
@@ -1562,14 +1574,14 @@ nav { background: transparent !important; }
     <p class="hero-eyebrow"><span style="color:#009c3b">Brasil</span> · <span style="color:#ffdf00">Rio de Janeiro</span></p>
     <h1 class="hero-title notranslate" translate="no">G.O.A.T<br>PACKAGES</h1>
     <p class="hero-sub">
-      <span data-lang="pt">Conforto · Entretenimento · Segurança</span>
-      <span data-lang="en" class="on">Comfort · Entertainment · Safety</span>
+      <span data-lang="pt" class="on">Conforto · Entretenimento · Segurança</span>
+      <span data-lang="en">Comfort · Entertainment · Safety</span>
       <span data-lang="fr">Confort · Divertissement · Sécurité</span>
       <span data-lang="es">Confort · Entretenimiento · Seguridad</span>
     </p>
     <div class="hero-nav-btns">
-      <button class="hero-nav-btn" onclick="window.location.href='transport.html'"><span class="btn-icon">🚐</span>Transport</button>
-      <button class="hero-nav-btn" onclick="window.location.href='experiences.html'"><span class="btn-icon">🗺️</span>Experiences</button>
+      <button class="hero-nav-btn" onclick="window.location.href='transport.html'"><span class="btn-icon">🚐</span>Transporte</button>
+      <button class="hero-nav-btn" onclick="window.location.href='experiences.html'"><span class="btn-icon">🗺️</span>Experiências</button>
       <button class="hero-nav-btn" onclick="window.location.href='concierge.html'"><span class="btn-icon">💎</span>Concierge</button>
     </div>
     <div class="hero-dots" id="heroDots" style="display:none"></div>
@@ -1584,19 +1596,19 @@ nav { background: transparent !important; }
 <section class="journey-sec" id="jornada">
   <div class="journey-inner">
     <p class="journey-eyebrow">Rio de Janeiro</p>
-    <h2 class="journey-title"><span data-lang="pt">Comece Sua Jornada</span><span data-lang="en" class="on">Start Your Journey</span><span data-lang="fr">Commencez Votre Voyage</span><span data-lang="es">Comienza Tu Viaje</span></h2>
+    <h2 class="journey-title"><span data-lang="pt" class="on">Comece Sua Jornada</span><span data-lang="en">Start Your Journey</span><span data-lang="fr">Commencez Votre Voyage</span><span data-lang="es">Comienza Tu Viaje</span></h2>
     <div class="journey-cards">
       <a class="journey-card" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20somos%20um%20casal%20e%20gostar%C3%ADamos%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20GOAT%20no%20Rio." target="_blank" rel="noopener">
         <img src="casal-cover.png" alt="Casais" loading="lazy">
-        <div class="journey-card-label"><span data-lang="pt">Casais</span><span data-lang="en" class="on">Couples</span><span data-lang="fr">Couples</span><span data-lang="es">Parejas</span></div>
+        <div class="journey-card-label"><span data-lang="pt" class="on">Casais</span><span data-lang="en">Couples</span><span data-lang="fr">Couples</span><span data-lang="es">Parejas</span></div>
       </a>
       <a class="journey-card" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20viajamos%20em%20fam%C3%ADlia%20e%20gostar%C3%ADamos%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20GOAT%20no%20Rio." target="_blank" rel="noopener">
         <img src="familia-cover.png" alt="Família" loading="lazy">
-        <div class="journey-card-label"><span data-lang="pt">Família</span><span data-lang="en" class="on">Families</span><span data-lang="fr">Familles</span><span data-lang="es">Familias</span></div>
+        <div class="journey-card-label"><span data-lang="pt" class="on">Família</span><span data-lang="en">Families</span><span data-lang="fr">Familles</span><span data-lang="es">Familias</span></div>
       </a>
       <a class="journey-card" href="friends.html">
         <img src="morro-dois-irmaos-grupo.jpeg" alt="Amigos" loading="lazy">
-        <div class="journey-card-label"><span data-lang="pt">Amigos</span><span data-lang="en" class="on">Friends</span><span data-lang="fr">Amis</span><span data-lang="es">Amigos</span></div>
+        <div class="journey-card-label"><span data-lang="pt" class="on">Amigos</span><span data-lang="en">Friends</span><span data-lang="fr">Amis</span><span data-lang="es">Amigos</span></div>
       </a>
       <a class="journey-card" href="solo.html">
         <img src="solo-cover.png" alt="Solo" loading="lazy">
@@ -1610,12 +1622,12 @@ nav { background: transparent !important; }
 <section class="packages" id="pacotes">
   <div class="packages-header">
     <div>
-      <p class="section-label"><span data-lang="pt">Escolha sua edição</span><span data-lang="en" class="on">Choose your edition</span><span data-lang="fr">Choisissez votre édition</span><span data-lang="es">Elige tu edición</span></p>
-      <h2 class="section-title"><span data-lang="pt">Três níveis.<br>Uma cidade.</span><span data-lang="en" class="on">Three tiers.<br>One city.</span><span data-lang="fr">Trois niveaux.<br>Une ville.</span><span data-lang="es">Tres niveles.<br>Una ciudad.</span></h2>
+      <p class="section-label"><span data-lang="pt" class="on">Escolha sua edição</span><span data-lang="en">Choose your edition</span><span data-lang="fr">Choisissez votre édition</span><span data-lang="es">Elige tu edición</span></p>
+      <h2 class="section-title"><span data-lang="pt" class="on">Três níveis.<br>Uma cidade.</span><span data-lang="en">Three tiers.<br>One city.</span><span data-lang="fr">Trois niveaux.<br>Une ville.</span><span data-lang="es">Tres niveles.<br>Una ciudad.</span></h2>
     </div>
     <p class="packages-header-desc">
-      <span data-lang="pt">Selecione a edição disponível e descubra o que está incluído.</span>
-      <span data-lang="en" class="on">Select the available edition and discover what's included.</span>
+      <span data-lang="pt" class="on">Selecione a edição disponível e descubra o que está incluído.</span>
+      <span data-lang="en">Select the available edition and discover what's included.</span>
       <span data-lang="fr">Sélectionnez l'édition disponible et découvrez ce qui est inclus.</span>
       <span data-lang="es">Selecciona la edición disponible y descubre qué está incluido.</span>
     </p>
@@ -1627,20 +1639,20 @@ nav { background: transparent !important; }
         <video autoplay muted loop playsinline style="pointer-events:none; position:absolute; inset:0; width:100%; height:100%; object-fit:fill; transform:scaleX(1.3);">
           <source src="casa1.mov" type="video/mp4">
         </video>
-        <div class="pkg-cover-version"><span data-lang="pt">Plus Edition</span><span data-lang="en" class="on">Plus Edition</span><span data-lang="fr">Plus Edition</span><span data-lang="es">Plus Edition</span></div>
+        <div class="pkg-cover-version"><span data-lang="pt" class="on">Plus Edition</span><span data-lang="en">Plus Edition</span><span data-lang="fr">Plus Edition</span><span data-lang="es">Plus Edition</span></div>
         <div class="pkg-cover-title">
         </div>
       </div>
       <div class="pkg-body" style="background: transparent;">
-        <button class="pkg-ver-mais" onclick="openModal('black')"><span data-lang="pt">Ver mais</span><span data-lang="en" class="on">See more</span><span data-lang="fr">Voir plus</span><span data-lang="es">Ver más</span></button>
-        <p class="pkg-tagline"><span data-lang="pt">Viva o Rio de Janeiro sem limitações. O Pacote Plus combina hospedagem premium, experiências exclusivas, acesso privilegiado aos melhores eventos da cidade e o suporte de uma rede local de confiança, permitindo que você explore cada momento com conforto, segurança e total tranquilidade.</span><span data-lang="en" class="on">Live Rio de Janeiro without limits. The Plus Package combines premium accommodation, exclusive experiences, privileged access to the city's best events and the support of a trusted local network, allowing you to explore every moment with comfort, safety and complete peace of mind.</span><span data-lang="fr">Vivez Rio de Janeiro sans limites. Le Plus Package combine hébergement premium, expériences exclusives, accès privilégié aux meilleurs événements de la ville et le soutien d'un réseau local de confiance, vous permettant d'explorer chaque instant avec confort, sécurité et une tranquillité totale.</span><span data-lang="es">Vive Río de Janeiro sin limitaciones. El Plus Package combina alojamiento premium, experiencias exclusivas, acceso privilegiado a los mejores eventos de la ciudad y el apoyo de una red local de confianza, permitiéndote explorar cada momento con comodidad, seguridad y total tranquilidad.</span></p>
-        <p style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; font-weight:600;"><span data-lang="pt">Plus · 1 semana completa</span><span data-lang="en" class="on">Plus · Full week</span><span data-lang="fr">Plus · Une semaine complète</span><span data-lang="es">Plus · Una semana completa</span></p>
+        <button class="pkg-ver-mais" onclick="openModal('black')"><span data-lang="pt" class="on">Ver mais</span><span data-lang="en">See more</span><span data-lang="fr">Voir plus</span><span data-lang="es">Ver más</span></button>
+        <p class="pkg-tagline"><span data-lang="pt" class="on">Viva o Rio de Janeiro sem limitações. O Pacote Plus combina hospedagem premium, experiências exclusivas, acesso privilegiado aos melhores eventos da cidade e o suporte de uma rede local de confiança, permitindo que você explore cada momento com conforto, segurança e total tranquilidade.</span><span data-lang="en">Live Rio de Janeiro without limits. The Plus Package combines premium accommodation, exclusive experiences, privileged access to the city's best events and the support of a trusted local network, allowing you to explore every moment with comfort, safety and complete peace of mind.</span><span data-lang="fr">Vivez Rio de Janeiro sans limites. Le Plus Package combine hébergement premium, expériences exclusives, accès privilégié aux meilleurs événements de la ville et le soutien d'un réseau local de confiance, vous permettant d'explorer chaque instant avec confort, sécurité et une tranquillité totale.</span><span data-lang="es">Vive Río de Janeiro sin limitaciones. El Plus Package combina alojamiento premium, experiencias exclusivas, acceso privilegiado a los mejores eventos de la ciudad y el apoyo de una red local de confianza, permitiéndote explorar cada momento con comodidad, seguridad y total tranquilidad.</span></p>
+        <p style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; font-weight:600;"><span data-lang="pt" class="on">Plus · 1 semana completa</span><span data-lang="en">Plus · Full week</span><span data-lang="fr">Plus · Une semaine complète</span><span data-lang="es">Plus · Una semana completa</span></p>
         <p style="font-size:16px; color:var(--cream); margin-bottom:4px; letter-spacing:0.05em;"><s>$1,000 <span style="color:rgba(232,228,220,0.45); font-weight:400;">USD</span></s></p>
-        <p style="font-size:22px; font-weight:700; color:var(--white); letter-spacing:0.04em; margin-bottom:12px;" id="blackPriceDisplay">$890 <span id="blackCurrencyLabel" style="font-size:15px; font-weight:400; color:rgba(255,255,255,0.38); letter-spacing:0.06em; margin-right:8px;">USD</span><span style="font-size:12px; font-weight:400; color:var(--cream-dim); letter-spacing:0.1em;"><span data-lang="pt">por pessoa</span><span data-lang="en" class="on">per person</span><span data-lang="fr">par personne</span><span data-lang="es">por persona</span></span><span style="font-size:16px; font-weight:400; color:var(--gold); letter-spacing:0.12em; margin-left:10px;"><span data-lang="pt">· 7 noites</span><span data-lang="en" class="on">· 7 nights</span><span data-lang="fr">· 7 nuits</span><span data-lang="es">· 7 noches</span></span></p>
-        <p style="font-size:12px; color:var(--gold); letter-spacing:0.07em; line-height:1.7; margin-bottom:16px; border:1px solid var(--gold); padding:10px 14px; background:rgba(180,145,80,0.08);"><span data-lang="pt">⚠ A ativação deste pacote está condicionada à confirmação mínima de 14 participantes inscritos.</span><span data-lang="en" class="on">⚠ The activation of this package is subject to a minimum confirmation of 14 registered participants.</span><span data-lang="fr">⚠ L'activation de ce forfait est conditionnée à la confirmation d'un minimum de 14 participants inscrits.</span><span data-lang="es">⚠ La activación de este paquete está condicionada a la confirmación mínima de 14 participantes inscritos.</span></p>
-        <button class="pkg-btn" id="blackCartBtn" onclick="addBlackToCart()"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span></button>
+        <p style="font-size:22px; font-weight:700; color:var(--white); letter-spacing:0.04em; margin-bottom:12px;" id="blackPriceDisplay">$890 <span id="blackCurrencyLabel" style="font-size:15px; font-weight:400; color:rgba(255,255,255,0.38); letter-spacing:0.06em; margin-right:8px;">USD</span><span style="font-size:12px; font-weight:400; color:var(--cream-dim); letter-spacing:0.1em;"><span data-lang="pt" class="on">por pessoa</span><span data-lang="en">per person</span><span data-lang="fr">par personne</span><span data-lang="es">por persona</span></span><span style="font-size:16px; font-weight:400; color:var(--gold); letter-spacing:0.12em; margin-left:10px;"><span data-lang="pt" class="on">· 7 noites</span><span data-lang="en">· 7 nights</span><span data-lang="fr">· 7 nuits</span><span data-lang="es">· 7 noches</span></span></p>
+        <p style="font-size:12px; color:var(--gold); letter-spacing:0.07em; line-height:1.7; margin-bottom:16px; border:1px solid var(--gold); padding:10px 14px; background:rgba(180,145,80,0.08);"><span data-lang="pt" class="on">⚠ A ativação deste pacote está condicionada à confirmação mínima de 14 participantes inscritos.</span><span data-lang="en">⚠ The activation of this package is subject to a minimum confirmation of 14 registered participants.</span><span data-lang="fr">⚠ L'activation de ce forfait est conditionnée à la confirmation d'un minimum de 14 participants inscrits.</span><span data-lang="es">⚠ La activación de este paquete está condicionada a la confirmación mínima de 14 participantes inscritos.</span></p>
+        <button class="pkg-btn" id="blackCartBtn" onclick="addBlackToCart()"><span data-lang="pt" class="on">Reservar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span></button>
         <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--border);">
-          <p style="font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--cream-dim); margin-bottom:10px;"><span data-lang="pt">Também disponível · estadia mais curta</span><span data-lang="en" class="on">Also available · shorter stay</span><span data-lang="fr">Également disponible · séjour plus court</span><span data-lang="es">También disponible · estancia más corta</span></p>
+          <p style="font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--cream-dim); margin-bottom:10px;"><span data-lang="pt" class="on">Também disponível · estadia mais curta</span><span data-lang="en">Also available · shorter stay</span><span data-lang="fr">Également disponible · séjour plus court</span><span data-lang="es">También disponible · estancia más corta</span></p>
           <div style="border:1px solid var(--border-strong); padding:12px 14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
               <div>
@@ -1652,9 +1664,9 @@ nav { background: transparent !important; }
             </div>
             <div style="display:flex; gap:8px; margin-top:10px;">
               <button style="flex:1; height:28px; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; font-weight:600; border:1px solid rgba(255,255,255,0.3); background:transparent; color:var(--white); cursor:pointer;" onclick="openExpressModal()">
-                <span data-lang="pt">Ver mais</span><span data-lang="en" class="on">See more</span><span data-lang="fr">Voir plus</span><span data-lang="es">Ver más</span>
+                <span data-lang="pt" class="on">Ver mais</span><span data-lang="en">See more</span><span data-lang="fr">Voir plus</span><span data-lang="es">Ver más</span>
               </button>
-              <button style="flex:1; height:28px; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; font-weight:600; border:none; background:rgba(255,255,255,0.85); color:var(--black); cursor:pointer;" onclick="addToCart('PLUS EDITION','<span class=\'notranslate\' translate=\'no\'>Plus Express</span> — 4 Days / 3 Nights', 520 * currentRate, 'https://buy.stripe.com/28E5kw0UXcJifVh2b12Ry04')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span></button>
+              <button style="flex:1; height:28px; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; font-weight:600; border:none; background:rgba(255,255,255,0.85); color:var(--black); cursor:pointer;" onclick="addToCart('PLUS EDITION','<span class=\'notranslate\' translate=\'no\'>Plus Express</span> — 4 Days / 3 Nights', 520 * currentRate, 'https://buy.stripe.com/28E5kw0UXcJifVh2b12Ry04')"><span data-lang="pt" class="on">Reservar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span></button>
             </div>
           </div>
         </div>
@@ -1664,44 +1676,44 @@ nav { background: transparent !important; }
     <div class="pkg-card pkg-gold" id="goldCard">
       <div class="pkg-cover" style="cursor:default;">
         <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Platinum Edition" loading="lazy">
-        <div class="pkg-cover-version"><span data-lang="pt">Versão Platinum</span><span data-lang="en" class="on">Platinum Edition</span><span data-lang="fr">Édition Platinum</span><span data-lang="es">Versión Platinum</span></div>
+        <div class="pkg-cover-version"><span data-lang="pt" class="on">Versão Platinum</span><span data-lang="en">Platinum Edition</span><span data-lang="fr">Édition Platinum</span><span data-lang="es">Versión Platinum</span></div>
         <div class="pkg-cover-title">
         </div>
       </div>
       <div class="pkg-body" style="background: transparent;">
-        <button class="pkg-ver-mais" disabled><span data-lang="pt">Ver mais</span><span data-lang="en" class="on">See more</span><span data-lang="fr">Voir plus</span><span data-lang="es">Ver más</span></button>
-        <p class="pkg-tagline"><span data-lang="pt">A porta de entrada para uma experiência premium no Rio de Janeiro. O Pacote Platinum reúne hospedagem selecionada, festas e atrações turísticas, trilhas e experiências autênticas para quem deseja aproveitar o melhor do Rio com conforto, segurança e praticidade. Uma semana de diversão, comodidade e momentos inesquecíveis na Cidade Maravilhosa.</span><span data-lang="en" class="on">The gateway to a premium experience in Rio de Janeiro. The Platinum Package combines selected accommodation, parties and tourist attractions, hikes and authentic experiences for those who want to enjoy the best of Rio with comfort, safety and convenience. A week of fun, comfort and unforgettable moments in the Marvellous City.</span><span data-lang="fr">La porte d'entrée vers une expérience premium à Rio de Janeiro. Le Forfait Platinum réunit hébergement sélectionné, fêtes et attractions touristiques, randonnées et expériences authentiques. Une semaine de plaisir, de confort et de moments inoubliables dans la Ville Merveilleuse.</span><span data-lang="es">La puerta de entrada a una experiencia premium en Río de Janeiro. El Paquete Platinum reúne alojamiento seleccionado, fiestas y atracciones turísticas, senderismo y experiencias auténticas. Una semana de diversión, comodidad y momentos inolvidables en la Ciudad Maravillosa.</span></p>
+        <button class="pkg-ver-mais" disabled><span data-lang="pt" class="on">Ver mais</span><span data-lang="en">See more</span><span data-lang="fr">Voir plus</span><span data-lang="es">Ver más</span></button>
+        <p class="pkg-tagline"><span data-lang="pt" class="on">A porta de entrada para uma experiência premium no Rio de Janeiro. O Pacote Platinum reúne hospedagem selecionada, festas e atrações turísticas, trilhas e experiências autênticas para quem deseja aproveitar o melhor do Rio com conforto, segurança e praticidade. Uma semana de diversão, comodidade e momentos inesquecíveis na Cidade Maravilhosa.</span><span data-lang="en">The gateway to a premium experience in Rio de Janeiro. The Platinum Package combines selected accommodation, parties and tourist attractions, hikes and authentic experiences for those who want to enjoy the best of Rio with comfort, safety and convenience. A week of fun, comfort and unforgettable moments in the Marvellous City.</span><span data-lang="fr">La porte d'entrée vers une expérience premium à Rio de Janeiro. Le Forfait Platinum réunit hébergement sélectionné, fêtes et attractions touristiques, randonnées et expériences authentiques. Une semaine de plaisir, de confort et de moments inoubliables dans la Ville Merveilleuse.</span><span data-lang="es">La puerta de entrada a una experiencia premium en Río de Janeiro. El Paquete Platinum reúne alojamiento seleccionado, fiestas y atracciones turísticas, senderismo y experiencias auténticas. Una semana de diversión, comodidad y momentos inolvidables en la Ciudad Maravillosa.</span></p>
         <p style="display:none" id="goldPriceDisplay"></p>
-        <p style="font-size:12px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; border:1px solid var(--gold); display:inline-block; padding:5px 12px; margin-bottom:16px;"><span data-lang="pt">Temporariamente fechado</span><span data-lang="en" class="on">Temporarily closed</span><span data-lang="fr">Temporairement fermé</span><span data-lang="es">Temporalmente cerrado</span></p>
-        <button class="pkg-btn" disabled style="opacity:0.35; cursor:not-allowed;"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span></button>
+        <p style="font-size:12px; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; border:1px solid var(--gold); display:inline-block; padding:5px 12px; margin-bottom:16px;"><span data-lang="pt" class="on">Temporariamente fechado</span><span data-lang="en">Temporarily closed</span><span data-lang="fr">Temporairement fermé</span><span data-lang="es">Temporalmente cerrado</span></p>
+        <button class="pkg-btn" disabled style="opacity:0.35; cursor:not-allowed;"><span data-lang="pt" class="on">Reservar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span></button>
       </div>
     </div>
     <!-- DIAMOND -->
     <div class="pkg-card pkg-diamond" id="diamondCard">
       <div class="pkg-cover" id="diamondCover" onclick="openModal('diamond')">
         <img id="diamondCoverImg" src="GOAT DIAMOND clubb" alt="Diamond Residence" loading="lazy">
-        <div class="pkg-cover-version"><span data-lang="pt">Versão Diamond</span><span data-lang="en" class="on">Diamond Edition</span><span data-lang="fr">Édition Diamond</span><span data-lang="es">Versión Diamond</span></div>
+        <div class="pkg-cover-version"><span data-lang="pt" class="on">Versão Diamond</span><span data-lang="en">Diamond Edition</span><span data-lang="fr">Édition Diamond</span><span data-lang="es">Versión Diamond</span></div>
         <div class="pkg-cover-title">
         </div>
         <div class="diamond-slide-caption"><span id="diamondCoverCaption">Beach club com vista pro mar</span></div>
       </div>
       <div class="pkg-body" style="background: transparent;">
-        <button class="pkg-ver-mais" onclick="openModal('diamond')"><span data-lang="pt">Ver mais</span><span data-lang="en" class="on">See more</span><span data-lang="fr">Voir plus</span><span data-lang="es">Ver más</span></button>
-        <p class="pkg-tagline"><span data-lang="pt">Uma semana de luxo, acesso exclusivo a experiências exclusivas na cidade mais icônica do Brasil.</span><span data-lang="en" class="on">A week of luxury, exclusive access to exclusive experiences in the most iconic city in Brazil.</span><span data-lang="fr">Une semaine de luxe, accès exclusif à des expériences exclusives dans la ville la plus emblématique du Brésil.</span><span data-lang="es">Una semana de lujo, acceso exclusivo a experiencias exclusivas en la ciudad más icónica de Brasil.</span></p>
+        <button class="pkg-ver-mais" onclick="openModal('diamond')"><span data-lang="pt" class="on">Ver mais</span><span data-lang="en">See more</span><span data-lang="fr">Voir plus</span><span data-lang="es">Ver más</span></button>
+        <p class="pkg-tagline"><span data-lang="pt" class="on">Uma semana de luxo, acesso exclusivo a experiências exclusivas na cidade mais icônica do Brasil.</span><span data-lang="en">A week of luxury, exclusive access to exclusive experiences in the most iconic city in Brazil.</span><span data-lang="fr">Une semaine de luxe, accès exclusif à des expériences exclusives dans la ville la plus emblématique du Brésil.</span><span data-lang="es">Una semana de lujo, acceso exclusivo a experiencias exclusivas en la ciudad más icónica de Brasil.</span></p>
         <div style="margin-bottom:20px; display:flex; flex-direction:column; gap:6px;">
-          <p style="font-size:11px; letter-spacing:0.08em; color:var(--cream-dim); line-height:1.7;"><span data-lang="pt">Para aqueles que não seguem tendências. Eles as criam.</span><span data-lang="en" class="on">For those who don't follow trends. They set them.</span><span data-lang="fr">Pour ceux qui ne suivent pas les tendances. Ils les créent.</span><span data-lang="es">Para quienes no siguen tendencias. Las crean.</span></p>
-          <p style="font-size:11px; letter-spacing:0.08em; color:var(--cream-dim); line-height:1.7;"><span data-lang="pt">Onde o extraordinário se torna o padrão.</span><span data-lang="en" class="on">Where the extraordinary becomes the standard.</span><span data-lang="fr">Là où l'extraordinaire devient la norme.</span><span data-lang="es">Donde lo extraordinario se convierte en el estándar.</span></p>
-          <p style="font-size:11px; letter-spacing:0.08em; color:var(--cream-dim); line-height:1.7;"><span data-lang="pt">Uma experiência reservada para quem exige o melhor.</span><span data-lang="en" class="on">An experience reserved for those who demand the best.</span><span data-lang="fr">Une expérience réservée à ceux qui exigent le meilleur.</span><span data-lang="es">Una experiencia reservada para quienes exigen lo mejor.</span></p>
-          <p style="font-size:11px; letter-spacing:0.08em; color:var(--cream-dim); line-height:1.7;"><span data-lang="pt">O luxo não é um privilégio. É um estilo de vida.</span><span data-lang="en" class="on">Luxury is not a privilege. It's a lifestyle.</span><span data-lang="fr">Le luxe n'est pas un privilège. C'est un art de vivre.</span><span data-lang="es">El lujo no es un privilegio. Es un estilo de vida.</span></p>
-          <p style="font-size:11px; letter-spacing:0.08em; color:var(--ice); font-weight:500; line-height:1.7;"><span data-lang="pt">Viva o Rio como poucos podem viver.</span><span data-lang="en" class="on">Live Rio like only a few can.</span><span data-lang="fr">Vivez Rio comme peu peuvent le faire.</span><span data-lang="es">Vive Río como pocos pueden vivirlo.</span></p>
+          <p style="font-size:11px; letter-spacing:0.08em; color:var(--cream-dim); line-height:1.7;"><span data-lang="pt" class="on">Para aqueles que não seguem tendências. Eles as criam.</span><span data-lang="en">For those who don't follow trends. They set them.</span><span data-lang="fr">Pour ceux qui ne suivent pas les tendances. Ils les créent.</span><span data-lang="es">Para quienes no siguen tendencias. Las crean.</span></p>
+          <p style="font-size:11px; letter-spacing:0.08em; color:var(--cream-dim); line-height:1.7;"><span data-lang="pt" class="on">Onde o extraordinário se torna o padrão.</span><span data-lang="en">Where the extraordinary becomes the standard.</span><span data-lang="fr">Là où l'extraordinaire devient la norme.</span><span data-lang="es">Donde lo extraordinario se convierte en el estándar.</span></p>
+          <p style="font-size:11px; letter-spacing:0.08em; color:var(--cream-dim); line-height:1.7;"><span data-lang="pt" class="on">Uma experiência reservada para quem exige o melhor.</span><span data-lang="en">An experience reserved for those who demand the best.</span><span data-lang="fr">Une expérience réservée à ceux qui exigent le meilleur.</span><span data-lang="es">Una experiencia reservada para quienes exigen lo mejor.</span></p>
+          <p style="font-size:11px; letter-spacing:0.08em; color:var(--cream-dim); line-height:1.7;"><span data-lang="pt" class="on">O luxo não é um privilégio. É um estilo de vida.</span><span data-lang="en">Luxury is not a privilege. It's a lifestyle.</span><span data-lang="fr">Le luxe n'est pas un privilège. C'est un art de vivre.</span><span data-lang="es">El lujo no es un privilegio. Es un estilo de vida.</span></p>
+          <p style="font-size:11px; letter-spacing:0.08em; color:var(--ice); font-weight:500; line-height:1.7;"><span data-lang="pt" class="on">Viva o Rio como poucos podem viver.</span><span data-lang="en">Live Rio like only a few can.</span><span data-lang="fr">Vivez Rio comme peu peuvent le faire.</span><span data-lang="es">Vive Río como pocos pueden vivirlo.</span></p>
         </div>
         <p style="font-size:12px; color:var(--cream-dim); letter-spacing:0.04em; line-height:1.8; margin-bottom:20px; border-left:2px solid var(--ice); padding-left:14px;">
-          <span data-lang="pt">O preço desta versão é estabelecido mediante consulta e negociação direta com a nossa equipe. Para mais informações, entre em contato.</span>
-          <span data-lang="en" class="on">The price of this version is established through direct consultation and negotiation with our team. For more information, please get in touch.</span>
+          <span data-lang="pt" class="on">O preço desta versão é estabelecido mediante consulta e negociação direta com a nossa equipe. Para mais informações, entre em contato.</span>
+          <span data-lang="en">The price of this version is established through direct consultation and negotiation with our team. For more information, please get in touch.</span>
           <span data-lang="fr">Le prix de cette version est établi par consultation et négociation directe avec notre équipe. Pour plus d'informations, contactez-nous.</span>
           <span data-lang="es">El precio de esta versión se establece mediante consulta y negociación directa con nuestro equipo. Para más información, contáctenos.</span>
         </p>
-        <p style="font-size:12px; color:var(--ice); letter-spacing:0.1em; text-transform:uppercase; border:1px solid var(--ice); display:inline-block; padding:5px 12px; margin-bottom:16px;"><span data-lang="pt">Temporariamente inativo</span><span data-lang="en" class="on">Temporarily inactive</span><span data-lang="fr">Temporairement inactif</span><span data-lang="es">Temporalmente inactivo</span></p>
+        <p style="font-size:12px; color:var(--ice); letter-spacing:0.1em; text-transform:uppercase; border:1px solid var(--ice); display:inline-block; padding:5px 12px; margin-bottom:16px;"><span data-lang="pt" class="on">Temporariamente inativo</span><span data-lang="en">Temporarily inactive</span><span data-lang="fr">Temporairement inactif</span><span data-lang="es">Temporalmente inactivo</span></p>
       </div>
     </div>
   </div>
@@ -1745,22 +1757,22 @@ nav { background: transparent !important; }
 
     <!-- SOBRE NÓS -->
     <div class="about-box" id="overview">
-      <p class="section-label" style="margin-bottom:32px; color:var(--gold);"><span data-lang="pt">Quem somos</span><span data-lang="en" class="on">About us</span><span data-lang="fr">Qui sommes-nous</span><span data-lang="es">Quiénes somos</span></p>
+      <p class="section-label" style="margin-bottom:32px; color:var(--gold);"><span data-lang="pt" class="on">Quem somos</span><span data-lang="en">About us</span><span data-lang="fr">Qui sommes-nous</span><span data-lang="es">Quiénes somos</span></p>
 
       <!-- O Serviço -->
       <div style="margin-bottom:48px;">
-        <p class="section-label" style="margin-bottom:16px; color:var(--gold);"><span data-lang="pt">O Serviço</span><span data-lang="en" class="on">The Service</span><span data-lang="fr">Le Service</span><span data-lang="es">El Servicio</span></p>
+        <p class="section-label" style="margin-bottom:16px; color:var(--gold);"><span data-lang="pt" class="on">O Serviço</span><span data-lang="en">The Service</span><span data-lang="fr">Le Service</span><span data-lang="es">El Servicio</span></p>
         <div style="display:flex; align-items:flex-start; gap:32px;">
           <img src="logo.png" alt="G.O.A.T Rio" style="height:160px; width:auto; flex-shrink:0;" translate="no">
           <div class="about-text">
             <div class="overview-preview">
-              <span data-lang="pt"><p>Somos uma equipe de profissionais com mais de 10 anos de experiência no turismo, que desenvolveu uma rede de parceiros selecionados para oferecer uma experiência completa e confiável, com hospedagem, transporte e atrações cuidadosamente organizados.</p></span>
-              <span data-lang="en" class="on"><p>We are a team of professionals with over 10 years of experience in tourism, who have developed a network of selected partners to offer a complete and reliable experience, with accommodation, transportation and attractions carefully organised.</p></span>
+              <span data-lang="pt" class="on"><p>Somos uma equipe de profissionais com mais de 10 anos de experiência no turismo, que desenvolveu uma rede de parceiros selecionados para oferecer uma experiência completa e confiável, com hospedagem, transporte e atrações cuidadosamente organizados.</p></span>
+              <span data-lang="en"><p>We are a team of professionals with over 10 years of experience in tourism, who have developed a network of selected partners to offer a complete and reliable experience, with accommodation, transportation and attractions carefully organised.</p></span>
               <span data-lang="fr"><p>Nous sommes une équipe de professionnels avec plus de 10 ans d'expérience dans le tourisme, qui a développé un réseau de partenaires sélectionnés pour offrir une expérience complète et fiable, avec hébergement, transport et attractions soigneusement organisés.</p></span>
               <span data-lang="es"><p>Somos un equipo de profesionales con más de 10 años de experiencia en el turismo, que ha desarrollado una red de socios seleccionados para ofrecer una experiencia completa y confiable, con alojamiento, transporte y atracciones cuidadosamente organizados.</p></span>
             </div>
             <button class="overview-read-more" onclick="openOverviewModal('service')">
-              <span data-lang="pt">Ver mais</span><span data-lang="en" class="on">Read more</span><span data-lang="fr">Lire plus</span><span data-lang="es">Ver más</span>
+              <span data-lang="pt" class="on">Ver mais</span><span data-lang="en">Read more</span><span data-lang="fr">Lire plus</span><span data-lang="es">Ver más</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
           </div>
@@ -1778,13 +1790,13 @@ nav { background: transparent !important; }
           </div>
           <div class="about-text">
             <div class="overview-preview">
-              <span data-lang="pt"><p>Sou Carlos, nascido e criado na Rocinha, a maior favela da América Latina. Aprendi 3 a 4 línguas de forma autônoma, abrindo portas que eu jamais imaginava cruzar. Em 2015 viajei para a Suíça e a Alemanha por dois meses, algo que parecia impossível para um menino da favela.</p></span>
-              <span data-lang="en" class="on"><p>I'm Carlos, born and raised in Rocinha, the largest favela in Latin America. I learned 3 to 4 languages on my own, opening doors I never imagined crossing. In 2015 I travelled to Switzerland and Germany for two months, something that seemed impossible for a kid from the favela.</p></span>
+              <span data-lang="pt" class="on"><p>Sou Carlos, nascido e criado na Rocinha, a maior favela da América Latina. Aprendi 3 a 4 línguas de forma autônoma, abrindo portas que eu jamais imaginava cruzar. Em 2015 viajei para a Suíça e a Alemanha por dois meses, algo que parecia impossível para um menino da favela.</p></span>
+              <span data-lang="en"><p>I'm Carlos, born and raised in Rocinha, the largest favela in Latin America. I learned 3 to 4 languages on my own, opening doors I never imagined crossing. In 2015 I travelled to Switzerland and Germany for two months, something that seemed impossible for a kid from the favela.</p></span>
               <span data-lang="fr"><p>Je suis Carlos, né et grandi à Rocinha, la plus grande favela d'Amérique latine. J'ai appris 3 à 4 langues par moi-même, ouvrant des portes que je n'imaginais jamais franchir. En 2015 j'ai voyagé en Suisse et en Allemagne pendant deux mois, quelque chose qui semblait impossible pour un enfant de la favela.</p></span>
               <span data-lang="es"><p>Soy Carlos, nacido y criado en Rocinha, la favela más grande de América Latina. Aprendí 3 a 4 idiomas por mi cuenta, abriendo puertas que nunca imaginé cruzar. En 2015 viajé a Suiza y Alemania durante dos meses, algo que parecía imposible para un niño de la favela.</p></span>
             </div>
             <button class="overview-read-more" onclick="openOverviewModal('ceo')">
-              <span data-lang="pt">Ver mais</span><span data-lang="en" class="on">Read more</span><span data-lang="fr">Lire plus</span><span data-lang="es">Ver más</span>
+              <span data-lang="pt" class="on">Ver mais</span><span data-lang="en">Read more</span><span data-lang="fr">Lire plus</span><span data-lang="es">Ver más</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
           </div>
@@ -1799,17 +1811,17 @@ nav { background: transparent !important; }
 <section class="mission" id="missao">
   <div class="mission-inner">
     <div class="mission-body">
-      <p class="section-label"><span data-lang="pt">Nossa missão</span><span data-lang="en" class="on">Our mission</span><span data-lang="fr">Notre mission</span><span data-lang="es">Nuestra misión</span></p>
+      <p class="section-label"><span data-lang="pt" class="on">Nossa missão</span><span data-lang="en">Our mission</span><span data-lang="fr">Notre mission</span><span data-lang="es">Nuestra misión</span></p>
       <h2 class="section-title">
-        <span data-lang="pt">Rio Além dos<br>Cartões Postais.</span>
-        <span data-lang="en" class="on">Rio Beyond<br>the Postcards.</span>
+        <span data-lang="pt" class="on">Rio Além dos<br>Cartões Postais.</span>
+        <span data-lang="en">Rio Beyond<br>the Postcards.</span>
         <span data-lang="fr">Rio Au-delà<br>des Cartes Postales.</span>
         <span data-lang="es">Río Más Allá<br>de las Postales.</span>
       </h2>
-      <div data-lang="pt">
+      <div data-lang="pt" class="on">
         <p>Nascemos para transformar a maneira como você vivencia o Rio de Janeiro. Reunimos tudo o que você precisa em um único pacote, para que aproveite a cidade com liberdade, segurança e tranquilidade.</p>
       </div>
-      <div data-lang="en" class="on">
+      <div data-lang="en">
         <p>We were born to transform the way you experience Rio de Janeiro. We bring everything you need together in one package, so you can enjoy the city with freedom, safety and peace of mind.</p>
       </div>
       <div data-lang="fr">
@@ -1822,22 +1834,22 @@ nav { background: transparent !important; }
         <div class="pillar">
           <span class="pillar-num">01</span>
           <div class="pillar-body">
-            <h4><span data-lang="pt">Conforto</span><span data-lang="en" class="on">Comfort</span><span data-lang="fr">Confort</span><span data-lang="es">Confort</span></h4>
-            <p><span data-lang="pt">Casa exclusiva com piscina, bar 24h e brunch diário incluídos.</span><span data-lang="en" class="on">Exclusive house with pool, 24h bar and daily brunch included.</span><span data-lang="fr">Maison exclusive avec piscine, bar 24h et brunch quotidien inclus.</span><span data-lang="es">Casa exclusiva con piscina, bar 24h y brunch diario incluidos.</span></p>
+            <h4><span data-lang="pt" class="on">Conforto</span><span data-lang="en">Comfort</span><span data-lang="fr">Confort</span><span data-lang="es">Confort</span></h4>
+            <p><span data-lang="pt" class="on">Casa exclusiva com piscina, bar 24h e brunch diário incluídos.</span><span data-lang="en">Exclusive house with pool, 24h bar and daily brunch included.</span><span data-lang="fr">Maison exclusive avec piscine, bar 24h et brunch quotidien inclus.</span><span data-lang="es">Casa exclusiva con piscina, bar 24h y brunch diario incluidos.</span></p>
           </div>
         </div>
         <div class="pillar">
           <span class="pillar-num">02</span>
           <div class="pillar-body">
-            <h4><span data-lang="pt">Entretenimento</span><span data-lang="en" class="on">Entertainment</span><span data-lang="fr">Divertissement</span><span data-lang="es">Entretenimiento</span></h4>
-            <p><span data-lang="pt">Festas e atividades cuidadosamente programadas durante toda a sua estadia conosco.</span><span data-lang="en" class="on">Parties and activities carefully planned throughout your entire stay with us.</span><span data-lang="fr">Fêtes et activités soigneusement organisées tout au long de votre séjour avec nous.</span><span data-lang="es">Fiestas y actividades cuidadosamente programadas durante toda su estancia con nosotros.</span></p>
+            <h4><span data-lang="pt" class="on">Entretenimento</span><span data-lang="en">Entertainment</span><span data-lang="fr">Divertissement</span><span data-lang="es">Entretenimiento</span></h4>
+            <p><span data-lang="pt" class="on">Festas e atividades cuidadosamente programadas durante toda a sua estadia conosco.</span><span data-lang="en">Parties and activities carefully planned throughout your entire stay with us.</span><span data-lang="fr">Fêtes et activités soigneusement organisées tout au long de votre séjour avec nous.</span><span data-lang="es">Fiestas y actividades cuidadosamente programadas durante toda su estancia con nosotros.</span></p>
           </div>
         </div>
         <div class="pillar">
           <span class="pillar-num">03</span>
           <div class="pillar-body">
-            <h4><span data-lang="pt">Segurança</span><span data-lang="en" class="on">Safety</span><span data-lang="fr">Sécurité</span><span data-lang="es">Seguridad</span></h4>
-            <p><span data-lang="pt">Nossa equipe de transfer bilíngue estará disponível em cada deslocamento, garantindo que você chegue a todos os destinos com segurança e no horário.</span><span data-lang="en" class="on">Our bilingual transfer team will be available for every journey, ensuring you arrive at every destination safely and on time.</span><span data-lang="fr">Notre équipe de transfert bilingue sera disponible à chaque déplacement, vous garantissant d'arriver à chaque destination en toute sécurité et à l'heure.</span><span data-lang="es">Nuestro equipo de traslado bilingüe estará disponible en cada trayecto, garantizando que llegue a todos los destinos de forma segura y puntual.</span></p>
+            <h4><span data-lang="pt" class="on">Segurança</span><span data-lang="en">Safety</span><span data-lang="fr">Sécurité</span><span data-lang="es">Seguridad</span></h4>
+            <p><span data-lang="pt" class="on">Nossa equipe de transfer bilíngue estará disponível em cada deslocamento, garantindo que você chegue a todos os destinos com segurança e no horário.</span><span data-lang="en">Our bilingual transfer team will be available for every journey, ensuring you arrive at every destination safely and on time.</span><span data-lang="fr">Notre équipe de transfert bilingue sera disponible à chaque déplacement, vous garantissant d'arriver à chaque destination en toute sécurité et à l'heure.</span><span data-lang="es">Nuestro equipo de traslado bilingüe estará disponible en cada trayecto, garantizando que llegue a todos los destinos de forma segura y puntual.</span></p>
           </div>
         </div>
       </div>
@@ -1849,9 +1861,9 @@ nav { background: transparent !important; }
 <section class="contact-sec" id="contato">
   <div class="contact-inner">
     <div>
-      <p class="section-label"><span data-lang="pt">Fale com a gente</span><span data-lang="en" class="on">Get in touch</span><span data-lang="fr">Contactez-nous</span><span data-lang="es">Contáctanos</span></p>
-      <h2 class="section-title"><span data-lang="pt">As vagas são<br>limitadas.</span><span data-lang="en" class="on">Spots are<br>limited.</span><span data-lang="fr">Les places sont<br>limitées.</span><span data-lang="es">Los cupos son<br>limitados.</span></h2>
-      <p class="contact-desc"><span data-lang="pt">Entre em contato direto pelo WhatsApp ou preencha o formulário. Retornamos em até 24 horas.</span><span data-lang="en" class="on">Contact us directly via WhatsApp or fill in the form. We respond within 24 hours.</span><span data-lang="fr">Contactez-nous directement via WhatsApp ou remplissez le formulaire. Réponse sous 24h.</span><span data-lang="es">Contáctanos directamente por WhatsApp o completa el formulario. Respondemos en 24 horas.</span></p>
+      <p class="section-label"><span data-lang="pt" class="on">Fale com a gente</span><span data-lang="en">Get in touch</span><span data-lang="fr">Contactez-nous</span><span data-lang="es">Contáctanos</span></p>
+      <h2 class="section-title"><span data-lang="pt" class="on">As vagas são<br>limitadas.</span><span data-lang="en">Spots are<br>limited.</span><span data-lang="fr">Les places sont<br>limitées.</span><span data-lang="es">Los cupos son<br>limitados.</span></h2>
+      <p class="contact-desc"><span data-lang="pt" class="on">Entre em contato direto pelo WhatsApp ou preencha o formulário. Retornamos em até 24 horas.</span><span data-lang="en">Contact us directly via WhatsApp or fill in the form. We respond within 24 hours.</span><span data-lang="fr">Contactez-nous directement via WhatsApp ou remplissez le formulaire. Réponse sous 24h.</span><span data-lang="es">Contáctanos directamente por WhatsApp o completa el formulario. Respondemos en 24 horas.</span></p>
       <div class="contact-details">
         <div class="contact-detail">
           <span class="contact-detail-label">WhatsApp</span>
@@ -1866,20 +1878,20 @@ nav { background: transparent !important; }
           <span class="contact-detail-value"><a href="https://www.instagram.com/goat.packages" target="_blank" rel="noopener">@goat.packages</a></span>
         </div>
         <div class="contact-detail">
-          <span class="contact-detail-label"><span data-lang="pt">Local</span><span data-lang="en" class="on">Location</span><span data-lang="fr">Lieu</span><span data-lang="es">Ubicación</span></span>
+          <span class="contact-detail-label"><span data-lang="pt" class="on">Local</span><span data-lang="en">Location</span><span data-lang="fr">Lieu</span><span data-lang="es">Ubicación</span></span>
           <span class="contact-detail-value">Brasil, Rio de Janeiro</span>
         </div>
       </div>
     </div>
     <div class="contact-form">
       <div class="form-row">
-        <div class="fgroup"><label><span data-lang="pt">Nome</span><span data-lang="en" class="on">First name</span><span data-lang="fr">Prénom</span><span data-lang="es">Nombre</span></label><input type="text" id="contactFirstName"></div>
-        <div class="fgroup"><label><span data-lang="pt">Sobrenome</span><span data-lang="en" class="on">Last name</span><span data-lang="fr">Nom</span><span data-lang="es">Apellido</span></label><input type="text" id="contactLastName"></div>
+        <div class="fgroup"><label><span data-lang="pt" class="on">Nome</span><span data-lang="en">First name</span><span data-lang="fr">Prénom</span><span data-lang="es">Nombre</span></label><input type="text" id="contactFirstName"></div>
+        <div class="fgroup"><label><span data-lang="pt" class="on">Sobrenome</span><span data-lang="en">Last name</span><span data-lang="fr">Nom</span><span data-lang="es">Apellido</span></label><input type="text" id="contactLastName"></div>
       </div>
       <div class="fgroup"><label>Email</label><input type="email" id="contactEmail"></div>
       <div class="fgroup"><label>WhatsApp</label><input type="tel" id="contactPhone" placeholder="+1..."></div>
       <div class="fgroup">
-        <label><span data-lang="pt">Pacote</span><span data-lang="en" class="on">Package</span><span data-lang="fr">Forfait</span><span data-lang="es">Paquete</span></label>
+        <label><span data-lang="pt" class="on">Pacote</span><span data-lang="en">Package</span><span data-lang="fr">Forfait</span><span data-lang="es">Paquete</span></label>
         <select>
           <option>PLUS</option>
           <option>PLATINUM</option>
@@ -1888,7 +1900,7 @@ nav { background: transparent !important; }
         </select>
       </div>
       <div class="fgroup">
-        <label><span data-lang="pt">Datas preferidas</span><span data-lang="en" class="on">Preferred dates</span><span data-lang="fr">Dates souhaitées</span><span data-lang="es">Fechas preferidas</span></label>
+        <label><span data-lang="pt" class="on">Datas preferidas</span><span data-lang="en">Preferred dates</span><span data-lang="fr">Dates souhaitées</span><span data-lang="es">Fechas preferidas</span></label>
         <div class="date-fields" style="display:flex; gap:12px;">
           <div class="date-field" style="flex:1;">
             <div class="date-field-label" style="font-size:9px; letter-spacing:0.15em; color:var(--cream-dim); margin-bottom:4px;">CHECK IN</div>
@@ -1900,8 +1912,8 @@ nav { background: transparent !important; }
           </div>
         </div>
       </div>
-      <div class="fgroup"><label><span data-lang="pt">Grupo + observações</span><span data-lang="en" class="on">Group + notes</span><span data-lang="fr">Groupe + notes</span><span data-lang="es">Grupo + notas</span></label><textarea></textarea></div>
-      <button class="form-submit"><span data-lang="pt">Enviar mensagem</span><span data-lang="en" class="on">Send message</span><span data-lang="fr">Envoyer</span><span data-lang="es">Enviar mensaje</span></button>
+      <div class="fgroup"><label><span data-lang="pt" class="on">Grupo + observações</span><span data-lang="en">Group + notes</span><span data-lang="fr">Groupe + notes</span><span data-lang="es">Grupo + notas</span></label><textarea></textarea></div>
+      <button class="form-submit"><span data-lang="pt" class="on">Enviar mensagem</span><span data-lang="en">Send message</span><span data-lang="fr">Envoyer</span><span data-lang="es">Enviar mensaje</span></button>
     </div>
   </div>
 </section>
@@ -1911,211 +1923,211 @@ nav { background: transparent !important; }
   <div class="modal" style="max-width:760px;">
     <button class="modal-close" onclick="closeServicesModal()">&#x2715;</button>
     <div class="services-modal-inner">
-      <p class="section-label" style="color:var(--gold); margin-bottom:12px;"><span data-lang="pt">O que oferecemos</span><span data-lang="en" class="on">What we offer</span><span data-lang="fr">Ce que nous offrons</span><span data-lang="es">Lo que ofrecemos</span></p>
-      <h2 class="section-title" style="font-size:32px; line-height:1.05;"><span data-lang="pt">Nossos Serviços</span><span data-lang="en" class="on">Our Services</span><span data-lang="fr">Nos Services</span><span data-lang="es">Nuestros Servicios</span></h2>
+      <p class="section-label" style="color:var(--gold); margin-bottom:12px;"><span data-lang="pt" class="on">O que oferecemos</span><span data-lang="en">What we offer</span><span data-lang="fr">Ce que nous offrons</span><span data-lang="es">Lo que ofrecemos</span></p>
+      <h2 class="section-title" style="font-size:32px; line-height:1.05;"><span data-lang="pt" class="on">Nossos Serviços</span><span data-lang="en">Our Services</span><span data-lang="fr">Nos Services</span><span data-lang="es">Nuestros Servicios</span></h2>
       <div class="services-grid">
         <div class="service-item">
           <div class="service-item-top">
             <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg></div>
-            <span class="service-name"><span data-lang="pt">Hospedagens em apartamentos</span><span data-lang="en" class="on">Apartment stays</span><span data-lang="fr">Séjours en appartement</span><span data-lang="es">Alojamiento en apartamentos</span></span>
+            <span class="service-name"><span data-lang="pt" class="on">Hospedagens em apartamentos</span><span data-lang="en">Apartment stays</span><span data-lang="fr">Séjours en appartement</span><span data-lang="es">Alojamiento en apartamentos</span></span>
           </div>
           <div class="service-details">
             <div>
-              <p class="service-detail-label"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">Incluído</span><span data-lang="en">Included</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Apartamento curado</span><span data-lang="en" class="on">Curated apartment</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Suporte 24h WhatsApp</span><span data-lang="en" class="on">24h WhatsApp support</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Wi-Fi + kit local</span><span data-lang="en" class="on">Wi-Fi + welcome kit</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Apartamento curado</span><span data-lang="en">Curated apartment</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Suporte 24h WhatsApp</span><span data-lang="en">24h WhatsApp support</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Wi-Fi + kit local</span><span data-lang="en">Wi-Fi + welcome kit</span></li>
               </ul>
             </div>
             <div>
-              <p class="service-detail-label"><span data-lang="pt">A Pedido</span><span data-lang="en" class="on">By Request</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">A Pedido</span><span data-lang="en">By Request</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Transfer aeroporto</span><span data-lang="en" class="on">Airport transfer</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Limpeza diária</span><span data-lang="en" class="on">Daily housekeeping</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Chef privativo</span><span data-lang="en" class="on">Private chef</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Transfer aeroporto</span><span data-lang="en">Airport transfer</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Limpeza diária</span><span data-lang="en">Daily housekeeping</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Chef privativo</span><span data-lang="en">Private chef</span></li>
               </ul>
             </div>
           </div>
-          <a class="service-book-btn" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20hospedagem%20no%20Rio." target="_blank" rel="noopener"><span data-lang="pt">Contratar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
+          <a class="service-book-btn" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20hospedagem%20no%20Rio." target="_blank" rel="noopener"><span data-lang="pt" class="on">Contratar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
         </div>
         <div class="service-item">
           <div class="service-item-top">
             <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/><path d="M3 20h18"/></svg></div>
-            <span class="service-name"><span data-lang="pt">Tours pela cidade &amp; trilhas</span><span data-lang="en" class="on">City tours &amp; Hikes</span><span data-lang="fr">Visites de la ville &amp; randonnées</span><span data-lang="es">Tours por la ciudad &amp; senderismo</span></span>
+            <span class="service-name"><span data-lang="pt" class="on">Tours pela cidade &amp; trilhas</span><span data-lang="en">City tours &amp; Hikes</span><span data-lang="fr">Visites de la ville &amp; randonnées</span><span data-lang="es">Tours por la ciudad &amp; senderismo</span></span>
           </div>
           <div class="service-details">
             <div>
-              <p class="service-detail-label"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">Incluído</span><span data-lang="en">Included</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Guia local expert</span><span data-lang="en" class="on">Expert local guide</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Transfer privativo</span><span data-lang="en" class="on">Private transfer</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Hidratação e suporte</span><span data-lang="en" class="on">Hydration &amp; support</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Guia local expert</span><span data-lang="en">Expert local guide</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Transfer privativo</span><span data-lang="en">Private transfer</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Hidratação e suporte</span><span data-lang="en">Hydration &amp; support</span></li>
               </ul>
             </div>
             <div>
-              <p class="service-detail-label"><span data-lang="pt">A Pedido</span><span data-lang="en" class="on">By Request</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">A Pedido</span><span data-lang="en">By Request</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Fotógrafo profissional</span><span data-lang="en" class="on">Professional photographer</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Saída ao amanhecer</span><span data-lang="en" class="on">Sunrise departure</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Grupo privativo</span><span data-lang="en" class="on">Private group</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Fotógrafo profissional</span><span data-lang="en">Professional photographer</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Saída ao amanhecer</span><span data-lang="en">Sunrise departure</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Grupo privativo</span><span data-lang="en">Private group</span></li>
               </ul>
             </div>
           </div>
-          <a class="service-book-btn" href="trilhas.html"><span data-lang="pt">Contratar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
+          <a class="service-book-btn" href="trilhas.html"><span data-lang="pt" class="on">Contratar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
         </div>
         <div class="service-item">
           <div class="service-item-top">
             <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l2-2h8l2 2h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 11h6"/><path d="M7 11V9h10v2"/></svg></div>
-            <span class="service-name"><span data-lang="pt">Translados &amp; transporte privativo</span><span data-lang="en" class="on">Transfers &amp; private transportation</span><span data-lang="fr">Transferts &amp; transport privé</span><span data-lang="es">Traslados &amp; transporte privado</span></span>
+            <span class="service-name"><span data-lang="pt" class="on">Translados &amp; transporte privativo</span><span data-lang="en">Transfers &amp; private transportation</span><span data-lang="fr">Transferts &amp; transport privé</span><span data-lang="es">Traslados &amp; transporte privado</span></span>
           </div>
           <div class="service-details">
             <div>
-              <p class="service-detail-label"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">Incluído</span><span data-lang="en">Included</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Veículo e motorista privativo</span><span data-lang="en" class="on">Private vehicle &amp; driver</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Serviço porta a porta</span><span data-lang="en" class="on">Door-to-door service</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Água a bordo</span><span data-lang="en" class="on">Water on board</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Veículo e motorista privativo</span><span data-lang="en">Private vehicle &amp; driver</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Serviço porta a porta</span><span data-lang="en">Door-to-door service</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Água a bordo</span><span data-lang="en">Water on board</span></li>
               </ul>
             </div>
             <div>
-              <p class="service-detail-label"><span data-lang="pt">A Pedido</span><span data-lang="en" class="on">By Request</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">A Pedido</span><span data-lang="en">By Request</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Cadeirinha infantil</span><span data-lang="en" class="on">Child safety seat</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Multi-paradas customizadas</span><span data-lang="en" class="on">Multi-stop itinerary</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Meet &amp; greet no aeroporto</span><span data-lang="en" class="on">Airport meet &amp; greet</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Cadeirinha infantil</span><span data-lang="en">Child safety seat</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Multi-paradas customizadas</span><span data-lang="en">Multi-stop itinerary</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Meet &amp; greet no aeroporto</span><span data-lang="en">Airport meet &amp; greet</span></li>
               </ul>
             </div>
           </div>
-          <a class="service-book-btn" href="transport.html"><span data-lang="pt">Contratar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
+          <a class="service-book-btn" href="transport.html"><span data-lang="pt" class="on">Contratar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
         </div>
         <div class="service-item">
           <div class="service-item-top">
             <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/></svg></div>
-            <span class="service-name"><span data-lang="pt">Festas</span><span data-lang="en" class="on">Parties</span><span data-lang="fr">Fêtes</span><span data-lang="es">Fiestas</span></span>
+            <span class="service-name"><span data-lang="pt" class="on">Festas</span><span data-lang="en">Parties</span><span data-lang="fr">Fêtes</span><span data-lang="es">Fiestas</span></span>
           </div>
           <div class="service-details">
             <div>
-              <p class="service-detail-label"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">Incluído</span><span data-lang="en">Included</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Seleção curada de festas</span><span data-lang="en" class="on">Curated party selection</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Coordenação de lista</span><span data-lang="en" class="on">Guest list coordination</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Transfer + host local</span><span data-lang="en" class="on">Transfer + local host</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Seleção curada de festas</span><span data-lang="en">Curated party selection</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Coordenação de lista</span><span data-lang="en">Guest list coordination</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Transfer + host local</span><span data-lang="en">Transfer + local host</span></li>
               </ul>
             </div>
             <div>
-              <p class="service-detail-label"><span data-lang="pt">A Pedido</span><span data-lang="en" class="on">By Request</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">A Pedido</span><span data-lang="en">By Request</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Mesa VIP reservada</span><span data-lang="en" class="on">VIP table reservation</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Serviço de bebidas</span><span data-lang="en" class="on">Bottle service</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Fotógrafo dedicado</span><span data-lang="en" class="on">Dedicated photographer</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Mesa VIP reservada</span><span data-lang="en">VIP table reservation</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Serviço de bebidas</span><span data-lang="en">Bottle service</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Fotógrafo dedicado</span><span data-lang="en">Dedicated photographer</span></li>
               </ul>
             </div>
           </div>
-          <a class="service-book-btn" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20festas%20no%20Rio." target="_blank" rel="noopener"><span data-lang="pt">Contratar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
+          <a class="service-book-btn" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20festas%20no%20Rio." target="_blank" rel="noopener"><span data-lang="pt" class="on">Contratar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
         </div>
         <div class="service-item">
           <div class="service-item-top">
             <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M12 10v4"/><path d="M12 2v3"/></svg></div>
-            <span class="service-name"><span data-lang="pt">Passeios de barco &amp; festas náuticas</span><span data-lang="en" class="on">Boat trips &amp; Boat parties</span><span data-lang="fr">Sorties en bateau &amp; fêtes nautiques</span><span data-lang="es">Paseos en barco &amp; fiestas náuticas</span></span>
+            <span class="service-name"><span data-lang="pt" class="on">Passeios de barco &amp; festas náuticas</span><span data-lang="en">Boat trips &amp; Boat parties</span><span data-lang="fr">Sorties en bateau &amp; fêtes nautiques</span><span data-lang="es">Paseos en barco &amp; fiestas náuticas</span></span>
           </div>
           <div class="service-details">
             <div>
-              <p class="service-detail-label"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">Incluído</span><span data-lang="en">Included</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Acesso e coordenação</span><span data-lang="en" class="on">Access &amp; coordination</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Hidratação a bordo</span><span data-lang="en" class="on">Hydration on board</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Suporte da equipe GOAT</span><span data-lang="en" class="on">GOAT team support</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Acesso e coordenação</span><span data-lang="en">Access &amp; coordination</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Hidratação a bordo</span><span data-lang="en">Hydration on board</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Suporte da equipe GOAT</span><span data-lang="en">GOAT team support</span></li>
               </ul>
             </div>
             <div>
-              <p class="service-detail-label"><span data-lang="pt">A Pedido</span><span data-lang="en" class="on">By Request</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">A Pedido</span><span data-lang="en">By Request</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Fotógrafo profissional</span><span data-lang="en" class="on">Professional photographer</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Serviço de drinks</span><span data-lang="en" class="on">Drinks service</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Roteiro personalizado</span><span data-lang="en" class="on">Custom route</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Fotógrafo profissional</span><span data-lang="en">Professional photographer</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Serviço de drinks</span><span data-lang="en">Drinks service</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Roteiro personalizado</span><span data-lang="en">Custom route</span></li>
               </ul>
             </div>
           </div>
-          <a class="service-book-btn" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20gostaria%20de%20contratar%20um%20passeio%20de%20barco%20%2F%20festa%20n%C3%A1utica%20no%20Rio." target="_blank" rel="noopener"><span data-lang="pt">Contratar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
+          <a class="service-book-btn" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20gostaria%20de%20contratar%20um%20passeio%20de%20barco%20%2F%20festa%20n%C3%A1utica%20no%20Rio." target="_blank" rel="noopener"><span data-lang="pt" class="on">Contratar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
         </div>
         <div class="service-item">
           <div class="service-item-top">
             <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M2 12h20"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg></div>
-            <span class="service-name"><span data-lang="pt">Partidas de futebol — ingresso, transfer e guia inclusos</span><span data-lang="en" class="on">Football matches — ticket, transfer &amp; guide included</span><span data-lang="fr">Matchs de football — billet, transfert et guide inclus</span><span data-lang="es">Partidos de fútbol — entrada, traslado y guía incluidos</span></span>
+            <span class="service-name"><span data-lang="pt" class="on">Partidas de futebol — ingresso, transfer e guia inclusos</span><span data-lang="en">Football matches — ticket, transfer &amp; guide included</span><span data-lang="fr">Matchs de football — billet, transfert et guide inclus</span><span data-lang="es">Partidos de fútbol — entrada, traslado y guía incluidos</span></span>
           </div>
           <div class="service-details">
             <div>
-              <p class="service-detail-label"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">Incluído</span><span data-lang="en">Included</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Ingresso para a partida</span><span data-lang="en" class="on">Match ticket</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Transfer ao Maracanã</span><span data-lang="en" class="on">Transfer to Maracanã</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Guia local no jogo</span><span data-lang="en" class="on">Local guide at the match</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Ingresso para a partida</span><span data-lang="en">Match ticket</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Transfer ao Maracanã</span><span data-lang="en">Transfer to Maracanã</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Guia local no jogo</span><span data-lang="en">Local guide at the match</span></li>
               </ul>
             </div>
             <div>
-              <p class="service-detail-label"><span data-lang="pt">A Pedido</span><span data-lang="en" class="on">By Request</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">A Pedido</span><span data-lang="en">By Request</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Cadeira VIP premium</span><span data-lang="en" class="on">VIP premium seating</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Tour no estádio</span><span data-lang="en" class="on">Stadium tour</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Fotógrafo dedicado</span><span data-lang="en" class="on">Dedicated photographer</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Cadeira VIP premium</span><span data-lang="en">VIP premium seating</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Tour no estádio</span><span data-lang="en">Stadium tour</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Fotógrafo dedicado</span><span data-lang="en">Dedicated photographer</span></li>
               </ul>
             </div>
           </div>
-          <a class="service-book-btn" href="football.html"><span data-lang="pt">Contratar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
+          <a class="service-book-btn" href="football.html"><span data-lang="pt" class="on">Contratar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
         </div>
         <div class="service-item">
           <div class="service-item-top">
             <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
-            <span class="service-name"><span data-lang="pt">Ingressos para Sapucaí — Carnaval</span><span data-lang="en" class="on">Sapucaí tickets — Carnival</span><span data-lang="fr">Billets pour le Sapucaí — Carnaval</span><span data-lang="es">Entradas para el Sapucaí — Carnaval</span></span>
+            <span class="service-name"><span data-lang="pt" class="on">Ingressos para Sapucaí — Carnaval</span><span data-lang="en">Sapucaí tickets — Carnival</span><span data-lang="fr">Billets pour le Sapucaí — Carnaval</span><span data-lang="es">Entradas para el Sapucaí — Carnaval</span></span>
           </div>
           <div class="service-details">
             <div>
-              <p class="service-detail-label"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">Incluído</span><span data-lang="en">Included</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Ingresso para o Sambódromo</span><span data-lang="en" class="on">Sambódromo ticket</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Coordenação de acesso</span><span data-lang="en" class="on">Access coordination</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Orientação pré-evento</span><span data-lang="en" class="on">Pre-event briefing</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Ingresso para o Sambódromo</span><span data-lang="en">Sambódromo ticket</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Coordenação de acesso</span><span data-lang="en">Access coordination</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Orientação pré-evento</span><span data-lang="en">Pre-event briefing</span></li>
               </ul>
             </div>
             <div>
-              <p class="service-detail-label"><span data-lang="pt">A Pedido</span><span data-lang="en" class="on">By Request</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">A Pedido</span><span data-lang="en">By Request</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Setor premium (camarote)</span><span data-lang="en" class="on">Premium sector (camarote)</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Transfer ao Sambódromo</span><span data-lang="en" class="on">Transfer to Sambódromo</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Fantasia / adereços</span><span data-lang="en" class="on">Costume &amp; accessories</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Setor premium (camarote)</span><span data-lang="en">Premium sector (camarote)</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Transfer ao Sambódromo</span><span data-lang="en">Transfer to Sambódromo</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Fantasia / adereços</span><span data-lang="en">Costume &amp; accessories</span></li>
               </ul>
             </div>
           </div>
-          <a class="service-book-btn" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20gostaria%20de%20adquirir%20ingressos%20para%20o%20Sapuca%C3%AD%20%E2%80%94%20Carnaval." target="_blank" rel="noopener"><span data-lang="pt">Contratar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
+          <a class="service-book-btn" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20gostaria%20de%20adquirir%20ingressos%20para%20o%20Sapuca%C3%AD%20%E2%80%94%20Carnaval." target="_blank" rel="noopener"><span data-lang="pt" class="on">Contratar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
         </div>
         <div class="service-item">
           <div class="service-item-top">
             <div class="service-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v2"/><path d="M12 16v2"/><path d="M8.5 8.5A4 4 0 0 1 16 12a4 4 0 0 1-4 4"/><path d="M9 15.5A4 4 0 0 1 8 12"/></svg></div>
-            <span class="service-name"><span data-lang="pt">Câmbio &amp; troca de moeda</span><span data-lang="en" class="on">Currency exchange</span><span data-lang="fr">Change de devises</span><span data-lang="es">Cambio de divisas</span></span>
+            <span class="service-name"><span data-lang="pt" class="on">Câmbio &amp; troca de moeda</span><span data-lang="en">Currency exchange</span><span data-lang="fr">Change de devises</span><span data-lang="es">Cambio de divisas</span></span>
           </div>
           <div class="service-details">
             <div>
-              <p class="service-detail-label"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">Incluído</span><span data-lang="en">Included</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Taxa competitiva garantida</span><span data-lang="en" class="on">Competitive rate guaranteed</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Atendimento personalizado</span><span data-lang="en" class="on">Personalized service</span></li>
-                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt">Transação segura</span><span data-lang="en" class="on">Secure transaction</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Taxa competitiva garantida</span><span data-lang="en">Competitive rate guaranteed</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Atendimento personalizado</span><span data-lang="en">Personalized service</span></li>
+                <li class="service-detail-item"><span class="service-detail-check">✓</span><span data-lang="pt" class="on">Transação segura</span><span data-lang="en">Secure transaction</span></li>
               </ul>
             </div>
             <div>
-              <p class="service-detail-label"><span data-lang="pt">A Pedido</span><span data-lang="en" class="on">By Request</span></p>
+              <p class="service-detail-label"><span data-lang="pt" class="on">A Pedido</span><span data-lang="en">By Request</span></p>
               <ul class="service-detail-list">
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Delivery de dinheiro</span><span data-lang="en" class="on">Cash delivery</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Múltiplas moedas</span><span data-lang="en" class="on">Multiple currencies</span></li>
-                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt">Atendimento VIP</span><span data-lang="en" class="on">VIP service</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Delivery de dinheiro</span><span data-lang="en">Cash delivery</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Múltiplas moedas</span><span data-lang="en">Multiple currencies</span></li>
+                <li class="service-detail-item"><span class="service-detail-plus">+</span><span data-lang="pt" class="on">Atendimento VIP</span><span data-lang="en">VIP service</span></li>
               </ul>
             </div>
           </div>
-          <a class="service-book-btn" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20gostaria%20de%20utilizar%20o%20servi%C3%A7o%20de%20c%C3%A2mbio%20%2F%20troca%20de%20moeda." target="_blank" rel="noopener"><span data-lang="pt">Contratar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
+          <a class="service-book-btn" href="https://wa.me/5521995413306?text=Ol%C3%A1%2C%20gostaria%20de%20utilizar%20o%20servi%C3%A7o%20de%20c%C3%A2mbio%20%2F%20troca%20de%20moeda." target="_blank" rel="noopener"><span data-lang="pt" class="on">Contratar</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Contratar</span></a>
         </div>
       </div>
-      <button class="nav-cta" style="margin-top:36px; display:inline-block;" onclick="closeServicesModal(); document.getElementById('contato').scrollIntoView({behavior:'smooth'});"><span data-lang="pt">Reservar agora</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span></button>
+      <button class="nav-cta" style="margin-top:36px; display:inline-block;" onclick="closeServicesModal(); document.getElementById('contato').scrollIntoView({behavior:'smooth'});"><span data-lang="pt" class="on">Reservar agora</span><span data-lang="en">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span></button>
     </div>
   </div>
 </div>
@@ -2146,11 +2158,11 @@ nav { background: transparent !important; }
       </div>
       <div style="display:flex; align-items:center; gap:14px;">
         <span style="font-size:18px; color:var(--gold); min-width:20px; text-align:center;">◈</span>
-        <p style="font-size:13px; color:var(--white); letter-spacing:0.05em; line-height:1.6; margin:0;"><span data-lang="pt">Acomodação</span><span data-lang="en" class="on">Accommodation</span><span data-lang="fr">Hébergement</span><span data-lang="es">Alojamiento</span></p>
+        <p style="font-size:13px; color:var(--white); letter-spacing:0.05em; line-height:1.6; margin:0;"><span data-lang="pt" class="on">Acomodação</span><span data-lang="en">Accommodation</span><span data-lang="fr">Hébergement</span><span data-lang="es">Alojamiento</span></p>
       </div>
       <div style="display:flex; align-items:center; gap:14px;">
         <span style="font-size:18px; color:var(--gold); min-width:20px; text-align:center;">◈</span>
-        <p style="font-size:13px; color:var(--white); letter-spacing:0.05em; line-height:1.6; margin:0;"><span data-lang="pt">Transporte incluso para todas as festas</span><span data-lang="en" class="on">Transport included for all parties</span><span data-lang="fr">Transport inclus pour toutes les fêtes</span><span data-lang="es">Transporte incluido para todas las fiestas</span></p>
+        <p style="font-size:13px; color:var(--white); letter-spacing:0.05em; line-height:1.6; margin:0;"><span data-lang="pt" class="on">Transporte incluso para todas as festas</span><span data-lang="en">Transport included for all parties</span><span data-lang="fr">Transport inclus pour toutes les fêtes</span><span data-lang="es">Transporte incluido para todas las fiestas</span></p>
       </div>
     </div>
   </div>
@@ -2201,7 +2213,7 @@ nav { background: transparent !important; }
 
 <script>
 // ─── LANG ───
-var currentLang = 'en';
+var currentLang = 'pt';
 var currentOpenPkg = null;
 
 var notSureLabels = {pt:'Ainda não sei', en:'Not sure yet', fr:'Pas encore sûr', es:'Aún no lo sé'};
@@ -2452,8 +2464,8 @@ function renderModal(pkg) {
     spotsDiv.style.cssText = 'margin-top:20px;padding:12px 16px;border:1px solid rgba(220,70,70,0.4);border-radius:8px;background:rgba(200,40,40,0.08);display:flex;align-items:center;gap:12px;';
     spotsDiv.innerHTML = '<span style="width:9px;height:9px;border-radius:50%;background:#e05555;flex-shrink:0;display:inline-block;box-shadow:0 0 8px rgba(220,60,60,0.8);"></span>' +
       '<span style="font-size:13px;color:#e08888;font-weight:600;">' +
-      '<span data-lang="pt">⚠ ' + blackSpotsAvailable + ' vagas restantes</span>' +
-      '<span data-lang="en" class="on">⚠ ' + blackSpotsAvailable + ' spots remaining</span>' +
+      '<span data-lang="pt" class="on">⚠ ' + blackSpotsAvailable + ' vagas restantes</span>' +
+      '<span data-lang="en">⚠ ' + blackSpotsAvailable + ' spots remaining</span>' +
       '<span data-lang="fr">⚠ ' + blackSpotsAvailable + ' places restantes</span>' +
       '<span data-lang="es">⚠ ' + blackSpotsAvailable + ' cupos disponibles</span>' +
       '</span>';
@@ -2692,19 +2704,19 @@ modalEl.addEventListener('touchend', function(e) {
     </div>
     <div style="display:flex; flex-direction:column;">
       <div class="map-social" id="socialImpactContent">
-        <p class="section-label"><span data-lang="pt">Impacto social</span><span data-lang="en" class="on">Social impact</span><span data-lang="fr">Impact social</span><span data-lang="es">Impacto social</span></p>
+        <p class="section-label"><span data-lang="pt" class="on">Impacto social</span><span data-lang="en">Social impact</span><span data-lang="fr">Impact social</span><span data-lang="es">Impacto social</span></p>
         <h3 class="map-social-title">
-          <span data-lang="pt">Se desejar, parte da sua experiência também pode estar conectada às comunidades locais.</span>
-          <span data-lang="en" class="on">If you wish, part of your experience can also be connected to local communities.</span>
+          <span data-lang="pt" class="on">Se desejar, parte da sua experiência também pode estar conectada às comunidades locais.</span>
+          <span data-lang="en">If you wish, part of your experience can also be connected to local communities.</span>
           <span data-lang="fr">Si vous le souhaitez, une partie de votre expérience peut également être connectée aux communautés locales.</span>
           <span data-lang="es">Si lo desea, parte de su experiencia también puede estar conectada a las comunidades locales.</span>
         </h3>
         <div class="map-social-text">
-          <span data-lang="pt">
+          <span data-lang="pt" class="on">
             <p>A <span class="notranslate" translate="no">GOAT</span> apoia projetos sociais em comunidades do Rio de Janeiro. Acreditamos que o turismo responsável gera oportunidades, fortalece comunidades e transforma vidas.</p>
             <p>Se desejar conhecer ou contribuir com um dos projetos parceiros durante sua estadia, teremos prazer em conectar você a essas iniciativas.</p>
           </span>
-          <span data-lang="en" class="on">
+          <span data-lang="en">
             <p><span class="notranslate" translate="no">GOAT</span> supports social projects in communities across Rio de Janeiro. We believe responsible tourism creates opportunities, strengthens communities and transforms lives.</p>
             <p>If you'd like to learn about or contribute to one of our partner projects during your stay, we'll be happy to connect you with these initiatives.</p>
           </span>
@@ -2745,18 +2757,18 @@ modalEl.addEventListener('touchend', function(e) {
 <div class="cart-overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
   <div class="cart-drawer">
     <div class="cart-drawer-header">
-      <h3><span data-lang="pt">Carrinho</span><span data-lang="en" class="on">Cart</span><span data-lang="fr">Panier</span><span data-lang="es">Carrito</span></h3>
+      <h3><span data-lang="pt" class="on">Carrinho</span><span data-lang="en">Cart</span><span data-lang="fr">Panier</span><span data-lang="es">Carrito</span></h3>
       <button onclick="closeCart()">✕</button>
     </div>
     <div class="cart-body" id="cartBody">
-      <p class="cart-empty" id="cartEmpty"><span data-lang="pt">Seu carrinho está vazio.</span><span data-lang="en" class="on">Your cart is empty.</span><span data-lang="fr">Votre panier est vide.</span><span data-lang="es">Tu carrito está vacío.</span></p>
+      <p class="cart-empty" id="cartEmpty"><span data-lang="pt" class="on">Seu carrinho está vazio.</span><span data-lang="en">Your cart is empty.</span><span data-lang="fr">Votre panier est vide.</span><span data-lang="es">Tu carrito está vacío.</span></p>
     </div>
     <div class="cart-footer" id="cartFooter" style="display:none;">
       <div class="cart-total-row">
-        <span class="cart-total-label"><span data-lang="pt">Total</span><span data-lang="en" class="on">Total</span><span data-lang="fr">Total</span><span data-lang="es">Total</span></span>
+        <span class="cart-total-label"><span data-lang="pt" class="on">Total</span><span data-lang="en">Total</span><span data-lang="fr">Total</span><span data-lang="es">Total</span></span>
         <span class="cart-total-value" id="cartTotalValue">$0</span>
       </div>
-      <button class="cart-checkout-btn" onclick="openCheckout()"><span data-lang="pt">Finalizar Reserva</span><span data-lang="en" class="on">Complete Booking</span><span data-lang="fr">Finaliser la Réservation</span><span data-lang="es">Finalizar Reserva</span></button>
+      <button class="cart-checkout-btn" onclick="openCheckout()"><span data-lang="pt" class="on">Finalizar Reserva</span><span data-lang="en">Complete Booking</span><span data-lang="fr">Finaliser la Réservation</span><span data-lang="es">Finalizar Reserva</span></button>
     </div>
   </div>
 </div>
@@ -2766,9 +2778,9 @@ modalEl.addEventListener('touchend', function(e) {
   <div class="policy-modal" id="termsModal">
     <div class="policy-drag-handle"></div>
     <button class="policy-close" onclick="closeTerms()">✕</button>
-    <p class="policy-title"><span data-lang="pt">Termos e Condições</span><span data-lang="en" class="on">Terms &amp; Conditions</span><span data-lang="fr">Termes et Conditions</span><span data-lang="es">Términos y Condiciones</span></p>
+    <p class="policy-title"><span data-lang="pt" class="on">Termos e Condições</span><span data-lang="en">Terms &amp; Conditions</span><span data-lang="fr">Termes et Conditions</span><span data-lang="es">Términos y Condiciones</span></p>
 
-    <div data-lang="pt">
+    <div data-lang="pt" class="on">
       <h3>Aceitação dos Termos</h3>
       <p>Ao realizar uma reserva com a <span class="notranslate" translate="no">G.O.A.T Packages</span>, o cliente declara ter lido, compreendido e concordado integralmente com os presentes Termos e Condições.</p>
       <h3>Natureza do Serviço</h3>
@@ -2783,7 +2795,7 @@ modalEl.addEventListener('touchend', function(e) {
       <p>Estes termos são regidos pelas leis brasileiras. Fica eleito o foro da cidade do Rio de Janeiro para dirimir eventuais litígios.</p>
     </div>
 
-    <div data-lang="en" class="on">
+    <div data-lang="en">
       <h3>Acceptance of Terms</h3>
       <p>By making a booking with <span class="notranslate" translate="no">G.O.A.T Packages</span>, the customer declares to have read, understood and fully agreed to these Terms and Conditions.</p>
       <h3>Nature of Service</h3>
@@ -2830,9 +2842,9 @@ modalEl.addEventListener('touchend', function(e) {
   <div class="policy-modal" id="privacyModal">
     <div class="policy-drag-handle"></div>
     <button class="policy-close" onclick="closePrivacy()">✕</button>
-    <p class="policy-title"><span data-lang="pt">Política de Privacidade</span><span data-lang="en" class="on">Privacy Policy</span><span data-lang="fr">Politique de Confidentialité</span><span data-lang="es">Política de Privacidad</span></p>
+    <p class="policy-title"><span data-lang="pt" class="on">Política de Privacidade</span><span data-lang="en">Privacy Policy</span><span data-lang="fr">Politique de Confidentialité</span><span data-lang="es">Política de Privacidad</span></p>
 
-    <div data-lang="pt">
+    <div data-lang="pt" class="on">
       <h3>Dados Coletados</h3>
       <p>Coletamos apenas os dados necessários para processar sua reserva: nome completo, endereço de e-mail e número de telefone (WhatsApp). Dados de pagamento são processados exclusivamente pela Stripe e nunca armazenados em nossos servidores.</p>
       <h3>Uso das Informações</h3>
@@ -2847,7 +2859,7 @@ modalEl.addEventListener('touchend', function(e) {
       <p>Para qualquer dúvida sobre privacidade, entre em contato pelo e-mail contact@goatpackages.com.</p>
     </div>
 
-    <div data-lang="en" class="on">
+    <div data-lang="en">
       <h3>Data Collected</h3>
       <p>We collect only the data necessary to process your booking: full name, email address and phone number (WhatsApp). Payment data is processed exclusively by Stripe and never stored on our servers.</p>
       <h3>Use of Information</h3>
@@ -2888,9 +2900,9 @@ modalEl.addEventListener('touchend', function(e) {
   <div class="policy-modal" id="policyModal">
     <div class="policy-drag-handle"></div>
     <button class="policy-close" onclick="closePolicy()">✕</button>
-    <p class="policy-title"><span data-lang="pt">Política de Reembolso</span><span data-lang="en" class="on">Refund Policy</span><span data-lang="fr">Politique de Remboursement</span><span data-lang="es">Política de Reembolso</span></p>
+    <p class="policy-title"><span data-lang="pt" class="on">Política de Reembolso</span><span data-lang="en">Refund Policy</span><span data-lang="fr">Politique de Remboursement</span><span data-lang="es">Política de Reembolso</span></p>
 
-    <div data-lang="pt">
+    <div data-lang="pt" class="on">
       <h3>Cancelamento e Reembolso</h3>
       <p>Cancelamentos realizados com mais de 30 dias de antecedência da data de check-in têm direito a reembolso integral do valor pago.</p>
       <p>Cancelamentos realizados entre 15 e 30 dias antes do check-in têm direito a reembolso de 50% do valor total.</p>
@@ -2903,7 +2915,7 @@ modalEl.addEventListener('touchend', function(e) {
       <p>Alterações de data estão sujeitas à disponibilidade e devem ser solicitadas com no mínimo 15 dias de antecedência sem custo adicional. Solicitações com menos prazo podem estar sujeitas a uma taxa de remarcação.</p>
     </div>
 
-    <div data-lang="en" class="on">
+    <div data-lang="en">
       <h3>Cancellation and Refund</h3>
       <p>Cancellations made more than 30 days before the check-in date are eligible for a full refund of the amount paid.</p>
       <p>Cancellations made between 15 and 30 days before check-in are eligible for a 50% refund of the total amount.</p>
@@ -2950,14 +2962,14 @@ modalEl.addEventListener('touchend', function(e) {
 
     <p class="checkout-eyebrow"><span class="notranslate" translate="no">G.O.A.T Packages</span></p>
     <h2 class="checkout-title">
-      <span data-lang="pt">Reserva Privada</span>
-      <span data-lang="en" class="on">Private Booking</span>
+      <span data-lang="pt" class="on">Reserva Privada</span>
+      <span data-lang="en">Private Booking</span>
       <span data-lang="fr">Réservation Privée</span>
       <span data-lang="es">Reserva Privada</span>
     </h2>
     <p class="checkout-intro">
-      <span data-lang="pt">Nosso concierge cuidará de cada detalhe da sua experiência no Rio.</span>
-      <span data-lang="en" class="on">Our concierge will take care of every detail of your Rio experience.</span>
+      <span data-lang="pt" class="on">Nosso concierge cuidará de cada detalhe da sua experiência no Rio.</span>
+      <span data-lang="en">Our concierge will take care of every detail of your Rio experience.</span>
       <span data-lang="fr">Notre concierge s'occupera de chaque détail de votre expérience à Rio.</span>
       <span data-lang="es">Nuestro concierge se encargará de cada detalle de su experiencia en Río.</span>
     </p>
@@ -2967,8 +2979,8 @@ modalEl.addEventListener('touchend', function(e) {
     <div id="checkoutFormWrap">
       <hr class="checkout-divider">
       <p class="checkout-section">
-        <span data-lang="pt">Período desejado</span>
-        <span data-lang="en" class="on">Preferred dates</span>
+        <span data-lang="pt" class="on">Período desejado</span>
+        <span data-lang="en">Preferred dates</span>
         <span data-lang="fr">Période souhaitée</span>
         <span data-lang="es">Período deseado</span>
       </p>
@@ -2985,8 +2997,8 @@ modalEl.addEventListener('touchend', function(e) {
       </div>
       <p id="dateAvailError" style="display:none;color:#e08888;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;margin:-8px 0 16px;"></p>
       <p class="checkout-section">
-        <span data-lang="pt">Seus dados</span>
-        <span data-lang="en" class="on">Your details</span>
+        <span data-lang="pt" class="on">Seus dados</span>
+        <span data-lang="en">Your details</span>
         <span data-lang="fr">Vos coordonnées</span>
         <span data-lang="es">Sus datos</span>
       </p>
@@ -2999,20 +3011,20 @@ modalEl.addEventListener('touchend', function(e) {
 
       <div style="margin-top: 8px;">
         <a class="checkout-pay-btn" id="chkPayBtn" href="https://buy.stripe.com/eVq6oAfPR9x6eRd8zp2Ry06" onclick="return validateCheckout(this)" style="display:block;text-align:center;text-decoration:none;">
-          <span data-lang="pt">Confirmar reserva</span>
-          <span data-lang="en" class="on">Confirm booking</span>
+          <span data-lang="pt" class="on">Confirmar reserva</span>
+          <span data-lang="en">Confirm booking</span>
           <span data-lang="fr">Confirmer la réservation</span>
           <span data-lang="es">Confirmar reserva</span>
         </a>
         <p class="checkout-secure">
-          <span data-lang="pt">Pagamento 100% seguro via Stripe</span>
-          <span data-lang="en" class="on">100% secure payment via Stripe</span>
+          <span data-lang="pt" class="on">Pagamento 100% seguro via Stripe</span>
+          <span data-lang="en">100% secure payment via Stripe</span>
           <span data-lang="fr">Paiement 100% sécurisé via Stripe</span>
           <span data-lang="es">Pago 100% seguro vía Stripe</span>
         </p>
         <span class="checkout-policy-link" onclick="openPolicy()">
-          <span data-lang="pt">Política de Reembolso</span>
-          <span data-lang="en" class="on">Refund Policy</span>
+          <span data-lang="pt" class="on">Política de Reembolso</span>
+          <span data-lang="en">Refund Policy</span>
           <span data-lang="fr">Politique de Remboursement</span>
           <span data-lang="es">Política de Reembolso</span>
         </span>
@@ -3022,14 +3034,14 @@ modalEl.addEventListener('touchend', function(e) {
     <div class="checkout-success" id="checkoutSuccess">
       <div class="checkout-success-icon">✦</div>
       <h3>
-        <span data-lang="pt">Solicitação recebida.</span>
-        <span data-lang="en" class="on">Request received.</span>
+        <span data-lang="pt" class="on">Solicitação recebida.</span>
+        <span data-lang="en">Request received.</span>
         <span data-lang="fr">Demande reçue.</span>
         <span data-lang="es">Solicitud recibida.</span>
       </h3>
       <p>
-        <span data-lang="pt">Um de nossos concierges entrará em contato em até 2 horas para confirmar todos os detalhes da sua experiência.</span>
-        <span data-lang="en" class="on">One of our concierges will reach out within 2 hours to confirm every detail of your experience.</span>
+        <span data-lang="pt" class="on">Um de nossos concierges entrará em contato em até 2 horas para confirmar todos os detalhes da sua experiência.</span>
+        <span data-lang="en">One of our concierges will reach out within 2 hours to confirm every detail of your experience.</span>
         <span data-lang="fr">L'un de nos concierges vous contactera dans les 2 heures pour confirmer tous les détails de votre expérience.</span>
         <span data-lang="es">Uno de nuestros concierges se pondrá en contacto en 2 horas para confirmar cada detalle de su experiencia.</span>
       </p>
@@ -3200,7 +3212,7 @@ function renderCart() {
   var empty = document.getElementById('cartEmpty');
   var total = 0;
   if (cart.length === 0) {
-    body.innerHTML = '<p class="cart-empty"><span data-lang="pt">Seu carrinho está vazio.</span><span data-lang="en" class="on">Your cart is empty.</span><span data-lang="fr">Votre panier est vide.</span><span data-lang="es">Tu carrito está vacío.</span></p>';
+    body.innerHTML = '<p class="cart-empty"><span data-lang="pt" class="on">Seu carrinho está vazio.</span><span data-lang="en">Your cart is empty.</span><span data-lang="fr">Votre panier est vide.</span><span data-lang="es">Tu carrito está vacío.</span></p>';
     footer.style.display = 'none';
     document.getElementById('cartFab').style.display = 'none';
     document.getElementById('cartBadge').textContent = '0';
@@ -3243,14 +3255,14 @@ function openCheckout() {
     summary += '<div class="checkout-summary-name">' + item.name + ', ' + item.edition + '</div>';
     if (item.name === 'PLUS EDITION') {
       summary += '<div style="font-size:11px;color:#e08888;margin-top:3px;font-weight:500;">' +
-        '<span data-lang="pt">⚠ ' + blackSpotsAvailable + ' vagas restantes</span>' +
-        '<span data-lang="en" class="on">⚠ ' + blackSpotsAvailable + ' spots remaining</span>' +
+        '<span data-lang="pt" class="on">⚠ ' + blackSpotsAvailable + ' vagas restantes</span>' +
+        '<span data-lang="en">⚠ ' + blackSpotsAvailable + ' spots remaining</span>' +
         '<span data-lang="fr">⚠ ' + blackSpotsAvailable + ' places restantes</span>' +
         '<span data-lang="es">⚠ ' + blackSpotsAvailable + ' cupos disponibles</span>' +
         '</div>';
     }
   });
-  summary += '<div style="margin-top:8px;"><span class="checkout-summary-price">' + formatPrice(total) + '</span> <span class="checkout-summary-sub"><span data-lang="pt">por pessoa</span><span data-lang="en" class="on">per person</span><span data-lang="fr">par personne</span><span data-lang="es">por persona</span></span></div>';
+  summary += '<div style="margin-top:8px;"><span class="checkout-summary-price">' + formatPrice(total) + '</span> <span class="checkout-summary-sub"><span data-lang="pt" class="on">por pessoa</span><span data-lang="en">per person</span><span data-lang="fr">par personne</span><span data-lang="es">por persona</span></span></div>';
   document.getElementById('checkoutSummary').innerHTML = summary;
   var firstName = (document.getElementById('contactFirstName') || {}).value || '';
   var lastName = (document.getElementById('contactLastName') || {}).value || '';
@@ -3348,20 +3360,20 @@ document.addEventListener('DOMContentLoaded', function() {
     '</div>' +
     '<div style="display:flex;gap:20px;flex-wrap:wrap;">' +
     '<span class="footer-legal-link" onclick="openPolicy()">' +
-      '<span data-lang="pt">Política de Reembolso</span>' +
-      '<span data-lang="en" class="on">Refund Policy</span>' +
+      '<span data-lang="pt" class="on">Política de Reembolso</span>' +
+      '<span data-lang="en">Refund Policy</span>' +
       '<span data-lang="fr">Politique de Remboursement</span>' +
       '<span data-lang="es">Política de Reembolso</span>' +
     '</span>' +
     '<span class="footer-legal-link" onclick="openTerms()">' +
-      '<span data-lang="pt">Termos e Condições</span>' +
-      '<span data-lang="en" class="on">Terms &amp; Conditions</span>' +
+      '<span data-lang="pt" class="on">Termos e Condições</span>' +
+      '<span data-lang="en">Terms &amp; Conditions</span>' +
       '<span data-lang="fr">Termes et Conditions</span>' +
       '<span data-lang="es">Términos y Condiciones</span>' +
     '</span>' +
     '<span class="footer-legal-link" onclick="openPrivacy()">' +
-      '<span data-lang="pt">Privacidade</span>' +
-      '<span data-lang="en" class="on">Privacy</span>' +
+      '<span data-lang="pt" class="on">Privacidade</span>' +
+      '<span data-lang="en">Privacy</span>' +
       '<span data-lang="fr">Confidentialité</span>' +
       '<span data-lang="es">Privacidad</span>' +
     '</span>' +

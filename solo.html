@@ -110,6 +110,9 @@ nav{background:rgba(6,12,24,0.20) !important;}
   .cta-bar{padding:48px 20px;}
   .social-banner{flex-direction:column;gap:16px;padding:28px 24px;}
 }
+/* Google Translate */
+.goog-te-banner-frame,iframe.skiptranslate{display:none !important;}
+body{top:0 !important;}
 </style>
 </head>
 <body>
@@ -120,7 +123,7 @@ nav{background:rgba(6,12,24,0.20) !important;}
     <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='index.html'">← Back</button>
+    <button class="nav-back" onclick="window.location.href='index.html'">← Voltar</button>
     <button class="nav-book" onclick="window.location.href='index.html#contato'">Book Now</button>
   </div>
 </nav>
@@ -326,5 +329,8 @@ nav{background:rgba(6,12,24,0.20) !important;}
 <script>
 (function(){var p=document.querySelector('.hero-path');if(!p)return;window.addEventListener('scroll',function(){p.classList.toggle('scrolled',window.scrollY>80);},{passive:true});})();
 </script>
+<div id="google_translate_element" style="display:none"></div>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'pt',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>

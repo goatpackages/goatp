@@ -200,6 +200,9 @@ nav { background: transparent !important; border-bottom: none !important; }
   .section { padding: 48px 20px !important; }
   .hero { padding: 0 20px 48px !important; }
 }
+/* Google Translate */
+.goog-te-banner-frame,iframe.skiptranslate{display:none !important;}
+body{top:0 !important;}
 </style>
 </head>
 <body>
@@ -210,7 +213,7 @@ nav { background: transparent !important; border-bottom: none !important; }
     <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='index.html'">← Back</button>
+    <button class="nav-back" onclick="window.location.href='index.html'">← Voltar</button>
     <button class="nav-book" onclick="window.location.href='index.html#contato'">Book Now</button>
   </div>
 </nav>
@@ -344,5 +347,8 @@ var _ob=new IntersectionObserver(function(entries){
 },{threshold:0.4});
 document.querySelectorAll('.exp-img-wrap').forEach(function(el){_ob.observe(el);});
 </script>
+<div id="google_translate_element" style="display:none"></div>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'pt',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>

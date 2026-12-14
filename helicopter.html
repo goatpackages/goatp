@@ -221,6 +221,9 @@ nav { background: transparent !important; border-bottom: none !important; }
 .customize-toggle.check-toggle.open{transform:scale(1.3);color:#e5c97e;}
 .customize-item-desc{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease;font-size:11.5px;color:rgba(232,228,220,0.55);line-height:1.75;padding-right:36px;}
 .customize-item-desc.open{max-height:120px;padding-top:9px;}
+/* Google Translate */
+.goog-te-banner-frame,iframe.skiptranslate{display:none !important;}
+body{top:0 !important;}
 </style>
 </head>
 <body>
@@ -231,7 +234,7 @@ nav { background: transparent !important; border-bottom: none !important; }
     <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='experiences.html'">← Experiences</button>
+    <button class="nav-back" onclick="window.location.href='experiences.html'">← Experiências</button>
     <button class="nav-book" onclick="window.location.href='index.html#contato'">Book Now</button>
   </div>
 </nav>
@@ -401,5 +404,8 @@ function toggleCustomize(top){
 <script>
 if(window.matchMedia("(hover:none),(pointer:coarse)").matches){var _ob=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("did-blink");void e.target.offsetWidth;e.target.classList.add("did-blink");_ob.unobserve(e.target);}});},{threshold:0.4});document.querySelectorAll(".exp-img-wrap").forEach(function(el){_ob.observe(el);});}
 </script>
+<div id="google_translate_element" style="display:none"></div>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'pt',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
