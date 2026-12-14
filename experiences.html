@@ -155,8 +155,10 @@ nav { background: transparent !important; border-bottom: none !important; }
 /* Touch devices: always show Explore label */
 @keyframes explore-blink{
   0%{opacity:1;}
-  30%{opacity:0;}
-  60%{opacity:1;}
+  18%{opacity:0;}
+  36%{opacity:1;}
+  54%{opacity:0;}
+  72%{opacity:1;}
   100%{opacity:1;}
 }
 @media(hover:none){
@@ -165,7 +167,7 @@ nav { background: transparent !important; border-bottom: none !important; }
     transition:none;
   }
   .exp-img-wrap.did-blink::after{
-    animation:explore-blink 0.9s ease 1 forwards;
+    animation:explore-blink 1.2s ease 1 forwards;
   }
   a.exp-card:active{box-shadow:0 0 0 1px rgba(200,169,126,0.6);}
 }
