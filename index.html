@@ -3747,10 +3747,10 @@ function goToSection(id) {
     })();
   }
 
-  // Intro: fast roulette spin (2 cycles) decelerating to land on Experiences
-  var iFrom = 7, iTo = 1, iDur = 850;
+  // Intro: roulette — arranca rápido e desacelera gradativamente (4 ciclos completos)
+  var iFrom = 13, iTo = 1, iDur = 1800;
   pos = iFrom; render('none');
-  function easeOut(t){ return 1 - Math.pow(1-t, 3); }
+  function easeOut(t){ return 1 - Math.pow(1-t, 5); }
   var iStart = null;
   requestAnimationFrame(function frame(ts){
     if(!iStart) iStart = ts;
