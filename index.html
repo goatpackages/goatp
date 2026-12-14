@@ -115,28 +115,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ─── LANG BAR ─── */
-.lang-bar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
-  background: rgba(0,0,0,0.55);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  padding: 6px 48px;
-  display: flex; justify-content: flex-end; align-items: center;
-}
-/* Google Translate widget overrides */
-#google_translate_element .goog-te-gadget-simple {
-  background: transparent !important; border: none !important; padding: 0 !important;
-}
-#google_translate_element .goog-te-gadget-simple a,
-#google_translate_element .goog-te-gadget-simple a span {
-  color: rgba(255,255,255,0.65) !important; font-size: 11px !important;
-  letter-spacing: 0.12em !important; text-transform: uppercase; font-weight: 600;
-  text-decoration: none !important;
-}
-#google_translate_element .goog-te-gadget-simple img { display: none !important; }
-/* suppress GT top banner */
-.goog-te-banner-frame, iframe.skiptranslate { display: none !important; }
-body { top: 0 !important; }
+.lang-bar { display: none !important; }
 .lang-btn {
   background: none; border: none;
   color: var(--white);
@@ -151,7 +130,7 @@ body { top: 0 !important; }
 
 /* ─── NAV ─── */
 nav {
-  position: fixed; top: 32px; left: 0; right: 0; z-index: 200;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
   padding: 0 48px;
   display: flex; align-items: center; justify-content: space-between;
   height: 96px;
@@ -1465,9 +1444,8 @@ nav { background: transparent !important; }
 
 /* MOBILE FIX */
 @media(max-width:1024px){
-  .lang-bar { padding: 5px 16px !important; }
   .nav-logo-text { display: none !important; }
-  nav { padding: 0 16px !important; top: 28px !important; }
+  nav { padding: 0 16px !important; }
   .hero { padding: 0 20px 48px !important; }
   .hero-title { font-size: clamp(28px, 8vw, 44px) !important; }
   .hero-nav-btns {
