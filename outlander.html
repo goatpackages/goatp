@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -176,9 +176,8 @@ nav { background: transparent !important; border-bottom: none !important; }
 .customize-toggle.check-toggle.open{transform:scale(1.3);color:#e5c97e;}
 .customize-item-desc{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease;font-size:11.5px;color:rgba(232,228,220,0.55);line-height:1.75;padding-right:36px;}
 .customize-item-desc.open{max-height:120px;padding-top:9px;}
-/* Google Translate */
-.goog-te-banner-frame,iframe.skiptranslate{display:none !important;}
-body{top:0 !important;}
+
+
 </style>
 </head>
 <body>
@@ -188,8 +187,8 @@ body{top:0 !important;}
     <img src="logo.png" alt="G.O.A.T Packages">
   </div>
   <div style="display:flex;align-items:center;gap:12px;">
-    <button class="nav-back" onclick="history.back()">← Voltar</button>
-    <button class="nav-book">Reservar</button>
+    <button class="nav-back" onclick="history.back()">← Back</button>
+    <button class="nav-book">Book</button>
   </div>
 </nav>
 
@@ -213,25 +212,25 @@ body{top:0 !important;}
 <div class="vehicle-body">
   <div class="specs-row">
     <div class="spec-item">
-      <p class="spec-label">Passageiros</p>
+      <p class="spec-label">Passengers</p>
       <p class="spec-value">3</p>
     </div>
     <div class="spec-item">
-      <p class="spec-label">Bagagem</p>
+      <p class="spec-label">Luggage</p>
       <p class="spec-value">2</p>
     </div>
     <div class="spec-item">
-      <p class="spec-label">Tipo de Veículo</p>
+      <p class="spec-label">Vehicle Type</p>
       <p class="spec-value">SUV</p>
     </div>
   </div>
 
-  <h2 class="pricing-title">Detalhes de Preços</h2>
+  <h2 class="pricing-title">Pricing Details</h2>
   <table class="pricing-table">
     <thead>
       <tr>
-        <th>Serviço</th>
-        <th>Preço Inicial</th>
+        <th>Service</th>
+        <th>Starting Price</th>
       </tr>
     </thead>
     <tbody>
@@ -239,28 +238,28 @@ body{top:0 !important;}
         <td>
           <div class="td-icon">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-            <span class="td-service">Transfer Aeroporto</span>
+            <span class="td-service">Airport Transfer</span>
           </div>
         </td>
-        <td><span class="td-from">A partir de</span><span class="td-price">R$ 500,00</span></td>
+        <td><span class="td-from">From</span><span class="td-price">R$ 500,00</span></td>
       </tr>
       <tr>
         <td>
           <div class="td-icon">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
-            <span class="td-service">Diária – 5 horas</span>
+            <span class="td-service">Daily – 5 hours</span>
           </div>
         </td>
-        <td><span class="td-from">A partir de</span><span class="td-price">R$ 2.000,00</span></td>
+        <td><span class="td-from">From</span><span class="td-price">R$ 2.000,00</span></td>
       </tr>
       <tr>
         <td>
           <div class="td-icon">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/></svg>
-            <span class="td-service">Diária – 10 horas</span>
+            <span class="td-service">Daily – 10 hours</span>
           </div>
         </td>
-        <td><span class="td-from">A partir de</span><span class="td-price">R$ 2.800,00</span></td>
+        <td><span class="td-from">From</span><span class="td-price">R$ 2.800,00</span></td>
       </tr>
       <tr>
         <td>
@@ -269,74 +268,74 @@ body{top:0 !important;}
             <span class="td-service">Intercity Transfer</span>
           </div>
         </td>
-        <td><span class="td-from">A partir de</span><span class="td-price">R$ 800,00</span></td>
+        <td><span class="td-from">From</span><span class="td-price">R$ 800,00</span></td>
       </tr>
     </tbody>
   </table>
-  <p class="pricing-note">Preços por veículo e podem variar conforme sazonalidade e requisitos do serviço. Entre em contato para um orçamento personalizado.</p>
+  <p class="pricing-note">Prices are per vehicle and may vary depending on seasonality and service requirements. Contact us for a personalised quote.</p>
 
   <div class="book-bar">
     <div>
-      <p class="book-bar-title">Pronto para reservar?</p>
-      <p class="book-bar-text">Entre em contato para verificar disponibilidade e obter um orçamento personalizado.</p>
+      <p class="book-bar-title">Ready to book?</p>
+      <p class="book-bar-text">Contact us to check availability and get a personalised quote.</p>
     </div>
-    <button class="book-btn">Reservar</button>
+    <button class="book-btn">Book</button>
   </div>
 </div>
 <div class="customize-section">
   <div class="customize-wrap">
-    <p class="customize-eyebrow">Personalize Sua Experiência</p>
-    <h2 class="customize-title">Incluído e disponível sob consulta</h2>
+    <p class="customize-eyebrow">Customize Your Experience</p>
+    <h2 class="customize-title">Included and available on request</h2>
     <div class="customize-grid">
       <div class="customize-panel">
-        <p class="customize-panel-label">Incluído</p>
-        <h3 class="customize-panel-title">O essencial incluído</h3>
+        <p class="customize-panel-label">Included</p>
+        <h3 class="customize-panel-title">The essentials included</h3>
         <ul class="customize-list">
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Motorista profissional</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Motorista GOAT experiente e verificado — pontual, cortês e com domínio das rotas do Rio.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Professional driver</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Experienced and verified GOAT driver — punctual, courteous and with expert knowledge of Rio's routes.</div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Ar-condicionado</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Veículo totalmente climatizado para o seu conforto, independentemente do calor carioca.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Air conditioning</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Fully air-conditioned vehicle for your comfort, regardless of Rio's heat.</div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Água engarrafada a bordo</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Garrafas de água gelada disponíveis durante todo o transfer ou diária.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Bottled water on board</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Cold bottled water available throughout your transfer or daily hire.</div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Navegação com dados de tráfego em tempo real</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Navegação com dados de tráfego em tempo real para a rota mais rápida possível.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Real-time traffic navigation</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Navigation with real-time traffic data for the fastest possible route.</div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Serviço de recepção personalizada</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Motorista ou representante GOAT recebe você no ponto de embarque e auxilia com as bagagens.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Personalised meet and greet service</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">A GOAT driver or representative meets you at the boarding point and assists with luggage.</div>
         </li>
         </ul>
       </div>
       <div class="customize-panel">
-        <p class="customize-panel-label">Sob Consulta</p>
-        <h3 class="customize-panel-title">Personalize como quiser</h3>
+        <p class="customize-panel-label">On Request</p>
+        <h3 class="customize-panel-title">Customise as you like</h3>
         <ul class="customize-list">
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Cadeirinha de segurança infantil</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Cadeira de segurança certificada instalada e pronta para o seu transfer. Informe idade e peso da criança ao reservar.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Child safety seat</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Certified safety seat installed and ready for your transfer. Please provide the child's age and weight when booking.</div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Placa de recepção no aeroporto</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Seu motorista aguarda nos chegadas com uma placa personalizada com o nome do seu grupo.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Airport greeting sign</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Your driver waits at arrivals with a personalised sign showing your group's name.</div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Paradas adicionais no percurso</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Adicione paradas de embarque ou desembarque adicionais ao seu roteiro. Sujeito à disponibilidade e ao trajeto.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Additional stops on the route</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Add additional pick-up or drop-off stops to your itinerary. Subject to availability and route.</div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Horas extras</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Estenda a locação do veículo além da duração padrão. Taxa horária adicional — confirme no momento da reserva.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Extra hours</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Extend the vehicle hire beyond the standard duration. Additional hourly rate — confirm at time of booking.</div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Suplemento para serviço noturno</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Transfers entre 22h e 6h têm taxa adicional noturna. Confirme o valor no momento da reserva.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Late-night service supplement</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Transfers between 10pm and 6am carry an additional night rate. Confirm the amount at time of booking.</div>
         </li>
         </ul>
       </div>
@@ -363,8 +362,5 @@ function toggleCustomize(top){
   if(!open){desc.classList.add('open');btn.classList.add('open');}
 }
 </script>
-<div id="google_translate_element" style="display:none"></div>
-<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'pt',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}</script>
-<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
