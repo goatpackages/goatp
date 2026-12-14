@@ -3703,9 +3703,11 @@ function goToSection(id) {
     });
   }
 
-  function snap(p){
+  var SLOW_TR = 'transform .9s cubic-bezier(.4,0,.2,1),opacity .9s ease,background .6s,border-color .6s,box-shadow .6s';
+
+  function snap(p, tr){
     pos = ((Math.round(p) % N) + N) % N;
-    render();
+    render(tr);
   }
 
   c.addEventListener('touchstart', function(e){
@@ -3727,7 +3729,7 @@ function goToSection(id) {
 
   function startAuto(){
     clearInterval(autoT);
-    autoT = setInterval(function(){ if(!dragging) snap(pos+1); }, 4500);
+    autoT = setInterval(function(){ if(!dragging) snap(pos+1, SLOW_TR); }, 4500);
   }
 
   function blinkActive(){
