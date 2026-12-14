@@ -154,8 +154,9 @@ nav { background: transparent !important; border-bottom: none !important; }
 }
 
 /* Touch devices: always show Explore label */
+@keyframes explore-blink{0%,100%{opacity:0.9;}10%{opacity:0.08;}20%{opacity:0.9;}30%{opacity:0.08;}42%{opacity:0.9;}}
 @media(hover:none){
-  .exp-img-wrap::after{opacity:0.9;transform:translateY(0);}
+  .exp-img-wrap::after{opacity:0.9;transform:translateY(0);animation:explore-blink 3.2s ease 1.2s infinite;}
   a.exp-card:active{box-shadow:0 0 0 1px rgba(200,169,126,0.6);}
 }
 
