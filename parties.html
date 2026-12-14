@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parties — G.O.A.T Packages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{background:#000;color:#e8e4dc;font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:1.7;overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+:root{
+  --white:#ffffff;--cream:#e8e4dc;--cream-dim:rgba(232,228,220,0.5);
+  --black:#000000;--surface:#111111;
+  --border:rgba(255,255,255,0.08);--border-strong:rgba(255,255,255,0.15);
+  --gold:#c8a97e;--serif:'Playfair Display',Georgia,serif;
+}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:80px;background:transparent;border-bottom:none;}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo img{height:52px;width:auto;object-fit:contain;}
+.nav-logo-text{font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:0.05em;color:var(--white);}
+.nav-back{background:none;border:1px solid var(--border-strong);color:var(--cream);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;padding:9px 20px;transition:background 0.2s,color 0.2s;}
+.nav-back:hover{background:var(--white);color:var(--black);}
+.nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
+.nav-book:hover{opacity:0.85;}
+.hero-path{position:fixed;top:96px;left:48px;z-index:150;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,0.95);transition:background 0.35s,padding 0.35s,border-radius 0.35s,box-shadow 0.35s;}
+.hero-path a{color:rgba(232,228,220,0.55);transition:color 0.2s;}
+.hero-path a:hover{color:var(--white);}
+.hero-path .sep{color:var(--gold);margin:0 10px;}
+.hero-path .cur{color:var(--white);}
+.hero-path.scrolled{background:rgba(0,0,0,0.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:7px 16px 7px 12px;border-radius:3px;text-shadow:none;box-shadow:0 2px 16px rgba(0,0,0,0.4);}
+.hero-path.scrolled a{color:rgba(232,228,220,0.75);}
+.hero-path.scrolled .cur{color:var(--white);}
+
+.hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
+.hero-bg{position:absolute;inset:0;background:url('festa-dj.jpg') center/cover no-repeat;}
+.hero-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.4) 55%,rgba(0,0,0,0.1) 100%);}
+.hero-content{position:relative;z-index:2;}
+.hero-label{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.hero-title{font-family:var(--serif);font-size:clamp(42px,7vw,80px);font-weight:400;color:var(--white);line-height:1.05;margin-bottom:16px;}
+.hero-sub{font-size:13px;letter-spacing:0.08em;color:var(--cream-dim);max-width:520px;line-height:1.8;}
+
+.section{max-width:1160px;margin:0 auto;padding:80px 48px;}
+.section-label{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.section-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:48px;line-height:1.1;}
+
+.pass-banner{background:linear-gradient(135deg,#0d0d0d 0%,#181410 100%);border:1px solid rgba(200,169,126,0.35);padding:40px 44px;display:flex;align-items:center;gap:40px;margin-bottom:64px;}
+.pass-icon{font-size:36px;flex-shrink:0;color:var(--gold);}
+.pass-body{}
+.pass-tag{font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.pass-title{font-family:var(--serif);font-size:clamp(22px,3vw,32px);color:var(--white);font-weight:400;margin-bottom:8px;}
+.pass-desc{font-size:13px;color:var(--cream-dim);line-height:1.8;}
+
+.party-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);}
+.party-card{background:#000;overflow:hidden;display:flex;flex-direction:column;}
+.party-card.tall .party-img{height:420px;}
+.party-img-wrap{overflow:hidden;}
+.party-img{width:100%;height:300px;object-fit:cover;}
+
+.party-body{padding:28px 24px 32px;flex:1;}
+.party-tag{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.party-title{font-family:var(--serif);font-size:21px;font-weight:400;color:var(--white);margin-bottom:8px;line-height:1.2;}
+.party-desc{font-size:13px;color:var(--cream-dim);line-height:1.8;}
+.party-badge{display:inline-block;margin-top:14px;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid rgba(200,169,126,0.35);color:var(--gold);padding:5px 12px;}
+
+.count-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:64px;}
+.count-item{background:#000;padding:40px 32px;text-align:center;}
+.count-number{font-family:var(--serif);font-size:52px;color:var(--gold);line-height:1;}
+.count-label{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--cream-dim);margin-top:10px;}
+
+.cta-bar{background:var(--surface);border-top:1px solid var(--border);padding:56px 48px;text-align:center;}
+.cta-bar h2{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:400;color:var(--white);margin-bottom:8px;}
+.cta-bar p{font-size:13px;color:var(--cream-dim);margin-bottom:32px;}
+.cta-btn{display:inline-block;background:var(--gold);color:var(--black);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;padding:16px 44px;border:none;cursor:pointer;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+
+@media(max-width:640px){
+  .party-grid{grid-template-columns:1fr;}
+  .count-row{grid-template-columns:1fr;}
+  .pass-banner{flex-direction:column;gap:16px;padding:28px 24px;}
+}
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .hero{padding:0 20px 48px;height:55vh;}
+  .section{padding:56px 20px;}
+  .cta-bar{padding:48px 20px;}
+}
+
+/* ─── GLASS THEME OVERRIDE ─── */
+body {
+  background: linear-gradient(160deg, #000000 0%, #000d05 35%, #001209 65%, #000704 100%);
+  background-attachment: fixed;
+}
+:root {
+  --surface: transparent;
+  --surface-2: transparent;
+  --cream-dim: rgba(232, 228, 220, 0.72);
+}
+nav { background: transparent !important; border-bottom: none !important; }
+.card, .exp-card, .service-card, .party-card,
+.list-item, .detail-body, .info-item {
+  background: transparent !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.card:hover, .exp-card:hover, .service-card:hover, .party-card:hover,
+.list-item:hover, .detail-body:hover, .info-item:hover {
+  background: transparent !important;
+}
+.cta-bar {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.book-bar {
+  background: transparent !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.fleet-section {
+  background: transparent !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.pass-banner {
+  background: rgba(200, 169, 126, 0.02) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-bg {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 65%) !important;
+  mask-image: linear-gradient(to top, transparent 0%, black 65%) !important;
+}
+.hero-dim {
+  background: linear-gradient(to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.28) 30%,
+    rgba(0, 0, 0, 0.16) 60%,
+    rgba(0, 0, 0, 0.06) 100%
+  ) !important;
+}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  .nav-logo-text { display: none !important; }
+  nav { padding: 0 16px !important; gap: 10px; }
+  .nav-back { font-size: 13px !important; padding: 11px 20px !important; border-color: rgba(200,169,126,0.75) !important; color: rgba(200,169,126,1) !important; letter-spacing: 0.06em !important; }
+  .hero-path { display: none !important; }
+
+  /* grids */
+  .info-strip { grid-template-columns: 1fr 1fr !important; }
+  .exp-grid, .party-grid { grid-template-columns: 1fr !important; }
+  .fleet-grid, .fleet-grid-2 { grid-template-columns: 1fr !important; }
+
+  /* padding interno */
+  .info-item { padding: 18px 14px !important; font-size: 13px; }
+  .info-label { font-size: 8px !important; }
+  .info-value { font-size: 15px !important; }
+  .detail-body { padding: 32px 20px !important; }
+  .list-item { padding: 24px 20px !important; gap: 16px !important; }
+  .exp-body, .party-body { padding: 20px 16px 24px !important; }
+  .fleet-section-inner { padding: 0 20px !important; }
+  .section { padding: 48px 20px !important; }
+  .hero { padding: 0 20px 48px !important; }
+}
+
+/* ─── CUSTOMIZE YOUR EXPERIENCE ─── */
+.customize-section{border-top:1px solid rgba(255,255,255,0.12);border-bottom:1px solid rgba(255,255,255,0.12);padding:80px 48px;}
+.customize-wrap{max-width:1160px;margin:0 auto;}
+.customize-eyebrow{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.customize-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:48px;line-height:1.1;}
+.customize-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.customize-panel{border:1px solid rgba(255,255,255,0.18) !important;padding:36px 32px;background:rgba(255,255,255,0.04) !important;backdrop-filter:blur(8px);}
+.customize-panel-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.customize-panel-title{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--white);margin-bottom:24px;line-height:1.2;}
+.customize-list{list-style:none;}
+.customize-item{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.22);position:relative;font-size:13px;color:rgba(232,228,220,0.85);background:linear-gradient(to top,rgba(255,255,255,0.055) 0%,transparent 65%);}
+.customize-item:last-child{border-bottom:none;padding-bottom:0;}
+.customize-mark{flex-shrink:0;margin-left:12px;}
+.customize-check{color:var(--gold);font-size:14px;}
+.customize-plus{color:rgba(232,228,220,0.4);font-size:20px;font-weight:300;line-height:1;}
+@media(max-width:768px){
+  .customize-section{padding:56px 20px;}
+  .customize-grid{grid-template-columns:1fr;}
+  .customize-panel{padding:28px 20px !important;}
+}
+
+/* Expandable customize items */
+.customize-expandable{flex-direction:column;align-items:stretch;cursor:pointer;}
+.customize-item-top{display:flex;align-items:center;justify-content:space-between;width:100%;cursor:pointer;}
+.customize-toggle{background:none;border:none;cursor:pointer;font-family:inherit;padding:0;line-height:1;transition:transform 0.25s,color 0.25s;flex-shrink:0;}
+.customize-toggle.check-toggle{color:var(--gold);font-size:15px;}
+.customize-toggle.plus-toggle{color:rgba(232,228,220,0.4);font-size:22px;font-weight:300;}
+.customize-toggle.open{transform:rotate(45deg);}
+.customize-toggle.check-toggle.open{transform:scale(1.3);color:#e5c97e;}
+.customize-item-desc{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease;font-size:11.5px;color:rgba(232,228,220,0.55);line-height:1.75;padding-right:36px;}
+.customize-item-desc.open{max-height:120px;padding-top:9px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="G.O.A.T Packages">
+    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+  </a>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <button class="nav-back" onclick="window.location.href='index.html'">← Back</button>
+    <button class="nav-book" onclick="window.location.href='index.html#contato'">Book Now</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dim"></div>
+  <div class="hero-path">
+    <a href="index.html">Home</a>
+    <span class="sep">/</span>
+    <span class="cur">Parties</span>
+  </div>
+  <div class="hero-content">
+    <p class="hero-label">G.O.A.T Packages · Rio de Janeiro</p>
+    <h1 class="hero-title">Parties</h1>
+    <p class="hero-sub">Rio nights done right — from beach clubs and boat parties to VIP events and Rio's legendary underground scene.</p>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">The night belongs to you</p>
+  <h2 class="section-title">Parties Included</h2>
+
+  <div class="pass-banner">
+    <div class="pass-icon">◈</div>
+    <div class="pass-body">
+      <p class="pass-tag">Plus Express · 4 Days / 3 Nights</p>
+      <h3 class="pass-title">GOAT Pass Wristband — 5 Parties Included</h3>
+      <p class="pass-desc">The Plus Express package comes with the GOAT Pass Wristband — your all-access pass to 5 of Rio's best parties, a boat party and a local underground experience, all pre-arranged and included in the price.</p>
+    </div>
+  </div>
+
+  <div class="party-grid">
+    <div class="party-card tall">
+      <div class="party-img-wrap">
+        <img class="party-img" src="festa-black.jpg" alt="GOAT Black Party">
+      </div>
+      <div class="party-body">
+        <p class="party-tag">Signature</p>
+        <h3 class="party-title">GOAT Black Night</h3>
+        <p class="party-desc">The flagship GOAT party — an exclusive event for package guests. Dress code, open bar, the best of Rio's music scene and a crowd that knows how to celebrate.</p>
+        <span class="party-badge">All Packages</span>
+      </div>
+    </div>
+    <div class="party-card">
+      <div class="party-img-wrap">
+        <img class="party-img" src="barco-niteroi.jpg" alt="Boat Party">
+      </div>
+      <div class="party-body">
+        <p class="party-tag">On the Water</p>
+        <h3 class="party-title">Boat Party</h3>
+        <p class="party-desc">A full party experience on the water — open bar, DJ, Rio's skyline in the background and a crowd that's ready to celebrate. One of the most iconic GOAT experiences.</p>
+        <span class="party-badge">Included · Plus Express</span>
+      </div>
+    </div>
+    <div class="party-card">
+      <div class="party-img-wrap">
+        <img class="party-img" src="festa-club.jpg" alt="Club Night">
+      </div>
+      <div class="party-body">
+        <p class="party-tag">Club Scene</p>
+        <h3 class="party-title">Rio Club Nights</h3>
+        <p class="party-desc">Access to Rio's best clubs and venues — from Lapa's samba bars to Barra's electronic venues. Our team curates the list weekly so you always go to the right place.</p>
+        <span class="party-badge">Weekly</span>
+      </div>
+    </div>
+    <div class="party-card">
+      <div class="party-img-wrap">
+        <img class="party-img" src="festa-dj.jpg" alt="Techno Sunset">
+      </div>
+      <div class="party-body">
+        <p class="party-tag">Sunset</p>
+        <h3 class="party-title">Techno Sunset</h3>
+        <p class="party-desc">Watch the sun set over Rio while the bass drops — sunset techno events at unique outdoor venues with panoramic views over the city and the sea.</p>
+        <span class="party-badge">Included · Plus Express</span>
+      </div>
+    </div>
+    <div class="party-card">
+      <div class="party-img-wrap">
+        <img class="party-img" src="festa-show.jpg" alt="Live Show">
+      </div>
+      <div class="party-body">
+        <p class="party-tag">Live Music</p>
+        <h3 class="party-title">Live Shows</h3>
+        <p class="party-desc">Rio has one of the world's most vibrant live music scenes. We get you in — samba, funk, MPB, electronic — whatever the week holds, you'll be there.</p>
+        <span class="party-badge">Selected Events</span>
+      </div>
+    </div>
+    <div class="party-card">
+      <div class="party-img-wrap">
+        <img class="party-img" src="diamond-festa-sparklers.jpg" alt="VIP Event">
+      </div>
+      <div class="party-body">
+        <p class="party-tag">Diamond Edition</p>
+        <h3 class="party-title">VIP & Private Events</h3>
+        <p class="party-desc">Exclusive access to private events, VIP sections and curated gatherings reserved for Diamond guests — the kind of night that doesn't appear on any public event list.</p>
+        <span class="party-badge">Diamond</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="count-row">
+    <div class="count-item">
+      <p class="count-number">5</p>
+      <p class="count-label">Parties in GOAT Pass</p>
+    </div>
+    <div class="count-item">
+      <p class="count-number">1</p>
+      <p class="count-label">Boat Party Included</p>
+    </div>
+    <div class="count-item">
+      <p class="count-number">7</p>
+      <p class="count-label">Nights in Rio</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="customize-section">
+<div class="customize-wrap">
+  <p class="customize-eyebrow">Customize Your Experience</p>
+  <h2 class="customize-title">Included and available on request</h2>
+  <div class="customize-grid">
+    <div class="customize-panel">
+      <p class="customize-panel-label">Included</p>
+      <h3 class="customize-panel-title">Everything essential</h3>
+      <ul class="customize-list">
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Curated party and event selection</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Guest list coordination</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Transfer to and from the venue</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Local host at the event</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</div>
+        </li>
+      </ul>
+    </div>
+    <div class="customize-panel">
+      <p class="customize-panel-label">By Request</p>
+      <h3 class="customize-panel-title">Make it personal</h3>
+      <ul class="customize-list">
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>VIP table reservation</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Mesa VIP reservada no venue — acesso prioritário, serviço dedicado e posicionamento privilegiado.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Bottle service package</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Seleção curada de garrafas premium entregues na sua mesa ou espaço de evento.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Dedicated photographer</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Fotógrafo dedicado registra sua experiência do início ao fim. Fotos entregues digitalmente em até 24 horas.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>After-party transfer</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Transfer de madrugada para após o seu evento — sem logística, apenas um carro esperando quando você estiver pronto.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Exclusive or private event access</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">O GOAT garante acesso privativo ou exclusivo aos eventos mais concorridos do Rio — shows, galas e happenings culturais.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="cta-bar">
+  <h2>The night is waiting.</h2>
+  <p>Secure your spot and let GOAT take you through Rio's best nightlife.</p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">View Packages</button>
+</div>
+
+<script>
+(function(){var p=document.querySelector('.hero-path');if(!p)return;window.addEventListener('scroll',function(){p.classList.toggle('scrolled',window.scrollY>80);},{passive:true});})();
+</script>
+
+<script>
+function toggleCustomize(top){
+  var btn=top.querySelector('.customize-toggle');
+  var item=top.closest('.customize-expandable');
+  var desc=item.querySelector('.customize-item-desc');
+  var open=desc.classList.contains('open');
+  var section=top.closest('.customize-section');
+  section.querySelectorAll('.customize-expandable').forEach(function(el){
+    el.querySelector('.customize-item-desc').classList.remove('open');
+    el.querySelector('.customize-toggle').classList.remove('open');
+  });
+  if(!open){desc.classList.add('open');btn.classList.add('open');}
+}
+</script>
+</body>
+</html>

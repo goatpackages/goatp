@@ -25,6 +25,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 .nav-logo-text{font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:0.05em;color:var(--white);}
 .nav-back{background:none;border:1px solid var(--border-strong);color:var(--cream);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;padding:9px 20px;transition:background 0.2s,color 0.2s;}
 .nav-back:hover{background:var(--white);color:var(--black);}
+@media(max-width:768px){
+  .nav-back { font-size: 13px !important; padding: 11px 20px !important; border-color: rgba(200,169,126,0.75) !important; color: rgba(200,169,126,1) !important; letter-spacing: 0.06em !important; }
+}
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
 
