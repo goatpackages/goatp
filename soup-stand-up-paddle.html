@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soup — Sunrise Stand Up Paddle — G.O.A.T Packages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{background:#000;color:#e8e4dc;font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:1.7;overflow-x:hidden;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+:root{
+  --white:#ffffff;--cream:#e8e4dc;--cream-dim:rgba(232,228,220,0.5);
+  --black:#000000;--surface:#111111;
+  --border:rgba(255,255,255,0.08);--border-strong:rgba(255,255,255,0.15);
+  --gold:#c8a97e;--serif:'Playfair Display',Georgia,serif;
+}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:80px;background:transparent;border-bottom:none;}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo img{height:52px;width:auto;object-fit:contain;}
+.nav-logo-text{font-family:var(--serif);font-size:16px;font-weight:400;letter-spacing:0.05em;color:var(--white);}
+.nav-back{background:none;border:1px solid var(--border-strong);color:var(--cream);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;padding:9px 20px;transition:background 0.2s,color 0.2s;}
+.nav-back:hover{background:var(--white);color:var(--black);}
+.nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
+.nav-book:hover{opacity:0.85;}
+
+.hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
+.hero-bg{position:absolute;inset:0;background:url('soup-sup-5.jpg') center/cover no-repeat;}
+.hero-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.3) 60%,rgba(0,0,0,0.15) 100%);}
+.hero-content{position:relative;z-index:2;}
+.hero-label{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.hero-title{font-family:var(--serif);font-size:clamp(42px,7vw,80px);font-weight:400;color:var(--white);line-height:1.05;margin-bottom:16px;}
+.hero-sub{font-size:13px;letter-spacing:0.08em;color:var(--cream-dim);max-width:520px;line-height:1.8;}
+
+.section{max-width:1160px;margin:0 auto;padding:80px 48px;}
+.section-label{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.section-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:48px;line-height:1.1;}
+
+.detail-block{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:transparent;margin-bottom:16px;}
+.detail-block.single{grid-template-columns:1fr;}
+.detail-img-wrap{overflow:hidden;}
+.detail-img{width:100%;height:460px;object-fit:cover;}
+
+.detail-body{background:#000;padding:48px 44px;display:flex;flex-direction:column;justify-content:center;}
+.detail-tag{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.detail-title{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:400;color:var(--white);margin-bottom:16px;line-height:1.15;}
+.detail-desc{font-size:13px;color:var(--cream-dim);line-height:1.9;}
+.detail-badge{display:inline-block;margin-top:20px;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;border:1px solid rgba(200,169,126,0.35);color:var(--gold);padding:5px 12px;}
+
+.info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:transparent;margin-top:0;grid-auto-rows:auto;}
+.info-item{background:#000;padding:28px 32px;}
+.info-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.info-value{font-family:var(--serif);font-size:18px;color:var(--white);}
+
+.cta-bar{background:var(--surface);border-top:1px solid var(--border);padding:56px 48px;text-align:center;}
+.cta-bar h2{font-family:var(--serif);font-size:clamp(26px,4vw,40px);font-weight:400;color:var(--white);margin-bottom:8px;}
+.cta-bar p{font-size:13px;color:var(--cream-dim);margin-bottom:32px;}
+.cta-btn{display:inline-block;background:var(--gold);color:var(--black);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;padding:16px 44px;border:none;cursor:pointer;transition:opacity 0.2s;}
+.cta-btn:hover{opacity:0.85;}
+
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .hero{padding:0 20px 48px;height:55vh;}
+  .section{padding:56px 20px;}
+  .detail-block{grid-template-columns:1fr;}
+  .detail-img{height:280px;}
+  .info-strip{grid-template-columns:1fr;}
+  .cta-bar{padding:48px 20px;}
+}
+.hero-path{position:fixed;top:96px;left:48px;z-index:150;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,0.95);transition:background 0.35s,padding 0.35s,border-radius 0.35s,box-shadow 0.35s;}
+.hero-path a{color:rgba(232,228,220,0.55);transition:color 0.2s;}
+.hero-path a:hover{color:var(--white);}
+.hero-path .sep{color:var(--gold);margin:0 10px;}
+.hero-path .cur{color:var(--white);}
+.hero-path.scrolled{background:rgba(0,0,0,0.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:7px 16px 7px 12px;border-radius:3px;text-shadow:none;box-shadow:0 2px 16px rgba(0,0,0,0.4);}
+.hero-path.scrolled a{color:rgba(232,228,220,0.75);}
+.hero-path.scrolled .cur{color:var(--white);}
+@media(max-width:768px){.hero-path{top:88px;left:20px;font-size:10px;}}
+
+/* ─── GLASS THEME OVERRIDE ─── */
+body {
+  background: linear-gradient(160deg, #000000 0%, #000d05 35%, #001209 65%, #000704 100%);
+  background-attachment: fixed;
+}
+:root {
+  --surface: transparent;
+  --surface-2: transparent;
+  --cream-dim: rgba(232, 228, 220, 0.72);
+}
+nav { background: transparent !important; border-bottom: none !important; }
+.card, .exp-card, .service-card, .party-card,
+.list-item, .detail-body, .info-item {
+  background: transparent !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.card:hover, .exp-card:hover, .service-card:hover, .party-card:hover,
+.list-item:hover, .detail-body:hover, .info-item:hover {
+  background: transparent !important;
+}
+.cta-bar {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hero-bg {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 65%) !important;
+  mask-image: linear-gradient(to top, transparent 0%, black 65%) !important;
+}
+.hero-dim {
+  background: linear-gradient(to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.28) 30%,
+    rgba(0, 0, 0, 0.16) 60%,
+    rgba(0, 0, 0, 0.06) 100%
+  ) !important;
+}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  .nav-logo-text { display: none !important; }
+  nav { padding: 0 16px !important; gap: 10px; }
+  .nav-back { font-size: 13px !important; padding: 11px 20px !important; border-color: rgba(200,169,126,0.75) !important; color: rgba(200,169,126,1) !important; letter-spacing: 0.06em !important; }
+  .hero-path { display: none !important; }
+  .info-strip { grid-template-columns: 1fr 1fr !important; }
+  .info-item { padding: 18px 14px !important; font-size: 13px; }
+  .info-label { font-size: 8px !important; }
+  .info-value { font-size: 15px !important; }
+  .detail-body { padding: 32px 20px !important; }
+  .section { padding: 48px 20px !important; }
+  .hero { padding: 0 20px 48px !important; }
+}
+
+/* ─── CUSTOMIZE YOUR EXPERIENCE ─── */
+.customize-section{border-top:1px solid rgba(255,255,255,0.12);border-bottom:1px solid rgba(255,255,255,0.12);padding:80px 48px;}
+.customize-wrap{max-width:1160px;margin:0 auto;}
+.customize-eyebrow{font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.customize-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;color:var(--white);margin-bottom:48px;line-height:1.1;}
+.customize-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.customize-panel{border:1px solid rgba(255,255,255,0.18) !important;padding:36px 32px;background:rgba(255,255,255,0.04) !important;backdrop-filter:blur(8px);}
+.customize-panel-label{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.customize-panel-title{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--white);margin-bottom:24px;line-height:1.2;}
+.customize-list{list-style:none;}
+.customize-item{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.22);position:relative;font-size:13px;color:rgba(232,228,220,0.85);background:linear-gradient(to top,rgba(255,255,255,0.055) 0%,transparent 65%);}
+.customize-item:last-child{border-bottom:none;padding-bottom:0;}
+.customize-mark{flex-shrink:0;margin-left:12px;}
+.customize-check{color:var(--gold);font-size:14px;}
+.customize-plus{color:rgba(232,228,220,0.4);font-size:20px;font-weight:300;line-height:1;}
+@media(max-width:768px){
+  .customize-section{padding:56px 20px;}
+  .customize-grid{grid-template-columns:1fr;}
+  .customize-panel{padding:28px 20px !important;}
+}
+.customize-expandable{flex-direction:column;align-items:stretch;cursor:pointer;}
+.customize-item-top{display:flex;align-items:center;justify-content:space-between;width:100%;cursor:pointer;}
+.customize-toggle{background:none;border:none;cursor:pointer;font-family:inherit;padding:0;line-height:1;transition:transform 0.25s,color 0.25s;flex-shrink:0;}
+.customize-toggle.check-toggle{color:var(--gold);font-size:15px;}
+.customize-toggle.plus-toggle{color:rgba(232,228,220,0.4);font-size:22px;font-weight:300;}
+.customize-toggle.open{transform:rotate(45deg);}
+.customize-toggle.check-toggle.open{transform:scale(1.3);color:#e5c97e;}
+.customize-item-desc{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease;font-size:11.5px;color:rgba(232,228,220,0.55);line-height:1.75;padding-right:36px;}
+.customize-item-desc.open{max-height:120px;padding-top:9px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="G.O.A.T Packages">
+    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+  </a>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <button class="nav-back" onclick="window.location.href='experiences.html'">← Experiences</button>
+    <button class="nav-book" onclick="window.location.href='index.html#contato'">Reserve</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dim"></div>
+  <div class="hero-path">
+    <a href="index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="experiences.html">Experiences</a>
+    <span class="sep">/</span>
+    <span class="cur">Soup — Sunrise Stand Up Paddle</span>
+  </div>
+  <div class="hero-content">
+    <p class="hero-label">G.O.A.T Packages · Water & Adventure</p>
+    <h1 class="hero-title">Soup — Sunrise<br>Stand Up Paddle</h1>
+    <p class="hero-sub">Start your day on the water. A stand up paddle session at sunrise — the city waking up, the light golden, the sea calm.</p>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">Water & Adventure</p>
+  <h2 class="section-title">The Experience</h2>
+
+  <div class="detail-block">
+    <div class="detail-img-wrap">
+      <img class="detail-img" src="soup-sup-6.jpg" alt="Soup Nascer do Sol — Stand Up Paddle Rio de Janeiro">
+    </div>
+    <div class="detail-body">
+      <p class="detail-tag">Sunrise Session</p>
+      <h3 class="detail-title">On the Water at Dawn</h3>
+      <p class="detail-desc">In Rio, stand up paddle is called <em>Soup</em> — and doing it at sunrise is one of the most unique experiences the city offers. A team authorised by the Prefeitura do Rio takes you into the sea at 4:30 a.m., as the sky turns gold and the city is still asleep.</p>
+      <p class="detail-desc" style="margin-top:12px;">Arrive at 3:50–4:00 a.m. At 4:15 the instructors run a full briefing — how to paddle, how to get on the board, life vests for everyone. At 4:30 you enter the water. 1h30 on the sea with the instructors by your side the entire time.</p>
+      <span class="detail-badge">Prefeitura Authorised · Life Vests · All Levels</span>
+    </div>
+  </div>
+
+  <div class="detail-block">
+    <div class="detail-body">
+      <p class="detail-tag">What's Included</p>
+      <h3 class="detail-title">Everything Included</h3>
+      <p class="detail-desc">Board, paddle, life vest and phone waterproof case — all included. The team captures photos and videos throughout the session and delivers everything via AirDrop or WhatsApp link at the end. There is also a storage tent on site for your belongings while you're on the water.</p>
+      <span class="detail-badge">Photos & Videos · Phone Case · Storage Tent</span>
+    </div>
+    <div class="detail-img-wrap">
+      <img class="detail-img" src="soup-sup-3.jpg" alt="Stand Up Paddle Rio de Janeiro pôr do sol">
+    </div>
+  </div>
+
+  <div class="info-strip">
+    <div class="info-item"><p class="info-label">Type</p><p class="info-value">Stand Up Paddle</p></div>
+    <div class="info-item"><p class="info-label">Duration</p><p class="info-value">1h30</p></div>
+    <div class="info-item"><p class="info-label">Level</p><p class="info-value">All levels</p></div>
+    <div class="info-item"><p class="info-label">Entry in the sea</p><p class="info-value">4:30 a.m.</p></div>
+    <div class="info-item"><p class="info-label">Available</p><p class="info-value">Year-round</p></div>
+    <div class="info-item"><p class="info-label">Location</p><p class="info-value">Rio de Janeiro</p></div>
+    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label">Price</p><p class="info-value" style="font-size:24px;font-weight:500;">R$ 300 <span style="font-size:12px;color:rgba(232,228,220,0.72);">per person</span></p></div><a href="https://wa.me/5521995413306?text=Hi%2C%20I'd%20like%20to%20book%20the%20Soup%20%E2%80%94%20Sunrise%20Stand%20Up%20Paddle." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;">Reserve</a></div>
+  </div>
+</div>
+
+<div class="customize-section">
+<div class="customize-wrap">
+  <p class="customize-eyebrow">Customize Your Experience</p>
+  <h2 class="customize-title">Included and available on request</h2>
+  <div class="customize-grid">
+    <div class="customize-panel">
+      <p class="customize-panel-label">Included</p>
+      <h3 class="customize-panel-title">The essentials included</h3>
+      <ul class="customize-list">
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Certified instructor guide</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">A certified SUP instructor accompanies you throughout the session — safety briefing, technique tips and full support on the water.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Board, paddle and life vest</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Full equipment included — stand up paddle board, paddle and life vest for everyone. No experience needed.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Waterproof phone case</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">A waterproof case is provided for your phone so you can take it into the water safely.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Photos & videos via AirDrop / WhatsApp</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">The team captures photos and videos during the session and sends everything to you via AirDrop or WhatsApp link at the end.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Storage tent on site</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Leave your belongings safely in the storage tent while you're on the water.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Full safety briefing at 4:15 a.m.</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Before entering the sea, the instructors run a complete briefing — how to paddle, how to get on the board, and life vest fitting for everyone.</div>
+        </li>
+      </ul>
+    </div>
+    <div class="customize-panel">
+      <p class="customize-panel-label">On Request</p>
+      <h3 class="customize-panel-title">Customise as you like</h3>
+      <ul class="customize-list">
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private round-trip transfer</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Pickup from your accommodation at dawn and return transfer after the session. Punctual and private.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Beach breakfast after session</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">End the session with a full Brazilian beach breakfast — açaí, fresh fruit, pão de queijo and coffee, arranged by GOAT at a beachside spot.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Professional photography</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">A photographer documents your session — golden light, the city backdrop, the water. Digital delivery within 24 hours.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private group booking</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Reserve the session exclusively for your group — boards and instructor for everyone, no shared sessions.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Combine with a city tour</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Start the morning on the water and continue with a full city tour — your GOAT guide connects both experiences seamlessly.</div>
+        </li>
+        <li class="customize-item customize-expandable">
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Drone footage</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc">Aerial drone footage of your session on the water — cinematic shots of the group, the sunrise and the Rio coastline. Delivered digitally after the session.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="cta-bar">
+  <h2>Rio at its most quiet and golden.</h2>
+  <p>Available to reserve separately or as part of your GOAT experience. Contact us to arrange.</p>
+  <button class="cta-btn" onclick="window.location.href='index.html#contato'">Reserve</button>
+</div>
+
+<script>
+(function(){var p=document.querySelector('.hero-path');if(!p)return;window.addEventListener('scroll',function(){p.classList.toggle('scrolled',window.scrollY>80);},{passive:true});})();
+</script>
+
+<script>
+function toggleCustomize(top){
+  var btn=top.querySelector('.customize-toggle');
+  var item=top.closest('.customize-expandable');
+  var desc=item.querySelector('.customize-item-desc');
+  var open=desc.classList.contains('open');
+  var section=top.closest('.customize-section');
+  section.querySelectorAll('.customize-expandable').forEach(function(el){
+    el.querySelector('.customize-item-desc').classList.remove('open');
+    el.querySelector('.customize-toggle').classList.remove('open');
+  });
+  if(!open){desc.classList.add('open');btn.classList.add('open');}
+}
+</script>
+<script src="currency.js"></script>
+</body>
+</html>
