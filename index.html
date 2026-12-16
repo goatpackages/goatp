@@ -2194,6 +2194,7 @@ var contactPhonePlaceholders = {pt:'+55...', en:'+1...', fr:'+33...', es:'+1...'
 
 function setLang(lang) {
   currentLang = lang;
+  try { localStorage.setItem('goat_lang', lang); } catch(e){}
   document.querySelectorAll('[data-lang]').forEach(function(el) { el.classList.remove('on'); });
   document.querySelectorAll('[data-lang="' + lang + '"]').forEach(function(el) { el.classList.add('on'); });
   document.querySelectorAll('.lang-btn').forEach(function(btn) { btn.classList.remove('active'); });

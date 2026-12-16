@@ -232,9 +232,23 @@ nav { background: transparent !important; border-bottom: none !important; }
 .customize-item-desc.open{max-height:120px;padding-top:9px;}
 
 
+
+[data-lang]{display:none;}
+[data-lang].on{display:block;}
+span[data-lang]{display:none;}
+span[data-lang].on{display:inline;}
 </style>
 </head>
 <body>
+<script>
+(function(){
+  var lang = 'en';
+  try { lang = localStorage.getItem('goat_lang') || 'en'; } catch(e){}
+  document.querySelectorAll('[data-lang]').forEach(function(el){ el.classList.remove('on'); });
+  document.querySelectorAll('[data-lang="'+lang+'"]').forEach(function(el){ el.classList.add('on'); });
+})();
+</script>
+
 
 <nav>
   <a href="index.html" class="nav-logo">
@@ -243,7 +257,7 @@ nav { background: transparent !important; border-bottom: none !important; }
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
     <button class="nav-back" onclick="window.location.href='index.html'">← Back</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20a%20transport%20service.', '_blank')">Reserve</button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20a%20transport%20service.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Reserve</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span></button>
   </div>
 </nav>
 
