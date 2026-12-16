@@ -532,5 +532,18 @@ function toggleCustomize(top){
   if(!open){desc.classList.add('open');btn.classList.add('open');}
 }
 </script>
+<script>
+(function(){
+  var map = {en:'Book', pt:'Reservar', fr:'Réserver', es:'Reservar'};
+  var lang = 'en';
+  try { lang = localStorage.getItem('goat_lang') || 'en'; } catch(e){}
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('.nav-book, .cta-btn, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
+      btn.setAttribute('translate','no');
+      btn.textContent = map[lang] || 'Book';
+    });
+  });
+})();
+</script>
 </body>
 </html>

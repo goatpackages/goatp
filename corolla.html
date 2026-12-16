@@ -344,5 +344,18 @@ nav { background: transparent !important; border-bottom: none !important; }
 </div>
 
 
+<script>
+(function(){
+  var map = {en:'Book', pt:'Reservar', fr:'Réserver', es:'Reservar'};
+  var lang = 'en';
+  try { lang = localStorage.getItem('goat_lang') || 'en'; } catch(e){}
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('.nav-book, .cta-btn, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
+      btn.setAttribute('translate','no');
+      btn.textContent = map[lang] || 'Book';
+    });
+  });
+})();
+</script>
 </body>
 </html>
