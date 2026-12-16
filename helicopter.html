@@ -157,14 +157,20 @@ nav { background: transparent !important; border-bottom: none !important; }
   ) !important;
 }
 
-/* Touch devices: always show Explore label */
-
-@keyframes explore-blink{0%{opacity:1;}18%{opacity:0;}36%{opacity:1;}54%{opacity:0;}72%{opacity:1;}100%{opacity:1;}}
 @media(hover:none){
-  .exp-img-wrap::after{opacity:1;transform:translateY(0);transition:none;font-size:13px !important;padding:9px 18px !important;letter-spacing:0.16em !important;border:1px solid rgba(200,169,126,0.5) !important;background:rgba(0,0,0,0.80) !important;}
-  .exp-img-wrap.did-blink::after{animation:explore-blink 1.2s ease 1 forwards;}
-  a.exp-card:active{box-shadow:0 0 0 1px rgba(200,169,126,0.6);}
+  @keyframes explore-blink{
+    0%  {opacity:0;transform:translateY(6px);}
+    18% {opacity:1;transform:translateY(0);}
+    55% {opacity:1;transform:translateY(0);}
+    72% {opacity:0.2;transform:translateY(0);}
+    82% {opacity:1;transform:translateY(0);}
+    100%{opacity:0;transform:translateY(4px);}
+  }
+  .exp-img-wrap.explore-seen::after{
+    animation:explore-blink 2.2s ease forwards;
+  }
 }
+
 
 /* MOBILE FIX */
 @media(max-width:768px){
@@ -382,5 +388,19 @@ nav { background: transparent !important; border-bottom: none !important; }
   <p>The helicopter flight is exclusive to the Diamond Edition. See what else is included.</p>
   <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Diamond Edition</button>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var wraps=document.querySelectorAll('.exp-img-wrap');
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('explore-seen');
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.35});
+  wraps.forEach(function(w){obs.observe(w);});
+});
+</script>
 </body>
 </html>
