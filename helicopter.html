@@ -387,12 +387,14 @@ nav { background: transparent !important; border-bottom: none !important; }
 (function(){
   var map = {en:'Book', pt:'Reservar', fr:'Réserver', es:'Reservar'};
   var lang = 'en';
-  try { lang = localStorage.getItem('goat_lang') || 'en'; } catch(e){}
-  document.addEventListener('DOMContentLoaded', function(){
-    document.querySelectorAll('.nav-book, .cta-btn, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
-      btn.setAttribute('translate','no');
-      btn.textContent = map[lang] || 'Book';
-    });
+  try {
+    lang = localStorage.getItem('goat_lang') ||
+           (navigator.language || navigator.userLanguage || 'en').split('-')[0];
+  } catch(e){}
+  if(!map[lang]) lang = 'en';
+  document.querySelectorAll('.nav-book, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
+    btn.setAttribute('translate','no');
+    btn.textContent = map[lang];
   });
 })();
 </script>
