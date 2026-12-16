@@ -232,7 +232,7 @@ nav { background: transparent !important; border-bottom: none !important; }
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
     <button class="nav-back" onclick="window.location.href='experiences.html'">← Experiences</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Sugarloaf%20Mountain%20experience.', '_blank')">Reserve</button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Sugarloaf%20Mountain%20experience.', '_blank')">Book</button>
   </div>
 </nav>
 
@@ -293,5 +293,18 @@ nav { background: transparent !important; border-bottom: none !important; }
   <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Packages</button>
 </div>
 
+<script>
+(function(){
+  var map = {en:'Book', pt:'Reservar', fr:'Réserver', es:'Reservar'};
+  var lang = 'en';
+  try { lang = localStorage.getItem('goat_lang') || navigator.language.split('-')[0] || 'en'; } catch(e){}
+  if(!map[lang]) lang = 'en';
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('.nav-book, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
+      btn.textContent = map[lang];
+    });
+  });
+})();
+</script>
 </body>
 </html>
