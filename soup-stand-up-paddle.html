@@ -311,5 +311,19 @@ nav { background: transparent !important; border-bottom: none !important; }
   <p>Available to reserve separately or as part of your GOAT experience. Contact us to arrange.</p>
   <button class="cta-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Soup%20%E2%80%94%20Sunrise%20Stand%20Up%20Paddle.', '_blank')">Book Now</button>
 </div>
+<script>
+function toggleCustomize(top){
+  var btn=top.querySelector(".customize-toggle");
+  var item=top.closest(".customize-expandable");
+  var desc=item.querySelector(".customize-item-desc");
+  var open=desc.classList.contains("open");
+  var section=top.closest(".customize-section");
+  section.querySelectorAll(".customize-expandable").forEach(function(el){
+    el.querySelector(".customize-item-desc").classList.remove("open");
+    el.querySelector(".customize-toggle").classList.remove("open");
+  });
+  if(!open){desc.classList.add("open");btn.classList.add("open");}
+}
+</script>
 </body>
 </html>
