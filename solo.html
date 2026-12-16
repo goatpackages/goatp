@@ -112,6 +112,8 @@ nav{background:rgba(6,12,24,0.20) !important;}
 }
 
 
+nav{transition:background 0.3s,border-color 0.3s;}
+nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.08)!important;}
 </style>
 </head>
 <body>
@@ -326,5 +328,8 @@ nav{background:rgba(6,12,24,0.20) !important;}
   <p>Secure your spot and arrive knowing exactly what awaits you.</p>
   <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See All Packages</button>
 </div>
+<script>
+(function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
 </body>
 </html>

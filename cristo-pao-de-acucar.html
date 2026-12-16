@@ -153,6 +153,8 @@ nav{background:transparent !important;border-bottom:none !important;}
 }
 
 
+nav{transition:background 0.3s,border-color 0.3s;}
+nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,0.08)!important;}
 </style>
 </head>
 <body>
@@ -374,5 +376,8 @@ function toggleCustomize(top){
 (function(){var p=document.querySelector('.hero-path');if(!p)return;window.addEventListener('scroll',function(){p.classList.toggle('scrolled',window.scrollY>80);},{passive:true});})();
 </script>
 <script src="currency.js"></script>
+<script>
+(function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
 </body>
 </html>
