@@ -173,7 +173,7 @@ nav { background: transparent !important; border-bottom: none !important; }
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
     <button class="nav-back" onclick="window.location.href='cristo-redentor.html'">← Christ the Redeemer</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Corcovado%20hike.', '_blank')"><span translate="no">Book</span></button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Corcovado%20hike.', '_blank')">Reserve</button>
   </div>
 </nav>
 
@@ -234,7 +234,7 @@ nav { background: transparent !important; border-bottom: none !important; }
     <div class="info-item"><p class="info-label">Duration</p><p class="info-value">2–3 hours ascending</p></div>
     <div class="info-item"><p class="info-label">Best time</p><p class="info-value">Early morning</p></div>
     <div class="info-item" style="grid-column:span 2;"><p class="info-label">Location</p><p class="info-value" style="font-size:15px;">Tijuca National Park, Corcovado — Rio de Janeiro</p></div>
-    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label">Price</p><p class="info-value" style="font-size:24px;font-weight:500;">R$ 900 <span style="font-size:12px;color:rgba(232,228,220,0.72);">per person</span></p></div><a href="https://wa.me/5521995413306?text=Hi%2C%20I'd%20like%20to%20book%20the%20Corcovado%20hike." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;"><span translate="no">Book</span></a></div>
+    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label">Price</p><p class="info-value" style="font-size:24px;font-weight:500;">R$ 900 <span style="font-size:12px;color:rgba(232,228,220,0.72);">per person</span></p></div><a href="https://wa.me/5521995413306?text=Hi%2C%20I'd%20like%20to%20book%20the%20Corcovado%20hike." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;">Reserve</a></div>
   </div>
 </div>
 
@@ -302,41 +302,5 @@ nav { background: transparent !important; border-bottom: none !important; }
   <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Packages</button>
 </div>
 
-<script>
-(function(){var p=document.querySelector('.hero-path');if(!p)return;window.addEventListener('scroll',function(){p.classList.toggle('scrolled',window.scrollY>80);},{passive:true});})();
-</script>
-
-<script>
-function toggleCustomize(top){
-  var btn=top.querySelector('.customize-toggle');
-  var item=top.closest('.customize-expandable');
-  var desc=item.querySelector('.customize-item-desc');
-  var open=desc.classList.contains('open');
-  var section=top.closest('.customize-section');
-  section.querySelectorAll('.customize-expandable').forEach(function(el){
-    el.querySelector('.customize-item-desc').classList.remove('open');
-    el.querySelector('.customize-toggle').classList.remove('open');
-  });
-  if(!open){desc.classList.add('open');btn.classList.add('open');}
-}
-</script>
-<script src="currency.js"></script>
-<script>
-(function(){
-  var labels = {en:'Book', pt:'Reservar', fr:'\u00c9server', es:'Reservar'};
-  labels.fr = 'R\u00e9server';
-  var lang = 'en';
-  try { lang = localStorage.getItem('goat_lang') || 'en'; } catch(e){}
-  var label = labels[lang] || 'Book';
-  function applyLang(){
-    document.querySelectorAll('.nav-book, .cta-btn, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
-      btn.innerHTML = label;
-    });
-  }
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', applyLang);
-  } else { applyLang(); }
-})();
-</script>
 </body>
 </html>
