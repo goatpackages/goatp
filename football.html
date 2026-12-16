@@ -48,27 +48,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 .exp-card.wide .exp-img{height:340px;}
 a.exp-card:hover .exp-img{transform:scale(1.04);}
 a.exp-card{transition:opacity 0.3s ease;}
-@media(hover:none){
-  .exp-img-wrap::after{
-    content:'Explore →';
-    position:absolute;bottom:14px;right:16px;
-    font-size:10px;letter-spacing:0.22em;text-transform:uppercase;
-    color:#c8a97e;background:rgba(0,0,0,0.65);
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-    padding:6px 12px;opacity:0;pointer-events:none;
-  }
-  @keyframes explore-blink{
-    0%  {opacity:0;transform:translateY(6px);}
-    18% {opacity:1;transform:translateY(0);}
-    55% {opacity:1;transform:translateY(0);}
-    72% {opacity:0.2;transform:translateY(0);}
-    82% {opacity:1;transform:translateY(0);}
-    100%{opacity:0;transform:translateY(4px);}
-  }
-  .exp-img-wrap.explore-seen::after{
-    animation:explore-blink 2.2s ease forwards;
-  }
-}
 .exp-body{padding:28px 24px 32px;flex:1;}
 .exp-tag{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
 .exp-title{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--white);margin-bottom:8px;line-height:1.2;}
@@ -160,9 +139,6 @@ nav { background: transparent !important; border-bottom: none !important; }
     rgba(0, 0, 0, 0.06) 100%
   ) !important;
 }
-
-/* Touch devices: always show Explore label */
-
 
 /* MOBILE FIX */
 @media(max-width:768px){
@@ -371,19 +347,5 @@ nav { background: transparent !important; border-bottom: none !important; }
   <p>Football at the Maracanã is included in all GOAT packages. No extras, no surprises.</p>
   <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Packages</button>
 </div>
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-  var wraps=document.querySelectorAll('.exp-img-wrap');
-  var obs=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.classList.add('explore-seen');
-        obs.unobserve(e.target);
-      }
-    });
-  },{threshold:0.35});
-  wraps.forEach(function(w){obs.observe(w);});
-});
-</script>
 </body>
 </html>
