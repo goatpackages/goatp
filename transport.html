@@ -241,12 +241,12 @@ span[data-lang].on{display:inline;}
 </head>
 <body>
 <script>
-(function(){
+document.addEventListener('DOMContentLoaded', function(){
   var lang = 'en';
   try { lang = localStorage.getItem('goat_lang') || 'en'; } catch(e){}
   document.querySelectorAll('[data-lang]').forEach(function(el){ el.classList.remove('on'); });
   document.querySelectorAll('[data-lang="'+lang+'"]').forEach(function(el){ el.classList.add('on'); });
-})();
+});
 </script>
 
 
