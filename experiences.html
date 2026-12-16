@@ -328,7 +328,7 @@ nav { background: transparent !important; border-bottom: none !important; }
       </div>
       <div class="exp-body">
         <p class="exp-tag">Additional Experience</p>
-        <h3 class="exp-title"><span class="notranslate" translate="no">Soup</span> — Sunrise Stand Up Paddle</h3>
+        <h3 class="exp-title"><span class="notranslate">Soup</span> — Sunrise Stand Up Paddle</h3>
         <p class="exp-desc">Start your day on the water with a stand up paddle session at sunrise. Glide across the calm waters of Rio with the city waking up around you — a rare and peaceful way to experience the city.</p>
         <span class="exp-badge">Reserve Separately</span>
       </div>
@@ -342,19 +342,5 @@ nav { background: transparent !important; border-bottom: none !important; }
   <p>All the main experiences are included in your package. Choose your edition below.</p>
   <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Packages</button>
 </div>
-
-<script>
-(function(){
-  var map = {en:'Book Now', pt:'Reservar', fr:'Réserver', es:'Reservar'};
-  var lang = 'en';
-  try { lang = localStorage.getItem('goat_lang') || navigator.language.split('-')[0] || 'en'; } catch(e){}
-  if(!map[lang]) lang = 'en';
-  document.addEventListener('DOMContentLoaded', function(){
-    document.querySelectorAll('.nav-book, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
-      btn.textContent = map[lang];
-    });
-  });
-})();
-</script>
 </body>
 </html>

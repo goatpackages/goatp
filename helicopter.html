@@ -382,19 +382,5 @@ nav { background: transparent !important; border-bottom: none !important; }
   <p>The helicopter flight is exclusive to the Diamond Edition. See what else is included.</p>
   <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Diamond Edition</button>
 </div>
-
-<script>
-(function(){
-  var map = {en:'Book Now', pt:'Reservar', fr:'Réserver', es:'Reservar'};
-  var lang = 'en';
-  try { lang = localStorage.getItem('goat_lang') || navigator.language.split('-')[0] || 'en'; } catch(e){}
-  if(!map[lang]) lang = 'en';
-  document.addEventListener('DOMContentLoaded', function(){
-    document.querySelectorAll('.nav-book, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
-      btn.textContent = map[lang];
-    });
-  });
-})();
-</script>
 </body>
 </html>

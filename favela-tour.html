@@ -306,19 +306,5 @@ nav { background: transparent !important; border-bottom: none !important; }
   <p>Available to book separately or as part of your GOAT package. Contact us to arrange.</p>
   <button class="cta-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Favela%20Tour.', '_blank')">Book Now</button>
 </div>
-
-<script>
-(function(){
-  var map = {en:'Book Now', pt:'Reservar', fr:'Réserver', es:'Reservar'};
-  var lang = 'en';
-  try { lang = localStorage.getItem('goat_lang') || navigator.language.split('-')[0] || 'en'; } catch(e){}
-  if(!map[lang]) lang = 'en';
-  document.addEventListener('DOMContentLoaded', function(){
-    document.querySelectorAll('.nav-book, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
-      btn.textContent = map[lang];
-    });
-  });
-})();
-</script>
 </body>
 </html>

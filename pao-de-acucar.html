@@ -292,19 +292,5 @@ nav { background: transparent !important; border-bottom: none !important; }
   <p>Sugarloaf Mountain is included in all GOAT packages. No extras, no surprises.</p>
   <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Packages</button>
 </div>
-
-<script>
-(function(){
-  var map = {en:'Book Now', pt:'Reservar', fr:'Réserver', es:'Reservar'};
-  var lang = 'en';
-  try { lang = localStorage.getItem('goat_lang') || navigator.language.split('-')[0] || 'en'; } catch(e){}
-  if(!map[lang]) lang = 'en';
-  document.addEventListener('DOMContentLoaded', function(){
-    document.querySelectorAll('.nav-book, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
-      btn.textContent = map[lang];
-    });
-  });
-})();
-</script>
 </body>
 </html>

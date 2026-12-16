@@ -188,11 +188,11 @@ nav { background: transparent !important; border-bottom: none !important; }
     <span class="sep">/</span>
     <a href="experiences.html">Experiences</a>
     <span class="sep">/</span>
-    <span class="cur"><span class="notranslate" translate="no">Soup</span> — Sunrise Stand Up Paddle</span>
+    <span class="cur"><span class="notranslate">Soup</span> — Sunrise Stand Up Paddle</span>
   </div>
   <div class="hero-content">
     <p class="hero-label">G.O.A.T Packages · Water & Adventure</p>
-    <h1 class="hero-title"><span class="notranslate" translate="no">Soup</span> — Sunrise<br>Stand Up Paddle</h1>
+    <h1 class="hero-title"><span class="notranslate">Soup</span> — Sunrise<br>Stand Up Paddle</h1>
     <p class="hero-sub">Start your day on the water. A stand up paddle session at sunrise — the city waking up, the light golden, the sea calm.</p>
   </div>
 </div>
@@ -208,7 +208,7 @@ nav { background: transparent !important; border-bottom: none !important; }
     <div class="detail-body">
       <p class="detail-tag">Sunrise Session</p>
       <h3 class="detail-title">On the Water at Dawn</h3>
-      <p class="detail-desc">In Rio, stand up paddle is called <em><span class="notranslate" translate="no">Soup</span></em> — and doing it at sunrise is one of the most unique experiences the city offers. A team authorised by the Prefeitura do Rio takes you into the sea at 4:30 a.m., as the sky turns gold and the city is still asleep.</p>
+      <p class="detail-desc">In Rio, stand up paddle is called <em><span class="notranslate">Soup</span></em> — and doing it at sunrise is one of the most unique experiences the city offers. A team authorised by the Prefeitura do Rio takes you into the sea at 4:30 a.m., as the sky turns gold and the city is still asleep.</p>
       <p class="detail-desc" style="margin-top:12px;">Arrive at 3:50–4:00 a.m. At 4:15 the instructors run a full briefing — how to paddle, how to get on the board, life vests for everyone. At 4:30 you enter the water. 1h30 on the sea with the instructors by your side the entire time.</p>
       <span class="detail-badge">Prefeitura Authorised · Life Vests · All Levels</span>
     </div>
@@ -311,19 +311,5 @@ nav { background: transparent !important; border-bottom: none !important; }
   <p>Available to reserve separately or as part of your GOAT experience. Contact us to arrange.</p>
   <button class="cta-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Soup%20%E2%80%94%20Sunrise%20Stand%20Up%20Paddle.', '_blank')">Book Now</button>
 </div>
-
-<script>
-(function(){
-  var map = {en:'Book Now', pt:'Reservar', fr:'Réserver', es:'Reservar'};
-  var lang = 'en';
-  try { lang = localStorage.getItem('goat_lang') || navigator.language.split('-')[0] || 'en'; } catch(e){}
-  if(!map[lang]) lang = 'en';
-  document.addEventListener('DOMContentLoaded', function(){
-    document.querySelectorAll('.nav-book, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
-      btn.textContent = map[lang];
-    });
-  });
-})();
-</script>
 </body>
 </html>
