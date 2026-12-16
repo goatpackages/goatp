@@ -159,15 +159,14 @@ nav { background: transparent !important; border-bottom: none !important; }
 
 @media(hover:none){
   @keyframes explore-blink{
-    0%  {opacity:0;transform:translateY(6px);}
-    18% {opacity:1;transform:translateY(0);}
-    55% {opacity:1;transform:translateY(0);}
-    72% {opacity:0.2;transform:translateY(0);}
-    82% {opacity:1;transform:translateY(0);}
-    100%{opacity:0;transform:translateY(4px);}
+    0%  {opacity:0;transform:translateY(4px);}
+    15% {opacity:1;transform:translateY(0);}
+    65% {opacity:1;transform:translateY(0);}
+    80% {opacity:0;transform:translateY(0);}
+    100%{opacity:0;transform:translateY(0);}
   }
   .exp-img-wrap.explore-seen::after{
-    animation:explore-blink 2.2s ease forwards;
+    animation:explore-blink 1.8s ease infinite;
   }
 }
 
@@ -399,7 +398,11 @@ document.addEventListener('DOMContentLoaded',function(){
       }
     });
   },{threshold:0.35});
-  wraps.forEach(function(w){obs.observe(w);});
+  wraps.forEach(function(w){
+    obs.observe(w);
+    var card=w.closest('a.exp-card');
+    if(card){card.addEventListener('click',function(){w.classList.remove('explore-seen');},{once:true});}
+  });
 });
 </script>
 </body>
