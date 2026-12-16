@@ -312,20 +312,5 @@ nav { background: transparent !important; border-bottom: none !important; }
   <button class="cta-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Soup%20%E2%80%94%20Sunrise%20Stand%20Up%20Paddle.', '_blank')">Reserve</button>
 </div>
 
-<script>
-(function(){
-  var map = {en:'Book', pt:'Reservar', fr:'Réserver', es:'Reservar'};
-  var lang = 'en';
-  try {
-    lang = localStorage.getItem('goat_lang') ||
-           (navigator.language || navigator.userLanguage || 'en').split('-')[0];
-  } catch(e){}
-  if(!map[lang]) lang = 'en';
-  document.querySelectorAll('.nav-book, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
-    btn.setAttribute('translate','no');
-    btn.textContent = map[lang];
-  });
-})();
-</script>
 </body>
 </html>
