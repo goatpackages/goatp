@@ -332,7 +332,7 @@ nav { background: transparent !important; border-bottom: none !important; }
 </div>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
-  var wraps=document.querySelectorAll('.exp-img-wrap');
+  var wraps=document.querySelectorAll('a.exp-card .exp-img-wrap');
   var obs=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(e.isIntersecting){
