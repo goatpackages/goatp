@@ -190,7 +190,7 @@ nav { background: transparent !important; border-bottom: none !important; }
   </div>
   <div style="display:flex;align-items:center;gap:12px;">
     <button class="nav-back" onclick="history.back()">← Back</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Outlander.', '_blank')">Reserve</button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Outlander.', '_blank')">Book</button>
   </div>
 </nav>
 
@@ -281,7 +281,7 @@ nav { background: transparent !important; border-bottom: none !important; }
       <p class="book-bar-title">Ready to book?</p>
       <p class="book-bar-text">Contact us to check availability and get a personalised quote.</p>
     </div>
-    <button class="book-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Outlander.', '_blank')">Reserve</button>
+    <button class="book-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Outlander.', '_blank')">Book</button>
   </div>
 </div>
 <div class="customize-section">
@@ -363,6 +363,26 @@ function toggleCustomize(top){
   });
   if(!open){desc.classList.add('open');btn.classList.add('open');}
 }
+</script>
+<script>
+(function(){
+  var labels = {en:'Book', pt:'Reservar', fr:'\u00c9server', es:'Reservar'};
+  labels.fr = 'R\u00e9server';
+  var lang = 'en';
+  try { lang = localStorage.getItem('goat_lang') || 'en'; } catch(e){}
+  var label = labels[lang] || 'Book';
+  function applyLang(){
+    document.querySelectorAll('.nav-book, .cta-btn, .book-btn, .price-btn, .price-express-btn').forEach(function(btn){
+      var t = btn.textContent.trim();
+      if(t === 'Book' || t === 'Reserve' || t === 'Reservar' || t === 'R\u00e9server'){
+        btn.textContent = label;
+      }
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', applyLang);
+  } else { applyLang(); }
+})();
 </script>
 </body>
 </html>
