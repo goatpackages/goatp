@@ -27,6 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 .nav-back:hover{background:var(--white);color:var(--black);}
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
+[data-lang]{display:none;}[data-lang].on{display:inline;}span[data-lang]{display:none;}span[data-lang].on{display:inline;}
 
 .hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
 .hero-bg{position:absolute;inset:0;background:url('atividade-city.webp') center/cover no-repeat;}
@@ -202,11 +203,11 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 <nav>
   <a href="index.html" class="nav-logo">
     <img src="logo.png" alt="G.O.A.T Packages">
-    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+    <span class="nav-logo-text notranslate" translate="no"><span style="color:#009c3b" translate="no">G.O.A.T</span> <span style="color:#ffdf00" translate="no">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='index.html'">← Back</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20GOAT%20experiences.', '_blank')">Book Now</button>
+    <button class="nav-back" onclick="window.location.href='index.html'"><span data-lang="pt">← Voltar</span><span data-lang="en" class="on">← Back</span></button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20GOAT%20experiences.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
   </div>
 </nav>
 
@@ -217,18 +218,18 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   <div class="hero-path">
     <a href="index.html">Home</a>
     <span class="sep">/</span>
-    <span class="cur">Experiences</span>
+    <span class="cur"><span data-lang="pt">Experiências</span><span data-lang="en" class="on">Experiences</span></span>
   </div>
   <div class="hero-content">
     <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · Rio de Janeiro</p>
-    <h1 class="hero-title">Experiences</h1>
-    <p class="hero-sub">Rio de Janeiro like you've never seen it. Hikes, tours, football, helicopter flights and adventures you'll never forget.</p>
+    <h1 class="hero-title"><span data-lang="pt">Experiências</span><span data-lang="en" class="on">Experiences</span></h1>
+    <p class="hero-sub"><span data-lang="pt">Rio de Janeiro como você nunca viu. Trilhas, passeios, futebol, voos de helicóptero e aventuras que você nunca vai esquecer.</span><span data-lang="en" class="on">Rio de Janeiro like you've never seen it. Hikes, tours, football, helicopter flights and adventures you'll never forget.</span></p>
   </div>
 </div>
 
 <div class="section">
-  <p class="section-label">Included in your package</p>
-  <h2 class="section-title">What Awaits You</h2>
+  <p class="section-label"><span data-lang="pt">Incluído no seu pacote</span><span data-lang="en" class="on">Included in your package</span></p>
+  <h2 class="section-title"><span data-lang="pt">O Que Te Espera</span><span data-lang="en" class="on">What Awaits You</span></h2>
 
   <div class="exp-grid">
     <a href="cristo-redentor.html" class="exp-card" style="cursor:pointer;">
@@ -237,7 +238,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="exp-body">
         <p class="exp-tag">All Packages</p>
-        <h3 class="exp-title">Christ the Redeemer</h3>
+        <h3 class="exp-title"><span data-lang="pt">Cristo Redentor</span><span data-lang="en" class="on">Christ the Redeemer</span></h3>
         <p class="exp-desc">A guided visit to one of the most iconic landmarks in the world. Ticket, transfer and local guide included in all <span class="notranslate" translate="no">GOAT Packages</span>.</p>
         <span class="exp-badge">Included</span>
       </div>
@@ -248,8 +249,8 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="exp-body">
         <p class="exp-tag">All Packages</p>
-        <h3 class="exp-title">Sugarloaf Mountain</h3>
-        <p class="exp-desc">Ride the cable car up Sugarloaf Mountain and take in one of Brazil's most breathtaking views, with Guanabara Bay opening up below you.</p>
+        <h3 class="exp-title"><span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span></h3>
+        <p class="exp-desc">Ride the cable car up <span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span> and take in one of Brazil's most breathtaking views, with Guanabara Bay opening up below you.</p>
         <span class="exp-badge">Included</span>
       </div>
     </a>
@@ -264,7 +265,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="exp-body">
         <p class="exp-tag">Combined Experience</p>
-        <h3 class="exp-title">Christ the Redeemer + Sugarloaf Mountain</h3>
+        <h3 class="exp-title"><span data-lang="pt">Cristo Redentor</span><span data-lang="en" class="on">Christ the Redeemer</span> + <span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span></h3>
         <p class="exp-desc">The two most iconic landmarks in Rio in a single day — the statue above the forest and the cable car above the bay. Guide, transfer and tickets included for both.</p>
         <span class="exp-badge">Full Day · Guide + Transfers + Tickets</span>
       </div>
@@ -275,7 +276,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="exp-body">
         <p class="exp-tag">All Packages</p>
-        <h3 class="exp-title">Football Matches</h3>
+        <h3 class="exp-title"><span data-lang="pt">Jogos de Futebol</span><span data-lang="en" class="on">Football Matches</span></h3>
         <p class="exp-desc">Ticket, private transfer and local guide included. Experience the energy of a live match at the Maracanã, one of the world's greatest football stadiums.</p>
         <span class="exp-badge">Ticket + Transfer + Guide</span>
       </div>
@@ -286,8 +287,8 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="exp-body">
         <p class="exp-tag">Diamond Edition</p>
-        <h3 class="exp-title">Helicopter Tour</h3>
-        <p class="exp-desc">See Rio from above in a private helicopter flight over Christ the Redeemer, the beaches, the city skyline and the mountains. Unforgettable at 600 metres altitude.</p>
+        <h3 class="exp-title"><span data-lang="pt">Tour de Helicóptero</span><span data-lang="en" class="on">Helicopter Tour</span></h3>
+        <p class="exp-desc">See Rio from above in a private helicopter flight over <span data-lang="pt">Cristo Redentor</span><span data-lang="en" class="on">Christ the Redeemer</span>, the beaches, the city skyline and the mountains. Unforgettable at 600 metres altitude.</p>
         <span class="exp-badge">Diamond</span>
       </div>
     </a>
@@ -297,7 +298,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="exp-body">
         <p class="exp-tag">Additional Experience</p>
-        <h3 class="exp-title">Trails & Waterfalls</h3>
+        <h3 class="exp-title"><span data-lang="pt">Trilhas e Cachoeiras</span><span data-lang="en" class="on">Trails & Waterfalls</span></h3>
         <p class="exp-desc">Rio's most impressive trails — from the granite summit of Pedra da Gávea to Morro Dois Irmãos and the trails of Tijuca Forest. Book separately with guide and transfer.</p>
         <span class="exp-badge">Reserve Separately</span>
       </div>
@@ -329,9 +330,9 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 
 
 <div class="cta-bar">
-  <h2>Ready for the experience of a lifetime?</h2>
-  <p>All the main experiences are included in your package. Choose your edition below.</p>
-  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Packages</button>
+  <h2><span data-lang="pt">Pronto para a experiência da sua vida?</span><span data-lang="en" class="on">Ready for the experience of a lifetime?</span></h2>
+  <p><span data-lang="pt">Todas as principais experiências estão incluídas no seu pacote. Escolha sua edição abaixo.</span><span data-lang="en" class="on">All the main experiences are included in your package. Choose your edition below.</span></p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'"><span data-lang="pt">Ver Pacotes</span><span data-lang="en" class="on">See Packages</span></button>
 </div>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -353,6 +354,18 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script>
 (function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+<script>
+(function(){
+  function applyLang(lang){
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('on', el.getAttribute('data-lang')===lang);
+    });
+  }
+  var saved;
+  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
+  applyLang(saved||'en');
+})();
 </script>
 </body>
 </html>

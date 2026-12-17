@@ -27,6 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 .nav-back:hover{background:var(--white);color:var(--black);}
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
+[data-lang]{display:none;}[data-lang].on{display:inline;}span[data-lang]{display:none;}span[data-lang].on{display:inline;}
 
 .hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
 .hero-bg{position:absolute;inset:0;background:url('soup-sup-5.jpg') center/cover no-repeat;}
@@ -174,11 +175,11 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 <nav>
   <a href="index.html" class="nav-logo">
     <img src="logo.png" alt="G.O.A.T Packages">
-    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+    <span class="nav-logo-text notranslate" translate="no"><span style="color:#009c3b" translate="no">G.O.A.T</span> <span style="color:#ffdf00" translate="no">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='experiences.html'">← Experiences</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Soup%20%E2%80%94%20Sunrise%20Stand%20Up%20Paddle.', '_blank')">Book Now</button>
+    <button class="nav-back" onclick="window.location.href='experiences.html'"><span data-lang="pt">← Experiências</span><span data-lang="en" class="on">← Experiences</span></button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Soup%20%E2%80%94%20Sunrise%20Stand%20Up%20Paddle.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
   </div>
 </nav>
 
@@ -193,35 +194,35 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
     <span class="cur"><span class="notranslate">Soup</span> — Sunrise Stand Up Paddle</span>
   </div>
   <div class="hero-content">
-    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · Water & Adventure</p>
+    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · <span data-lang="pt">Água e Aventura</span><span data-lang="en" class="on">Water & Adventure</span></p>
     <h1 class="hero-title"><span class="notranslate">Soup</span> — Sunrise<br>Stand Up Paddle</h1>
-    <p class="hero-sub">Start your day on the water. A stand up paddle session at sunrise — the city waking up, the light golden, the sea calm.</p>
+    <p class="hero-sub"><span data-lang="pt">Comece seu dia na água. Uma sessão de stand up paddle ao amanhecer — a cidade acordando, a luz dourada, o mar calmo.</span><span data-lang="en" class="on">Start your day on the water. A stand up paddle session at sunrise — the city waking up, the light golden, the sea calm.</span></p>
   </div>
 </div>
 
 <div class="section">
-  <p class="section-label">Water & Adventure</p>
-  <h2 class="section-title">The Experience</h2>
+  <p class="section-label"><span data-lang="pt">Água e Aventura</span><span data-lang="en" class="on">Water & Adventure</span></p>
+  <h2 class="section-title"><span data-lang="pt">A Experiência</span><span data-lang="en" class="on">The Experience</span></h2>
 
   <div class="detail-block">
     <div class="detail-img-wrap">
       <img class="detail-img" src="soup-sup-6.jpg" alt="Soup — Sunrise Stand Up Paddle Rio de Janeiro">
     </div>
     <div class="detail-body">
-      <p class="detail-tag">Sunrise Session</p>
-      <h3 class="detail-title">On the Water at Dawn</h3>
-      <p class="detail-desc">In Rio, stand up paddle is called <em><span class="notranslate">Soup</span></em> — and doing it at sunrise is one of the most unique experiences the city offers. A team authorised by the Prefeitura do Rio takes you into the sea at 4:30 a.m., as the sky turns gold and the city is still asleep.</p>
-      <p class="detail-desc" style="margin-top:12px;">Arrive at 3:50–4:00 a.m. At 4:15 the instructors run a full briefing — how to paddle, how to get on the board, life vests for everyone. At 4:30 you enter the water. 1h30 on the sea with the instructors by your side the entire time.</p>
-      <span class="detail-badge">Prefeitura Authorised · Life Vests · All Levels</span>
+      <p class="detail-tag"><span data-lang="pt">Sessão ao Amanhecer</span><span data-lang="en" class="on">Sunrise Session</span></p>
+      <h3 class="detail-title"><span data-lang="pt">Na Água ao Amanhecer</span><span data-lang="en" class="on">On the Water at Dawn</span></h3>
+      <p class="detail-desc"><span data-lang="pt">No Rio, o stand up paddle é chamado de</span><span data-lang="en" class="on">In Rio, stand up paddle is called</span> <em><span class="notranslate">Soup</span></em> — <span data-lang="pt">e fazê-lo ao amanhecer é uma das experiências mais únicas que a cidade oferece. Uma equipe autorizada pela Prefeitura do Rio leva você ao mar às 4h30, quando o céu fica dourado e a cidade ainda dorme.</span><span data-lang="en" class="on">and doing it at sunrise is one of the most unique experiences the city offers. A team authorised by the Prefeitura do Rio takes you into the sea at 4:30 a.m., as the sky turns gold and the city is still asleep.</span></p>
+      <p class="detail-desc" style="margin-top:12px;"><span data-lang="pt">Chegue às 3h50–4h00. Às 4h15 os instrutores fazem um briefing completo — como remar, como subir na prancha, coletes salva-vidas para todos. Às 4h30 você entra na água. 1h30 no mar com os instrutores ao seu lado o tempo todo.</span><span data-lang="en" class="on">Arrive at 3:50–4:00 a.m. At 4:15 the instructors run a full briefing — how to paddle, how to get on the board, life vests for everyone. At 4:30 you enter the water. 1h30 on the sea with the instructors by your side the entire time.</span></p>
+      <span class="detail-badge">Prefeitura Authorised · Life Vests · All <span data-lang="pt">Nível</span><span data-lang="en" class="on">Level</span>s</span>
     </div>
   </div>
 
   <div class="detail-block">
     <div class="detail-body">
-      <p class="detail-tag">What's Included</p>
-      <h3 class="detail-title">Everything Included</h3>
-      <p class="detail-desc">Board, paddle, life vest and phone waterproof case — all included. The team captures photos and videos throughout the session and delivers everything via AirDrop or WhatsApp link at the end. There is also a storage tent on site for your belongings while you're on the water.</p>
-      <span class="detail-badge">Photos & Videos · Phone Case · Storage Tent</span>
+      <p class="detail-tag"><span data-lang="pt">O Que Está Incluído</span><span data-lang="en" class="on">What's Included</span></p>
+      <h3 class="detail-title"><span data-lang="pt">Tudo Incluído</span><span data-lang="en" class="on">Everything Included</span></h3>
+      <p class="detail-desc"><span data-lang="pt">Prancha, remo, colete salva-vidas e capa impermeável para celular — tudo incluído. A equipe registra fotos e vídeos durante toda a sessão e entrega tudo via AirDrop ou link do WhatsApp no final. Há também uma tenda de armazenamento no local para seus pertences enquanto você está na água.</span><span data-lang="en" class="on">Board, paddle, life vest and phone waterproof case — all included. The team captures photos and videos throughout the session and delivers everything via AirDrop or WhatsApp link at the end. There is also a storage tent on site for your belongings while you're on the water.</span></p>
+      <span class="detail-badge"><span data-lang="pt">Fotos e Vídeos · Capa para Celular · Tenda de Armazenamento</span><span data-lang="en" class="on">Photos & Videos · Phone Case · Storage Tent</span></span>
     </div>
     <div class="detail-img-wrap">
       <img class="detail-img" src="soup-sup-3.jpg" alt="Stand Up Paddle Rio de Janeiro sunset">
@@ -229,62 +230,62 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   </div>
 
   <div class="info-strip">
-    <div class="info-item"><p class="info-label">Type</p><p class="info-value">Stand Up Paddle</p></div>
-    <div class="info-item"><p class="info-label">Duration</p><p class="info-value">1h30</p></div>
-    <div class="info-item"><p class="info-label">Level</p><p class="info-value">All levels</p></div>
-    <div class="info-item"><p class="info-label">Entry in the sea</p><p class="info-value">4:30 a.m.</p></div>
-    <div class="info-item"><p class="info-label">Available</p><p class="info-value">Year-round</p></div>
-    <div class="info-item"><p class="info-label">Location</p><p class="info-value">Rio de Janeiro</p></div>
-    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label">Price</p><p class="info-value" style="font-size:24px;font-weight:500;">R$ 300 <span style="font-size:12px;color:rgba(232,228,220,0.72);">per person</span></p></div><a href="https://wa.me/5521995413306?text=Hi%2C%20I'd%20like%20to%20book%20the%20Soup%20%E2%80%94%20Sunrise%20Stand%20Up%20Paddle." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;">Book Now</a></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Tipo</span><span data-lang="en" class="on">Type</span></p><p class="info-value">Stand Up Paddle</p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Duração</span><span data-lang="en" class="on">Duration</span></p><p class="info-value">1h30</p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Nível</span><span data-lang="en" class="on">Level</span></p><p class="info-value"><span data-lang="pt">Todos os níveis</span><span data-lang="en" class="on">All levels</span></p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Entrada no mar</span><span data-lang="en" class="on">Entry in the sea</span></p><p class="info-value">4:30 a.m.</p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Disponível</span><span data-lang="en" class="on">Available</span></p><p class="info-value"><span data-lang="pt">O ano todo</span><span data-lang="en" class="on">Year-round</span></p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Localização</span><span data-lang="en" class="on">Location</span></p><p class="info-value">Rio de Janeiro</p></div>
+    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label"><span data-lang="pt">Preço</span><span data-lang="en" class="on">Price</span></p><p class="info-value" style="font-size:24px;font-weight:500;">R$ 300 <span style="font-size:12px;color:rgba(232,228,220,0.72);"><span data-lang="pt">por pessoa</span><span data-lang="en" class="on">per person</span></span></p></div><a href="https://wa.me/5521995413306?text=Hi%2C%20I'd%20like%20to%20book%20the%20Soup%20%E2%80%94%20Sunrise%20Stand%20Up%20Paddle." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></a></div>
   </div>
 </div>
 
 <div class="customize-section">
 <div class="customize-wrap">
-  <p class="customize-eyebrow">Customize Your Experience</p>
-  <h2 class="customize-title">Included and available on request</h2>
+  <p class="customize-eyebrow"><span data-lang="pt">Personalize sua Experiência</span><span data-lang="en" class="on">Customize Your Experience</span></p>
+  <h2 class="customize-title"><span data-lang="pt">Incluído e disponível sob pedido</span><span data-lang="en" class="on">Included and available on request</span></h2>
   <div class="customize-grid">
     <div class="customize-panel">
       <p class="customize-panel-label">Included</p>
-      <h3 class="customize-panel-title">The essentials included</h3>
+      <h3 class="customize-panel-title"><span data-lang="pt">O essencial incluído</span><span data-lang="en" class="on">The essentials included</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Certified instructor guide</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">A certified SUP instructor accompanies you throughout the session — safety briefing, technique tips and full support on the water.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Instrutor certificado</span><span data-lang="en" class="on">Certified instructor guide</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Um instrutor certificado de SUP acompanha você durante toda a sessão — briefing de segurança, dicas de técnica e suporte total na água.</span><span data-lang="en" class="on">A certified SUP instructor accompanies you throughout the session — safety briefing, technique tips and full support on the water.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Board, paddle and life vest</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Full equipment included — stand up paddle board, paddle and life vest for everyone. No experience needed.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Prancha, remo e colete salva-vidas</span><span data-lang="en" class="on">Board, paddle and life vest</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Equipamento completo incluído — prancha de stand up paddle, remo e colete salva-vidas para todos. Sem experiência necessária.</span><span data-lang="en" class="on">Full equipment included — stand up paddle board, paddle and life vest for everyone. No experience needed.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Waterproof phone case</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">A waterproof case is provided for your phone so you can take it into the water safely.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Capa impermeável para celular</span><span data-lang="en" class="on">Waterproof phone case</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Uma capa impermeável é fornecida para o seu celular para que você possa levá-lo à água com segurança.</span><span data-lang="en" class="on">A waterproof case is provided for your phone so you can take it into the water safely.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Photos & videos via AirDrop / WhatsApp</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">The team captures photos and videos during the session and sends everything to you via AirDrop or WhatsApp link at the end.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Fotos e vídeos via AirDrop / WhatsApp</span><span data-lang="en" class="on">Photos & videos via AirDrop / WhatsApp</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">A equipe registra fotos e vídeos durante a sessão e envia tudo para você via AirDrop ou link do WhatsApp no final.</span><span data-lang="en" class="on">The team captures photos and videos during the session and sends everything to you via AirDrop or WhatsApp link at the end.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Storage tent on site</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Leave your belongings safely in the storage tent while you're on the water.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Tenda de armazenamento no local</span><span data-lang="en" class="on">Storage tent on site</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Deixe seus pertences com segurança na tenda de armazenamento enquanto você está na água.</span><span data-lang="en" class="on">Leave your belongings safely in the storage tent while you're on the water.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Full safety briefing at 4:15 a.m.</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Before entering the sea, the instructors run a complete briefing — how to paddle, how to get on the board, and life vest fitting for everyone.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Briefing completo de segurança às 4h15</span><span data-lang="en" class="on">Full safety briefing at 4:15 a.m.</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Antes de entrar no mar, os instrutores fazem um briefing completo — como remar, como subir na prancha e ajuste do colete salva-vidas para todos.</span><span data-lang="en" class="on">Before entering the sea, the instructors run a complete briefing — how to paddle, how to get on the board, and life vest fitting for everyone.</span></div>
         </li>
       </ul>
     </div>
     <div class="customize-panel">
-      <p class="customize-panel-label">On Request</p>
-      <h3 class="customize-panel-title">Customise as you like</h3>
+      <p class="customize-panel-label"><span data-lang="pt">Sob Pedido</span><span data-lang="en" class="on">On Request</span></p>
+      <h3 class="customize-panel-title"><span data-lang="pt">Personalize como quiser</span><span data-lang="en" class="on">Customise as you like</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private round-trip transfer</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Pickup from your accommodation at dawn and return transfer after the session. Punctual and private.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Transfer privativo de ida e volta</span><span data-lang="en" class="on">Private round-trip transfer</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Busca na sua acomodação ao amanhecer e transfer de retorno após a sessão. Pontual e privativo.</span><span data-lang="en" class="on">Pickup from your accommodation at dawn and return transfer after the session. Punctual and private.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Beach breakfast after session</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">End the session with a full Brazilian beach breakfast — açaí, fresh fruit, pão de queijo and coffee, arranged by GOAT at a beachside spot.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Café da manhã na praia após a sessão</span><span data-lang="en" class="on">Beach breakfast after session</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Encerre a sessão com um café da manhã brasileiro completo na praia — açaí, frutas frescas, pão de queijo e café, organizado pela GOAT em um spot à beira-mar.</span><span data-lang="en" class="on">End the session with a full Brazilian beach breakfast — açaí, fresh fruit, pão de queijo and coffee, arranged by GOAT at a beachside spot.</span></div>
         </li>
         <li class="customize-item customize-expandable">
           <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Professional photography</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
@@ -310,8 +311,8 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 
 <div class="cta-bar">
   <h2>Rio at its most quiet and golden.</h2>
-  <p>Available to reserve separately or as part of your GOAT experience. Contact us to arrange.</p>
-  <button class="cta-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Soup%20%E2%80%94%20Sunrise%20Stand%20Up%20Paddle.', '_blank')">Book Now</button>
+  <p><span data-lang="pt">Disponível</span><span data-lang="en" class="on">Available</span> to reserve separately or as part of your GOAT experience. Contact us to arrange.</p>
+  <button class="cta-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Soup%20%E2%80%94%20Sunrise%20Stand%20Up%20Paddle.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
 </div>
 <script>
 function toggleCustomize(top){
@@ -329,6 +330,18 @@ function toggleCustomize(top){
 </script>
 <script>
 (function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+<script>
+(function(){
+  function applyLang(lang){
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('on', el.getAttribute('data-lang')===lang);
+    });
+  }
+  var saved;
+  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
+  applyLang(saved||'en');
+})();
 </script>
 </body>
 </html>

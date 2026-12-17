@@ -27,6 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 .nav-back:hover{background:var(--white);color:var(--black);}
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
+[data-lang]{display:none;}[data-lang].on{display:inline;}span[data-lang]{display:none;}span[data-lang].on{display:inline;}
 
 .hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
 .hero-bg{position:absolute;inset:0;background:url('favela-tour-hero.jpeg') center/cover no-repeat;}
@@ -176,11 +177,11 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 <nav>
   <a href="index.html" class="nav-logo">
     <img src="logo.png" alt="G.O.A.T Packages">
-    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+    <span class="nav-logo-text notranslate" translate="no"><span style="color:#009c3b" translate="no">G.O.A.T</span> <span style="color:#ffdf00" translate="no">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='experiences.html'">← Experiences</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Favela%20Tour.', '_blank')">Book Now</button>
+    <button class="nav-back" onclick="window.location.href='experiences.html'"><span data-lang="pt">← Experiências</span><span data-lang="en" class="on">← Experiences</span></button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Favela%20Tour.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
   </div>
 </nav>
 
@@ -190,40 +191,40 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   <div class="hero-path">
     <a href="index.html">Home</a>
     <span class="sep">/</span>
-    <a href="experiences.html">Experiences</a>
+    <a href="experiences.html"><span data-lang="pt">Experiências</span><span data-lang="en" class="on">Experiences</span></a>
     <span class="sep">/</span>
     <span class="cur">Favela Tour</span>
   </div>
   <div class="hero-content">
-    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · Culture & Community</p>
+    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · <span data-lang="pt">Cultura e Comunidade</span><span data-lang="en" class="on">Culture & Community</span></p>
     <h1 class="hero-title">Favela Tour</h1>
-    <p class="hero-sub">An authentic journey through Rio's most vibrant communities — culture, history and stunning views, led by local guides who live there.</p>
+    <p class="hero-sub"><span data-lang="pt">Uma jornada autêntica pelas comunidades mais vibrantes do Rio — cultura, história e vistas deslumbrantes, conduzida por guias locais que moram lá.</span><span data-lang="en" class="on">An authentic journey through Rio's most vibrant communities — culture, history and stunning views, led by local guides who live there.</span></p>
   </div>
 </div>
 
 <div class="section">
-  <p class="section-label">Culture & Community</p>
-  <h2 class="section-title">The Experience</h2>
+  <p class="section-label"><span data-lang="pt">Cultura e Comunidade</span><span data-lang="en" class="on">Culture & Community</span></p>
+  <h2 class="section-title"><span data-lang="pt">A Experiência</span><span data-lang="en" class="on">The Experience</span></h2>
 
   <div class="detail-block">
     <div class="detail-img-wrap">
       <img class="detail-img" src="favela-immersive.jpeg" alt="Favela Tour Rio de Janeiro">
     </div>
     <div class="detail-body">
-      <p class="detail-tag">Immersive Tour</p>
-      <h3 class="detail-title">Inside the Community</h3>
-      <p class="detail-desc">Rio's favelas are not what outsiders imagine. They are living, vibrant communities full of creativity, resilience and culture — with some of the most spectacular views in the city. Your GOAT guide, a local resident who grew up in the community, takes you through the alleyways, terraces and gathering spots that no tourist guide ever shows.</p>
+      <p class="detail-tag"><span data-lang="pt">Tour Imersivo</span><span data-lang="en" class="on">Immersive Tour</span></p>
+      <h3 class="detail-title"><span data-lang="pt">Dentro da Comunidade</span><span data-lang="en" class="on">Inside the Community</span></h3>
+      <p class="detail-desc"><span data-lang="pt">As favelas do Rio não são o que os de fora imaginam. São comunidades vivas e vibrantes, cheias de criatividade, resiliência e cultura — com algumas das vistas mais espetaculares da cidade. Seu guia GOAT, um morador local que cresceu na comunidade, leva você pelos becos, terraços e pontos de encontro que nenhum guia turístico mostra.</span><span data-lang="en" class="on">Rio's favelas are not what outsiders imagine. They are living, vibrant communities full of creativity, resilience and culture — with some of the most spectacular views in the city. Your GOAT guide, a local resident who grew up in the community, takes you through the alleyways, terraces and gathering spots that no tourist guide ever shows.</span></p>
       <p class="detail-desc" style="margin-top:12px;">We work with communities in Santa Marta, Vidigal and Rocinha — each with its own character and history. All visits are coordinated with community leadership to ensure respect, safety and authenticity.</p>
-      <span class="detail-badge">Local Guide · Transfer · Community Fee Included</span>
+      <span class="detail-badge"><span data-lang="pt">Guia Local · Transfer · Taxa Comunitária Incluídos</span><span data-lang="en" class="on">Local Guide · Transfer · Community Fee Included</span></span>
     </div>
   </div>
 
   <div class="detail-block">
     <div class="detail-body">
-      <p class="detail-tag">What's Included</p>
-      <h3 class="detail-title">All Arranged</h3>
-      <p class="detail-desc">Private transfer from your accommodation, local guide fluent in English and Portuguese, all community entry contributions, and full coordination with our on-the-ground partners. The experience lasts approximately 3 hours and can be combined with other activities such as the Morro Dois Irmãos hike or a city tour.</p>
-      <span class="detail-badge">No Extras — All Arranged</span>
+      <p class="detail-tag"><span data-lang="pt">O Que Está Incluído</span><span data-lang="en" class="on">What's Included</span></p>
+      <h3 class="detail-title"><span data-lang="pt">Tudo Organizado</span><span data-lang="en" class="on">All Arranged</span></h3>
+      <p class="detail-desc"><span data-lang="pt">Transfer privativo da sua acomodação, guia local fluente em inglês e português, todas as taxas comunitárias entry contributions, and full coordination with our on-the-ground partners. The experience lasts approximately 3 hours and can be combined with other activities such as the Morro Dois Irmãos hike or a city tour.</span><span data-lang="en" class="on">Private transfer from your accommodation, local guide fluent in English and Portuguese, all community entry contributions, and full coordination with our on-the-ground partners. The experience lasts approximately 3 hours and can be combined with other activities such as the Morro Dois Irmãos hike or a city tour.</span></p>
+      <span class="detail-badge">No Extras — <span data-lang="pt">Tudo Organizado</span><span data-lang="en" class="on">All Arranged</span></span>
     </div>
     <div class="detail-img-wrap">
       <img class="detail-img" src="favela-tour-2.jpeg" alt="Comunidade Rio de Janeiro">
@@ -231,71 +232,71 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   </div>
 
   <div class="info-strip">
-    <div class="info-item"><p class="info-label">Type</p><p class="info-value">Cultural Tour</p></div>
-    <div class="info-item"><p class="info-label">Duration</p><p class="info-value">~3 hours</p></div>
-    <div class="info-item"><p class="info-label">Level</p><p class="info-value">Easy</p></div>
-    <div class="info-item"><p class="info-label">Communities</p><p class="info-value">Santa Marta · Vidigal · Rocinha</p></div>
-    <div class="info-item"><p class="info-label">Available</p><p class="info-value">Year-round</p></div>
-    <div class="info-item"><p class="info-label">Best time</p><p class="info-value">Morning or late afternoon</p></div>
-    <div class="info-item" style="grid-column:span 2;"><p class="info-label">Location</p><p class="info-value" style="font-size:15px;">Rio de Janeiro — communities chosen based on group size and preferences</p></div>
-    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label">Price</p><p class="info-value" style="font-size:24px;font-weight:500;">R$ 450 <span style="font-size:12px;color:rgba(232,228,220,0.72);">per person</span></p></div><a href="https://wa.me/5521995413306?text=Hi%2C%20I'd%20like%20to%20book%20the%20Favela%20Tour." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;">Book Now</a></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Tipo</span><span data-lang="en" class="on">Type</span></p><p class="info-value"><span data-lang="pt">Tour Cultural</span><span data-lang="en" class="on">Cultural Tour</span></p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Duração</span><span data-lang="en" class="on">Duration</span></p><p class="info-value"><span data-lang="pt">~3 horas</span><span data-lang="en" class="on">~3 hours</span></p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Nível</span><span data-lang="en" class="on">Level</span></p><p class="info-value">Easy</p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Comunidades</span><span data-lang="en" class="on">Communities</span></p><p class="info-value">Santa Marta · Vidigal · Rocinha</p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Disponível</span><span data-lang="en" class="on">Available</span></p><p class="info-value"><span data-lang="pt">O ano todo</span><span data-lang="en" class="on">Year-round</span></p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Melhor horário</span><span data-lang="en" class="on">Best time</span></p><p class="info-value"><span data-lang="pt">Manhã ou final da tarde</span><span data-lang="en" class="on">Morning or late afternoon</span></p></div>
+    <div class="info-item" style="grid-column:span 2;"><p class="info-label"><span data-lang="pt">Localização</span><span data-lang="en" class="on">Location</span></p><p class="info-value" style="font-size:15px;"><span data-lang="pt">Rio de Janeiro — comunidades escolhidas conforme tamanho e preferências do grupo</span><span data-lang="en" class="on">Rio de Janeiro — communities chosen based on group size and preferences</span></p></div>
+    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label"><span data-lang="pt">Preço</span><span data-lang="en" class="on">Price</span></p><p class="info-value" style="font-size:24px;font-weight:500;"><span data-lang="pt">R$ 450 <span style="font-size:12px;color:rgba(232,228,220,0.72);">por pessoa</span></span><span data-lang="en" class="on">R$ 450 <span style="font-size:12px;color:rgba(232,228,220,0.72);">per person</span></span></p></div><a href="https://wa.me/5521995413306?text=Hi%2C%20I'd%20like%20to%20book%20the%20Favela%20Tour." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></a></div>
   </div>
 </div>
 
 <div class="customize-section">
 <div class="customize-wrap">
-  <p class="customize-eyebrow">Customize Your Experience</p>
-  <h2 class="customize-title">Included and available on request</h2>
+  <p class="customize-eyebrow"><span data-lang="pt">Personalize Sua Experiência</span><span data-lang="en" class="on">Customize Your Experience</span></p>
+  <h2 class="customize-title"><span data-lang="pt">Incluído e disponível sob consulta</span><span data-lang="en" class="on">Included and available on request</span></h2>
   <div class="customize-grid">
     <div class="customize-panel">
       <p class="customize-panel-label">Included</p>
-      <h3 class="customize-panel-title">The essentials included</h3>
+      <h3 class="customize-panel-title"><span data-lang="pt">O essencial incluído</span><span data-lang="en" class="on">The essentials included</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Local community guide</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Your guide lives in the community — their knowledge, stories and connections make this experience real and respectful.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Guia local da comunidade</span><span data-lang="en" class="on">Local community guide</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Seu guia mora na comunidade — seu conhecimento, histórias e conexões tornam essa experiência real e respeitosa.</span><span data-lang="en" class="on">Your guide lives in the community — their knowledge, stories and connections make this experience real and respectful.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private round-trip transfer</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Private door-to-door transfer from your accommodation. Comfortable, punctual and coordinated by GOAT.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Transfer privativo de ida e volta</span><span data-lang="en" class="on">Private round-trip transfer</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Transfer privativo de porta a porta da sua acomodação. Confortável, pontual e coordenado pelo GOAT.</span><span data-lang="en" class="on">Private door-to-door transfer from your accommodation. Comfortable, punctual and coordinated by GOAT.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Community entry fee</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">All community contributions included (except donations). GOAT works directly with local leadership to ensure ethical visits that benefit the community.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Taxa de entrada na comunidade</span><span data-lang="en" class="on">Community entry fee</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Todas as contribuições comunitárias incluídas (exceto doações). O GOAT trabalha diretamente com a liderança local para garantir visitas éticas que beneficiem a comunidade.</span><span data-lang="en" class="on">All community contributions included (except donations). GOAT works directly with local leadership to ensure ethical visits that benefit the community.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Safety coordination</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Full safety briefing, real-time coordination with community partners and permanent guide support throughout the visit.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Coordenação de segurança</span><span data-lang="en" class="on">Safety coordination</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Briefing completo de segurança, coordenação em tempo real com parceiros comunitários e suporte permanente do guia durante toda a visita.</span><span data-lang="en" class="on">Full safety briefing, real-time coordination with community partners and permanent guide support throughout the visit.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Mototaxi ride to the summit</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Ride up the hill on the back of a local mototaxi — the authentic way to reach the top and take in the views over Rio.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Passeio de mototaxi ao cume</span><span data-lang="en" class="on">Mototaxi ride to the summit</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Suba ao morro na garupa de um mototaxi local — a forma autêntica de alcançar o cume e contemplar as vistas do Rio.</span><span data-lang="en" class="on">Ride up the hill on the back of a local mototaxi — the authentic way to reach the top and take in the views over Rio.</span></div>
         </li>
       </ul>
     </div>
     <div class="customize-panel">
-      <p class="customize-panel-label">On Request</p>
-      <h3 class="customize-panel-title">Customise as you like</h3>
+      <p class="customize-panel-label"><span data-lang="pt">Sob Consulta</span><span data-lang="en" class="on">On Request</span></p>
+      <h3 class="customize-panel-title"><span data-lang="pt">Personalize como quiser</span><span data-lang="en" class="on">Customise as you like</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Professional photography</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">A dedicated photographer documents your visit — portraits, landscapes and spontaneous moments. Digital delivery within 24 hours.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Fotografia profissional</span><span data-lang="en" class="on">Professional photography</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Um fotógrafo dedicado documenta sua visita — retratos, paisagens e momentos espontâneos. Entrega digital em 24 horas.</span><span data-lang="en" class="on">A dedicated photographer documents your visit — portraits, landscapes and spontaneous moments. Digital delivery within 24 hours.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Combine with the Morro Dois Irmãos hike</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">The Vidigal community sits at the base of Morro Dois Irmãos — combine both for a full-day experience with your GOAT guide.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Combinar com a trilha do Morro Dois Irmãos</span><span data-lang="en" class="on">Combine with the Morro Dois Irmãos hike</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">A comunidade do Vidigal fica na base do Morro Dois Irmãos — combine as duas para uma experiência de dia inteiro com seu guia GOAT.</span><span data-lang="en" class="on">The Vidigal community sits at the base of Morro Dois Irmãos — combine both for a full-day experience with your GOAT guide.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Local food and drink stop</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Stop at a community bar or stall for a cold Brahma and a pastel — eating like a local is part of the experience.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Parada de comida e bebida local</span><span data-lang="en" class="on">Local food and drink stop</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Pare em um bar ou barraca da comunidade para uma Brahma gelada e um pastel — comer como local faz parte da experiência.</span><span data-lang="en" class="on">Stop at a community bar or stall for a cold Brahma and a pastel — eating like a local is part of the experience.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Exclusive booking for private group</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Reserve the experience exclusively for your group — no shared guides or transfers.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Reserva exclusiva para grupo privativo</span><span data-lang="en" class="on">Exclusive booking for private group</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Reserve a experiência exclusivamente para o seu grupo — sem guias ou transfers compartilhados.</span><span data-lang="en" class="on">Reserve the experience exclusively for your group — no shared guides or transfers.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Drone footage</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Aerial drone footage of the community and surrounding landscape — a unique perspective of Rio's favelas from above. Delivered digitally after the tour.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Filmagem com drone</span><span data-lang="en" class="on">Drone footage</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Filmagem aérea com drone da comunidade e da paisagem ao redor — uma perspectiva única das favelas do Rio de cima. Entregue digitalmente após o tour.</span><span data-lang="en" class="on">Aerial drone footage of the community and surrounding landscape — a unique perspective of Rio's favelas from above. Delivered digitally after the tour.</span></div>
         </li>
       </ul>
     </div>
@@ -304,9 +305,9 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 </div>
 
 <div class="cta-bar">
-  <h2>Rio beyond the postcard.</h2>
-  <p>Available to book separately or as part of your <span class="notranslate" translate="no">GOAT Package</span>. Contact us to arrange.</p>
-  <button class="cta-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Favela%20Tour.', '_blank')">Book Now</button>
+  <h2><span data-lang="pt">O Rio além do cartão postal.</span><span data-lang="en" class="on">Rio beyond the postcard.</span></h2>
+  <p><span data-lang="pt">Disponível</span><span data-lang="en" class="on">Available</span> to book separately or as part of your <span class="notranslate" translate="no">GOAT Package</span>. Contact us to arrange.</p>
+  <button class="cta-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Favela%20Tour.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
 </div>
 <script>
 function toggleCustomize(top){
@@ -324,6 +325,18 @@ function toggleCustomize(top){
 </script>
 <script>
 (function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+<script>
+(function(){
+  function applyLang(lang){
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('on', el.getAttribute('data-lang')===lang);
+    });
+  }
+  var saved;
+  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
+  applyLang(saved||'en');
+})();
 </script>
 </body>
 </html>

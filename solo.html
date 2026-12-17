@@ -30,6 +30,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 }
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
+[data-lang]{display:none;}[data-lang].on{display:inline;}span[data-lang]{display:none;}span[data-lang].on{display:inline;}
 .hero-path{position:fixed;top:96px;left:48px;z-index:150;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,0.95);transition:background 0.35s,padding 0.35s,border-radius 0.35s,box-shadow 0.35s;}
 .hero-path a{color:rgba(232,228,220,0.55);transition:color 0.2s;}
 .hero-path a:hover{color:var(--white);}
@@ -123,11 +124,11 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 <nav>
   <a href="index.html" class="nav-logo">
     <img src="logo.png" alt="G.O.A.T Packages">
-    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+    <span class="nav-logo-text notranslate" translate="no"><span style="color:#009c3b" translate="no">G.O.A.T</span> <span style="color:#ffdf00" translate="no">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='index.html'">← Back</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20GOAT%20Solo%20package.', '_blank')">Book Now</button>
+    <button class="nav-back" onclick="window.location.href='index.html'"><span data-lang="pt">← Voltar</span><span data-lang="en" class="on">← Back</span></button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20GOAT%20Solo%20package.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
   </div>
 </nav>
 
@@ -142,7 +143,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   <div class="hero-content">
     <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · Rio de Janeiro</p>
     <h1 class="hero-title">Solo</h1>
-    <p class="hero-sub">You travel alone. But you won't live like it. The Plus Edition places you in a residence with 21 others who came for the same reason — the best week of their lives.</p>
+    <p class="hero-sub"><span data-lang="pt">Você viaja sozinho. Mas não vai viver assim. A Edição Plus coloca você em uma residência com outras 21 pessoas que vieram pelo mesmo motivo — a melhor semana de suas vidas.</span><span data-lang="en" class="on">You travel alone. But you won't live like it. The Plus Edition places you in a residence with 21 others who came for the same reason — the best week of their lives.</span></p>
   </div>
 </div>
 
@@ -160,8 +161,8 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 
 <!-- RESIDENCE -->
 <div class="section" style="padding-top:0;">
-  <p class="section-label">Plus Edition · Where You Stay</p>
-  <h2 class="section-title">Your private suite.<br>A community from day one.</h2>
+  <p class="section-label"><span data-lang="pt">Edição Plus · Onde Você Fica</span><span data-lang="en" class="on">Plus Edition · Where You Stay</span></p>
+  <h2 class="section-title"><span data-lang="pt">Sua suíte privativa.<br>Uma comunidade desde o primeiro dia.</span><span data-lang="en" class="on">Your private suite.<br>A community from day one.</span></h2>
   <div class="feature-grid">
     <div class="feature-card feat-full">
       <img class="feat-img" src="residencia-plus.png" alt="Residence">
@@ -190,8 +191,8 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 
 <!-- PARTIES -->
 <div class="section" style="padding-top:0;">
-  <p class="section-label">Plus Edition · Nights in the City</p>
-  <h2 class="section-title">Never going out alone.<br>Always going out the right way.</h2>
+  <p class="section-label"><span data-lang="pt">Edição Plus · Noites na Cidade</span><span data-lang="en" class="on">Plus Edition · Nights in the City</span></p>
+  <h2 class="section-title"><span data-lang="pt">Nunca saindo sozinho.<br>Sempre saindo do jeito certo.</span><span data-lang="en" class="on">Never going out alone.<br>Always going out the right way.</span></h2>
   <div class="feature-grid">
     <div class="feature-card">
       <p class="feature-tag">VIP Access</p>
@@ -234,8 +235,8 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 
 <!-- ACTIVITIES -->
 <div class="section" style="padding-top:0;">
-  <p class="section-label">Plus Edition · During the Day</p>
-  <h2 class="section-title">Rio's best landmarks,<br>with a guide and never alone.</h2>
+  <p class="section-label"><span data-lang="pt">Edição Plus · Durante o Dia</span><span data-lang="en" class="on">Plus Edition · During the Day</span></p>
+  <h2 class="section-title"><span data-lang="pt">Os melhores pontos turísticos do Rio,<br>com guia e nunca sozinho.</span><span data-lang="en" class="on">Rio's best landmarks,<br>with a guide and never alone.</span></h2>
   <div class="feature-grid">
     <div class="feature-card">
       <p class="feature-tag">Sightseeing</p>
@@ -308,7 +309,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
           </div>
           <span class="price-express-amount">$720 <span style="font-size:9px;font-weight:400;color:var(--cream-dim);">USD</span></span>
         </div>
-        <button class="price-express-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20GOAT%20Solo%20package.', '_blank')">Book Now</button>
+        <button class="price-express-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20GOAT%20Solo%20package.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
       </div>
     </div>
     <div style="text-align:center;">
@@ -318,18 +319,30 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <p class="price-per">per person</p>
       <p class="price-nights">· 7 noites</p>
-      <button class="price-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20GOAT%20Solo%20package.', '_blank')">Book Now</button>
+      <button class="price-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20GOAT%20Solo%20package.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
     </div>
   </div>
 </div>
 
 <div class="cta-bar">
-  <h2>Solo in Rio. Never alone.</h2>
-  <p>Secure your spot and arrive knowing exactly what awaits you.</p>
-  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See All Packages</button>
+  <h2><span data-lang="pt">Solo no Rio. Nunca sozinho.</span><span data-lang="en" class="on">Solo in Rio. Never alone.</span></h2>
+  <p><span data-lang="pt">Garanta sua vaga e chegue sabendo exatamente o que te espera.</span><span data-lang="en" class="on">Secure your spot and arrive knowing exactly what awaits you.</span></p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'"><span data-lang="pt">Ver Todos os Pacotes</span><span data-lang="en" class="on">See All Packages</span></button>
 </div>
 <script>
 (function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+<script>
+(function(){
+  function applyLang(lang){
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('on', el.getAttribute('data-lang')===lang);
+    });
+  }
+  var saved;
+  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
+  applyLang(saved||'en');
+})();
 </script>
 </body>
 </html>

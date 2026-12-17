@@ -27,6 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 .nav-back:hover{background:var(--white);color:var(--black);}
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
+[data-lang]{display:none;}[data-lang].on{display:inline;}span[data-lang]{display:none;}span[data-lang].on{display:inline;}
 .hero-path{position:fixed;top:96px;left:48px;z-index:150;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,0.95);transition:background 0.35s,padding 0.35s,border-radius 0.35s,box-shadow 0.35s;}
 .hero-path a{color:rgba(232,228,220,0.55);transition:color 0.2s;}
 .hero-path a:hover{color:var(--white);}
@@ -200,11 +201,11 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 <nav>
   <a href="index.html" class="nav-logo">
     <img src="logo.png" alt="G.O.A.T Packages">
-    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+    <span class="nav-logo-text notranslate" translate="no"><span style="color:#009c3b" translate="no">G.O.A.T</span> <span style="color:#ffdf00" translate="no">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='index.html'">← Back</button>
-    <button class="nav-book" onclick="window.location.href='index.html#contato'">Book Now</button>
+    <button class="nav-back" onclick="window.location.href='index.html'"><span data-lang="pt">← Voltar</span><span data-lang="en" class="on">← Back</span></button>
+    <button class="nav-book" onclick="window.location.href='index.html#contato'"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
   </div>
 </nav>
 
@@ -219,74 +220,74 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   <div class="hero-content">
     <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · Rio de Janeiro</p>
     <h1 class="hero-title">Concierge</h1>
-    <p class="hero-sub">A dedicated local team by your side. From arrival to departure, we take care of everything so you can focus on the experience.</p>
+    <p class="hero-sub"><span data-lang="pt">Uma equipe local dedicada ao seu lado. Da chegada à partida, cuidamos de tudo para que você se concentre na experiência.</span><span data-lang="en" class="on">A dedicated local team by your side. From arrival to departure, we take care of everything so you can focus on the experience.</span></p>
   </div>
 </div>
 
 <div class="section">
-  <p class="section-label">Your local team</p>
-  <h2 class="section-title">All Taken Care Of</h2>
-  <p class="section-lead">Our concierge service means you'll never have to figure out Rio on your own. We are your local connection: reliable, experienced and always available.</p>
+  <p class="section-label"><span data-lang="pt">Sua equipe local</span><span data-lang="en" class="on">Your local team</span></p>
+  <h2 class="section-title"><span data-lang="pt">Tudo Organizado</span><span data-lang="en" class="on">All Taken Care Of</span></h2>
+  <p class="section-lead"><span data-lang="pt">Nosso serviço de concierge significa que você nunca precisará descobrir o Rio por conta própria. Somos sua conexão local: confiável, experiente e sempre disponível.</span><span data-lang="en" class="on">Our concierge service means you'll never have to figure out Rio on your own. We are your local connection: reliable, experienced and always available.</span></p>
 
   <div class="services-grid">
     <div class="service-card">
       <div class="service-icon">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
       </div>
-      <p class="service-title">24/7 Support</p>
-      <p class="service-desc">Our team is available 24 hours a day on WhatsApp. Any question, any problem, any request. We respond fast, always.</p>
+      <p class="service-title"><span data-lang="pt">Suporte 24/7</span><span data-lang="en" class="on">24/7 Support</span></p>
+      <p class="service-desc"><span data-lang="pt">Nossa equipe está disponível 24 horas pelo WhatsApp. Qualquer dúvida, qualquer problema, qualquer pedido. Respondemos rápido, sempre.</span><span data-lang="en" class="on">Our team is available 24 hours a day on WhatsApp. Any question, any problem, any request. We respond fast, always.</span></p>
     </div>
     <div class="service-card">
       <div class="service-icon">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v2M12 16v2M8.5 8.5A4 4 0 0 1 16 12a4 4 0 0 1-4 4M9 15.5A4 4 0 0 1 8 12"/></svg>
       </div>
-      <p class="service-title">Currency Exchange</p>
-      <p class="service-desc">We handle currency exchange at competitive rates. No airport queues, no shady money changers. Just a reliable and safe service.</p>
+      <p class="service-title"><span data-lang="pt">Câmbio</span><span data-lang="en" class="on">Currency Exchange</span></p>
+      <p class="service-desc"><span data-lang="pt">Cuidamos do câmbio com taxas competitivas. Sem filas no aeroporto, sem cambistas duvidosos. Apenas um serviço confiável e seguro.</span><span data-lang="en" class="on">We handle currency exchange at competitive rates. No airport queues, no shady money changers. Just a reliable and safe service.</span></p>
     </div>
     <div class="service-card">
       <div class="service-icon">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
       </div>
-      <p class="service-title">Local Guide</p>
-      <p class="service-desc">Our local guides know every corner of Rio — from hidden gems and the best restaurants to the safest routes and the best spots every night.</p>
+      <p class="service-title"><span data-lang="pt">Local Guia</span><span data-lang="en" class="on">Local Guide</span></p>
+      <p class="service-desc"><span data-lang="pt">Nossos guias locais conhecem cada canto do Rio, das joias escondidas e melhores restaurantes às rotas mais seguras e os melhores programas de cada noite.</span><span data-lang="en" class="on">Our local guides know every corner of Rio — from hidden gems and the best restaurants to the safest routes and the best spots every night.</span></p>
     </div>
     <div class="service-card">
       <div class="service-icon">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
       </div>
-      <p class="service-title">Full Itinerary Planning</p>
-      <p class="service-desc">We plan and coordinate your entire week: every activity, transfer, restaurant recommendation and experience — all organised before you arrive.</p>
+      <p class="service-title"><span data-lang="pt">Planejamento Completo do Roteiro</span><span data-lang="en" class="on">Full Itinerary Planning</span></p>
+      <p class="service-desc"><span data-lang="pt">Planejamos e coordenamos toda a sua semana: cada atividade, transfer, sugestão de restaurante e experiência, tudo organizado antes da sua chegada.</span><span data-lang="en" class="on">We plan and coordinate your entire week: every activity, transfer, restaurant recommendation and experience — all organised before you arrive.</span></p>
     </div>
     <div class="service-card">
       <div class="service-icon">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
       </div>
-      <p class="service-title">Safety</p>
-      <p class="service-desc">We advise on safety in Rio, accompany you in unfamiliar areas and ensure your experience is comfortable, safe and worry-free.</p>
+      <p class="service-title"><span data-lang="pt">Segurança</span><span data-lang="en" class="on">Safety</span></p>
+      <p class="service-desc"><span data-lang="pt">Orientamos sobre segurança no Rio, acompanhamos em áreas desconhecidas e garantimos que sua experiência seja confortável, segura e sem preocupações.</span><span data-lang="en" class="on">We advise on safety in Rio, accompany you in unfamiliar areas and ensure your experience is comfortable, safe and worry-free.</span></p>
     </div>
     <div class="service-card">
       <div class="service-icon">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
       </div>
-      <p class="service-title">Personal Assistance</p>
-      <p class="service-desc">Restaurant bookings, last-minute requests, recommendations and problem-solving. Whatever it is, your concierge handles it.</p>
+      <p class="service-title"><span data-lang="pt">Assistência Pessoal</span><span data-lang="en" class="on">Personal Assistance</span></p>
+      <p class="service-desc"><span data-lang="pt">Reservas em restaurantes, pedidos de última hora, recomendações e resolução de problemas. Seja o que for, seu concierge resolve.</span><span data-lang="en" class="on">Restaurant bookings, last-minute requests, recommendations and problem-solving. Whatever it is, your concierge handles it.</span></p>
     </div>
     <div class="service-card">
       <div class="service-icon">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
       </div>
-      <p class="service-title">4 Languages</p>
-      <p class="service-desc">Our concierge team speaks English, French, Spanish and Portuguese. Wherever you're from, we communicate clearly and make you feel at home from day one.</p>
+      <p class="service-title"><span data-lang="pt">4 Idiomas</span><span data-lang="en" class="on">4 Languages</span></p>
+      <p class="service-desc"><span data-lang="pt">Nossa equipe de concierge fala inglês, francês, espanhol e português. De onde você vier, nos comunicamos com clareza e fazemos você se sentir em casa desde o primeiro dia.</span><span data-lang="en" class="on">Our concierge team speaks English, French, Spanish and Portuguese. Wherever you're from, we communicate clearly and make you feel at home from day one.</span></p>
     </div>
   </div>
 
   <div class="team-wrap">
     <img class="team-img" src="https://images.unsplash.com/photo-1775257796019-3e8db981a1a6?w=800&q=80" alt="GOAT Concierge Service" translate="no">
     <div class="team-body">
-      <p class="team-label">The team behind GOAT</p>
-      <h3 class="team-title">A trusted local network built for you</h3>
-      <p class="team-desc">G.O.A.T Packages was built by people who love Rio and know how to show it. Our team is made up of local specialists, experienced guides and hospitality professionals dedicated to one thing: your experience.</p>
-      <p class="team-desc">We are not a booking platform. We are your allies in Rio, making sure every detail of your trip is sorted before you even have to ask.</p>
+      <p class="team-label"><span data-lang="pt">A equipe por trás do GOAT</span><span data-lang="en" class="on">The team behind GOAT</span></p>
+      <h3 class="team-title"><span data-lang="pt">Uma rede local de confiança feita para você</span><span data-lang="en" class="on">A trusted local network built for you</span></h3>
+      <p class="team-desc"><span data-lang="pt">O G.O.A.T Packages foi criado por pessoas que amam o Rio e sabem como mostrá-lo. Nossa equipe é formada por especialistas locais, guias experientes e profissionais de hospitalidade dedicados a uma coisa: sua experiência.</span><span data-lang="en" class="on">G.O.A.T Packages was built by people who love Rio and know how to show it. Our team is made up of local specialists, experienced guides and hospitality professionals dedicated to one thing: your experience.</span></p>
+      <p class="team-desc"><span data-lang="pt">Não somos uma plataforma de reservas. Somos seus aliados no Rio, garantindo que cada detalhe da sua viagem esteja resolvido antes mesmo de você perguntar.</span><span data-lang="en" class="on">We are not a booking platform. We are your allies in Rio, making sure every detail of your trip is sorted before you even have to ask.</span></p>
     </div>
   </div>
 </div>
@@ -294,58 +295,58 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 
 <div class="customize-section">
 <div class="customize-wrap">
-  <p class="customize-eyebrow">Customize Your Experience</p>
-  <h2 class="customize-title">Included &amp; available on request</h2>
+  <p class="customize-eyebrow"><span data-lang="pt">Personalize Sua Experiência</span><span data-lang="en" class="on">Customize Your Experience</span></p>
+  <h2 class="customize-title"><span data-lang="pt">Incluído e disponível sob consulta</span><span data-lang="en" class="on">Included &amp; available on request</span></h2>
   <div class="customize-grid">
     <div class="customize-panel">
       <p class="customize-panel-label">Included</p>
-      <h3 class="customize-panel-title">The essentials, included</h3>
+      <h3 class="customize-panel-title"><span data-lang="pt">O essencial incluído</span><span data-lang="en" class="on">The essentials, included</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Dedicated personal concierge</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Concierge pessoal dedicado</span><span data-lang="en" class="on">Dedicated personal concierge</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Restaurant reservations</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Reservas em restaurantes</span><span data-lang="en" class="on">Restaurant reservations</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Activity booking &amp; coordination</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Reserva e coordenação de atividades</span><span data-lang="en" class="on">Activity booking &amp; coordination</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>24h WhatsApp support</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Suporte 24h pelo WhatsApp</span><span data-lang="en" class="on">24h WhatsApp support</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Pre-arrival planning session</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Sessão de planejamento pré-chegada</span><span data-lang="en" class="on">Pre-arrival planning session</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
       </ul>
     </div>
     <div class="customize-panel">
-      <p class="customize-panel-label">On Request</p>
-      <h3 class="customize-panel-title">Customize as you wish</h3>
+      <p class="customize-panel-label"><span data-lang="pt">Sob Consulta</span><span data-lang="en" class="on">On Request</span></p>
+      <h3 class="customize-panel-title"><span data-lang="pt">Personalize como quiser</span><span data-lang="en" class="on">Customize as you wish</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private driver on standby</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">A GOAT driver on standby throughout the day — available whenever you need a transfer or a ride around the city.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Motorista privativo de plantão</span><span data-lang="en" class="on">Private driver on standby</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Motorista GOAT em standby durante todo o dia — disponível sempre que precisar de transfer ou passeio pela cidade.</span><span data-lang="en" class="on">A GOAT driver on standby throughout the day — available whenever you need a transfer or a ride around the city.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Luxury vehicle rental</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Upgrade to a premium or luxury vehicle for a higher-end transport experience.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Locação de veículo de luxo</span><span data-lang="en" class="on">Luxury vehicle rental</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Upgrade para um veículo premium ou de luxo para uma experiência de transporte mais elevada.</span><span data-lang="en" class="on">Upgrade to a premium or luxury vehicle for a higher-end transport experience.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>VIP access to events &amp; shows</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Access to exclusive shows, events or performances through the GOAT network in Rio.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Acesso VIP a eventos e shows</span><span data-lang="en" class="on">VIP access to events &amp; shows</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Acesso a shows, eventos ou apresentações exclusivas através da rede GOAT no Rio.</span><span data-lang="en" class="on">Access to exclusive shows, events or performances through the GOAT network in Rio.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Boat or yacht charter</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Private boat or yacht rental on Guanabara Bay — island visits or a full day at sea.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Fretamento de barco ou iate</span><span data-lang="en" class="on">Boat or yacht charter</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Aluguel privativo de barco ou iate na Baía de Guanabara — visitas a ilhas ou dia no mar.</span><span data-lang="en" class="on">Private boat or yacht rental on Guanabara Bay — island visits or a full day at sea.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Personal stylist or shopping guide</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">A personal stylist or local shopping expert guides you through Rio's best boutiques, markets and fashion destinations.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Estilista pessoal ou guia de compras</span><span data-lang="en" class="on">Personal stylist or shopping guide</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Estilista pessoal ou especialista em compras locais guia você pelas melhores boutiques, feiras e destinos de moda do Rio.</span><span data-lang="en" class="on">A personal stylist or local shopping expert guides you through Rio's best boutiques, markets and fashion destinations.</span></div>
         </li>
       </ul>
     </div>
@@ -354,9 +355,9 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 </div>
 
 <div class="cta-bar">
-  <h2>We're here for you.</h2>
-  <p>From the moment you land to the moment you leave, your concierge is with you.</p>
-  <button class="cta-btn" onclick="window.location.href='index.html#contato'">Talk to Us</button>
+  <h2><span data-lang="pt">Estamos aqui por você.</span><span data-lang="en" class="on">We're here for you.</span></h2>
+  <p><span data-lang="pt">Do momento em que você pousa até a sua partida, seu concierge está com você.</span><span data-lang="en" class="on">From the moment you land to the moment you leave, your concierge is with you.</span></p>
+  <button class="cta-btn" onclick="window.location.href='index.html#contato'"><span data-lang="pt">Fale Conosco</span><span data-lang="en" class="on">Talk to Us</span></button>
 </div>
 <script>
 function toggleCustomize(top){
@@ -374,6 +375,18 @@ function toggleCustomize(top){
 </script>
 <script>
 (function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+<script>
+(function(){
+  function applyLang(lang){
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('on', el.getAttribute('data-lang')===lang);
+    });
+  }
+  var saved;
+  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
+  applyLang(saved||'en');
+})();
 </script>
 </body>
 </html>

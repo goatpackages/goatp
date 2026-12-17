@@ -27,6 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 .nav-back:hover{background:var(--white);color:var(--black);}
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
+[data-lang]{display:none;}[data-lang].on{display:inline;}span[data-lang]{display:none;}span[data-lang].on{display:inline;}
 
 .hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
 .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1775958489123-2101d2be03d4?w=1400&q=80') center/cover no-repeat;}
@@ -234,11 +235,11 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 <nav>
   <a href="index.html" class="nav-logo">
     <img src="logo.png" alt="G.O.A.T Packages">
-    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+    <span class="nav-logo-text notranslate" translate="no"><span style="color:#009c3b" translate="no">G.O.A.T</span> <span style="color:#ffdf00" translate="no">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='experiences.html'">← Experiences</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20a%20guided%20visit%20to%20Christ%20the%20Redeemer.', '_blank')">Book Now</button>
+    <button class="nav-back" onclick="window.location.href='experiences.html'"><span data-lang="pt">← Experiências</span><span data-lang="en" class="on">← Experiences</span></button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20a%20guided%20visit%20to%20Christ%20the%20Redeemer.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
   </div>
 </nav>
 
@@ -249,20 +250,20 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   <div class="hero-path">
     <a href="index.html">Home</a>
     <span class="sep">/</span>
-    <a href="experiences.html">Experiences</a>
+    <a href="experiences.html"><span data-lang="pt">Experiências</span><span data-lang="en" class="on">Experiences</span></a>
     <span class="sep">/</span>
-    <span class="cur">Christ the Redeemer</span>
+    <span class="cur"><span data-lang="pt">Cristo Redentor</span><span data-lang="en" class="on">Christ the Redeemer</span></span>
   </div>
   <div class="hero-content">
-    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · Iconic Landmarks</p>
-    <h1 class="hero-title">Christ the Redeemer</h1>
-    <p class="hero-sub">One of the seven wonders of the modern world — ticket, transfer and local guide arranged for you.</p>
+    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · <span data-lang="pt">Pontos Turísticos Icônicos</span><span data-lang="en" class="on">Iconic Landmarks</span></p>
+    <h1 class="hero-title"><span data-lang="pt">Cristo Redentor</span><span data-lang="en" class="on">Christ the Redeemer</span></h1>
+    <p class="hero-sub"><span data-lang="pt">Uma das sete maravilhas do mundo moderno — ingresso, transfer e guia local organizados para você.</span><span data-lang="en" class="on">One of the seven wonders of the modern world — ticket, transfer and local guide arranged for you.</span></p>
   </div>
 </div>
 
 <div class="section">
-  <p class="section-label">Iconic Landmarks</p>
-  <h2 class="section-title">Your Visit to Christ</h2>
+  <p class="section-label"><span data-lang="pt">Pontos Turísticos Icônicos</span><span data-lang="en" class="on">Iconic Landmarks</span></p>
+  <h2 class="section-title"><span data-lang="pt">Sua Visita ao Cristo</span><span data-lang="en" class="on">Your Visit to Christ</span></h2>
 
   <div class="exp-grid">
     <a href="guided-visit-summit.html" class="exp-card wide" style="text-decoration:none;color:inherit;cursor:pointer;">
@@ -271,8 +272,8 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="exp-body">
         <p class="exp-tag">All Packages · Included</p>
-        <h3 class="exp-title">Guided Visit to the Summit</h3>
-        <p class="exp-desc">At 710 metres above Rio, Christ the Redeemer watches over the entire city with open arms. Your GOAT visit includes everything — timed entry ticket, private transfer from your accommodation, and a local guide who brings the history and the views to life. No queues. No logistics. Just the experience.</p>
+        <h3 class="exp-title"><span data-lang="pt">Visita Guiada ao Cume</span><span data-lang="en" class="on">Guided Visit to the Summit</span></h3>
+        <p class="exp-desc">At 710 metres above Rio, <span data-lang="pt">Cristo Redentor</span><span data-lang="en" class="on">Christ the Redeemer</span> watches over the entire city with open arms. Your GOAT visit includes everything — timed entry ticket, private transfer from your accommodation, and a local guide who brings the history and the views to life. No queues. No logistics. Just the experience.</p>
         <span class="exp-badge">Ticket + Transfer + Guide Included</span>
       </div>
     </a>
@@ -282,7 +283,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="exp-body">
         <p class="exp-tag">Adventure Option</p>
-        <h3 class="exp-title">Hike to the Summit</h3>
+        <h3 class="exp-title"><span data-lang="pt">Trilha até o Cume</span><span data-lang="en" class="on">Hike to the Summit</span></h3>
         <p class="exp-desc">For those who want to earn the view — the Corcovado trail covers 7 km through Tijuca Forest before reaching the base of the statue. Your guide leads the ascent and handles the timed ticket at the summit.</p>
         <span class="exp-badge">Half Day · Guide Included</span>
       </div>
@@ -293,7 +294,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="exp-body">
         <p class="exp-tag">Diamond Edition</p>
-        <h3 class="exp-title">Aerial View by Helicopter</h3>
+        <h3 class="exp-title"><span data-lang="pt">Vista Aérea do Helicóptero</span><span data-lang="en" class="on">Aerial View by Helicopter</span></h3>
         <p class="exp-desc">See Christ from above — as few have ever seen it. The Diamond Edition helicopter flight passes directly over the statue, providing a perspective of this icon that no ground visit can match.</p>
         <span class="exp-badge">Diamond · Helicopter Included</span>
       </div>
@@ -304,50 +305,50 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 
 <div class="customize-section">
   <div class="customize-wrap">
-    <p class="customize-eyebrow">Customize Your Experience</p>
-    <h2 class="customize-title">Included and available on request</h2>
+    <p class="customize-eyebrow"><span data-lang="pt">Personalize Sua Experiência</span><span data-lang="en" class="on">Customize Your Experience</span></p>
+    <h2 class="customize-title"><span data-lang="pt">Incluído e disponível sob consulta</span><span data-lang="en" class="on">Included and available on request</span></h2>
     <div class="customize-grid">
       <div class="customize-panel">
         <p class="customize-panel-label">Included</p>
-        <h3 class="customize-panel-title">The essentials included</h3>
+        <h3 class="customize-panel-title"><span data-lang="pt">O essencial incluído</span><span data-lang="en" class="on">The essentials included</span></h3>
         <ul class="customize-list">
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Ticket to Christ the Redeemer</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Timed ticket to Christ the Redeemer at the summit of Corcovado — confirmed in advance by GOAT.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Ticket to <span data-lang="pt">Cristo Redentor</span><span data-lang="en" class="on">Christ the Redeemer</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc">Timed ticket to <span data-lang="pt">Cristo Redentor</span><span data-lang="en" class="on">Christ the Redeemer</span> at the summit of Corcovado — confirmed in advance by GOAT.</div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private transfer from your accommodation</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Private transfer from your accommodation to the activity start point. No waiting, no sharing.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Transfer privativo da sua acomodação</span><span data-lang="en" class="on">Private transfer from your accommodation</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Transfer privativo da sua acomodação</span><span data-lang="en" class="on">Private transfer from your accommodation</span> to the activity start point. No waiting, no sharing.</div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Specialist local guide</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">GOAT guide with deep local knowledge — history, culture, alternative routes and the best perspectives of the destination.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Guia local especializado</span><span data-lang="en" class="on">Specialist local guide</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Guia GOAT com profundo conhecimento local — história, cultura, rotas alternativas e as melhores perspectivas do destino.</span><span data-lang="en" class="on">GOAT guide with deep local knowledge — history, culture, alternative routes and the best perspectives of the destination.</span></div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Timed queue-free access</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Pre-booked timed access — go straight in without waiting in line.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Acesso cronometrado sem fila</span><span data-lang="en" class="on">Timed queue-free access</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Acesso cronometrado pré-reservado — entre diretamente sem esperar na fila.</span><span data-lang="en" class="on">Pre-booked timed access — go straight in without waiting in line.</span></div>
         </li>
         </ul>
       </div>
       <div class="customize-panel">
-        <p class="customize-panel-label">On Request</p>
-        <h3 class="customize-panel-title">Customise as you like</h3>
+        <p class="customize-panel-label"><span data-lang="pt">Sob Consulta</span><span data-lang="en" class="on">On Request</span></p>
+        <h3 class="customize-panel-title"><span data-lang="pt">Personalize como quiser</span><span data-lang="en" class="on">Customise as you like</span></h3>
         <ul class="customize-list">
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Professional photography session</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Dedicated photographer accompanies your experience to capture moments at the summit and on the trail. Digital delivery within 24 hours.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Sessão de fotografia profissional</span><span data-lang="en" class="on">Professional photography session</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Fotógrafo dedicado acompanha sua experiência para registrar os momentos no cume e na trilha. Entrega digital em até 24 horas.</span><span data-lang="en" class="on">Dedicated photographer accompanies your experience to capture moments at the summit and on the trail. Digital delivery within 24 hours.</span></div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Sunrise or exclusive private visit</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Sunrise or out-of-hours visit — a completely private experience at one of the world's great landmarks.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Visita ao amanhecer ou privativa exclusiva</span><span data-lang="en" class="on">Sunrise or exclusive private visit</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Visita ao amanhecer ou fora do horário normal — experiência completamente privada em um dos grandes marcos do mundo.</span><span data-lang="en" class="on">Sunrise or out-of-hours visit — a completely private experience at one of the world's great landmarks.</span></div>
         </li>
           <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Extended time with guide</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Keep your guide for longer, with extra hours to explore, ask questions and experience everything at your own pace.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Tempo estendido com guia</span><span data-lang="en" class="on">Extended time with guide</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Mantenha seu guia por mais tempo, com horas extras para explorar, fazer perguntas e vivenciar a experiência no seu ritmo.</span><span data-lang="en" class="on">Keep your guide for longer, with extra hours to explore, ask questions and experience everything at your own pace.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Helicopter tour</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">See Christ from the air with a panoramic flight over Rio — the perspective that no ground visit can offer.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Tour de helicóptero</span><span data-lang="en" class="on">Helicopter tour</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Veja o Cristo do ar com um voo panorâmico sobre o Rio — a perspectiva que nenhuma visita terrestre consegue oferecer.</span><span data-lang="en" class="on">See Christ from the air with a panoramic flight over Rio — the perspective that no ground visit can offer.</span></div>
         </li>
         </ul>
       </div>
@@ -355,9 +356,9 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   </div>
 </div>
 <div class="cta-bar">
-  <h2>Ready to be above the city?</h2>
-  <p>Christ the Redeemer is included in all <span class="notranslate" translate="no">GOAT Packages</span>. No extras, no surprises.</p>
-  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Packages</button>
+  <h2><span data-lang="pt">Pronto para estar acima da cidade?</span><span data-lang="en" class="on">Ready to be above the city?</span></h2>
+  <p><span data-lang="pt">Cristo Redentor</span><span data-lang="en" class="on">Christ the Redeemer</span> is included in all <span class="notranslate" translate="no">GOAT Packages</span>. No extras, no surprises.</p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'"><span data-lang="pt">Ver Pacotes</span><span data-lang="en" class="on">See Packages</span></button>
 </div>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -393,6 +394,18 @@ function toggleCustomize(top){
 </script>
 <script>
 (function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+<script>
+(function(){
+  function applyLang(lang){
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('on', el.getAttribute('data-lang')===lang);
+    });
+  }
+  var saved;
+  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
+  applyLang(saved||'en');
+})();
 </script>
 </body>
 </html>

@@ -30,6 +30,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 }
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
+[data-lang]{display:none;}[data-lang].on{display:inline;}span[data-lang]{display:none;}span[data-lang].on{display:inline;}
 
 .hero{position:relative;height:75vh;min-height:520px;display:flex;align-items:flex-end;padding:0 48px 72px;}
 .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1775958489123-2101d2be03d4?w=1400&q=80') center/cover no-repeat;}
@@ -164,11 +165,11 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 <nav>
   <a href="index.html" class="nav-logo">
     <img src="logo.png" alt="G.O.A.T Packages">
-    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+    <span class="nav-logo-text notranslate" translate="no"><span style="color:#009c3b" translate="no">G.O.A.T</span> <span style="color:#ffdf00" translate="no">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='experiences.html'">← Experiences</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20Christ%20the%20Redeemer%20%2B%20Sugarloaf%20Mountain.', '_blank')">Book Now</button>
+    <button class="nav-back" onclick="window.location.href='experiences.html'"><span data-lang="pt">← Experiências</span><span data-lang="en" class="on">← Experiences</span></button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20Christ%20the%20Redeemer%20%2B%20Sugarloaf%20Mountain.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
   </div>
 </nav>
 
@@ -178,41 +179,41 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   <div class="hero-path">
     <a href="index.html">Home</a>
     <span class="sep">/</span>
-    <a href="experiences.html">Experiences</a>
+    <a href="experiences.html"><span data-lang="pt">Experiências</span><span data-lang="en" class="on">Experiences</span></a>
     <span class="sep">/</span>
-    <span class="cur">Christ the Redeemer + Sugarloaf Mountain</span>
+    <span class="cur"><span data-lang="pt">Cristo Redentor + Pão de Açúcar</span><span data-lang="en" class="on">Christ the Redeemer + Sugarloaf Mountain</span></span>
   </div>
   <div class="hero-content">
-    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · Combined Experience</p>
-    <h1 class="hero-title">Christ the Redeemer<br>+ Sugarloaf Mountain</h1>
+    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · <span data-lang="pt">Experiência Combinada</span><span data-lang="en" class="on">Combined Experience</span></p>
+    <h1 class="hero-title"><span data-lang="pt">Cristo Redentor<br>+ Pão de Açúcar</span><span data-lang="en" class="on">Christ the Redeemer<br>+ Sugarloaf Mountain</span></h1>
     <p class="hero-sub">Rio's two most iconic landmarks in a single day — the statue above the forest and the summit above the bay, with a local guide, private transfer and all tickets arranged.</p>
   </div>
 </div>
 
 <div class="section">
-  <p class="section-label">Combined Experience</p>
-  <h2 class="section-title">Two summits. One day.</h2>
+  <p class="section-label"><span data-lang="pt">Experiência Combinada</span><span data-lang="en" class="on">Combined Experience</span></p>
+  <h2 class="section-title"><span data-lang="pt">Dois cumes. Um dia.</span><span data-lang="en" class="on">Two summits. One day.</span></h2>
 
   <div class="detail-block">
     <div class="detail-img-wrap">
       <img class="detail-img" src="cristo-redentor-hero.png" alt="Cristo Redentor">
     </div>
     <div class="detail-body">
-      <p class="detail-tag">First Stop</p>
+      <p class="detail-tag"><span data-lang="pt">Primeira Parada</span><span data-lang="en" class="on">First Stop</span></p>
       <h3 class="detail-title">Christ the Redeemer</h3>
       <p class="detail-desc">Standing 710 metros above the city with arms outstretched over 6 million people, Cristo Redentor is one of the seven wonders of the modern world. Your GOAT visit includes timed entry, private transfer from your accommodation and a local guide who brings both the history and the panorama to life.</p>
       <p class="detail-desc" style="margin-top:12px;">No queues. No logistics. Just the experience of being at the top of Corcovado.</p>
-      <span class="detail-badge">Ticket · Transfer · Guide Included</span>
+      <span class="detail-badge"><span data-lang="pt">Ingresso · Transfer · Guia Incluídos</span><span data-lang="en" class="on">Ticket · Transfer · Guide Included</span></span>
     </div>
   </div>
 
   <div class="detail-block">
     <div class="detail-body">
-      <p class="detail-tag">Second Stop</p>
-      <h3 class="detail-title">Sugarloaf Mountain</h3>
-      <p class="detail-desc">From Corcovado to the bay — your guide takes you through the city to Praia Vermelha, where the cable car rises in two stages to the summit of Sugarloaf Mountain, 396 metres above Guanabara Bay. The view from the top is Rio in its most complete form: ocean, mountains, forest and skyline in every direction.</p>
+      <p class="detail-tag"><span data-lang="pt">Segunda Parada</span><span data-lang="en" class="on">Second Stop</span></p>
+      <h3 class="detail-title"><span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span></h3>
+      <p class="detail-desc">From Corcovado to the bay — your guide takes you through the city to Praia Vermelha, where the cable car rises in two stages to the summit of <span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span>, 396 metres above Guanabara Bay. The view from the top is Rio in its most complete form: ocean, mountains, forest and skyline in every direction.</p>
       <p class="detail-desc" style="margin-top:12px;">Cable car tickets for both stages arranged and included.</p>
-      <span class="detail-badge">Cable Car · Transfer · Guide Included</span>
+      <span class="detail-badge"><span data-lang="pt">Bondinho · Transfer · Guia Incluídos</span><span data-lang="en" class="on">Cable Car · Transfer · Guide Included</span></span>
     </div>
     <div class="detail-img-wrap">
       <img class="detail-img" src="pao-de-acucar-hero.png" alt="Pão de Açúcar">
@@ -238,65 +239,65 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 
 <div class="section" style="padding-top:64px;padding-bottom:64px;">
   <div class="info-strip">
-    <div class="info-item"><p class="info-label">Type</p><p class="info-value">Combined Tour</p></div>
-    <div class="info-item"><p class="info-label">Duration</p><p class="info-value">Full Day</p></div>
-    <div class="info-item"><p class="info-label">Best time</p><p class="info-value">Start in the morning</p></div>
-    <div class="info-item"><p class="info-label">Year-round</p><p class="info-value">Yes</p></div>
-    <div class="info-item" style="grid-column:span 2;"><p class="info-label">Location</p><p class="info-value" style="font-size:15px;">Rio de Janeiro — Christ the Redeemer + Sugarloaf Mountain</p></div>
-    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label">Price</p><p class="info-value" style="font-size:24px;font-weight:500;">R$ 1.100 <span style="font-size:12px;color:rgba(232,228,220,0.72);">per person</span></p></div><a href="https://wa.me/5521995413306?text=Hi%2C%20I'd%20like%20to%20book%20Christ%20the%20Redeemer%20%2B%20Sugarloaf%20Mountain." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;">Book Now</a></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Tipo</span><span data-lang="en" class="on">Type</span></p><p class="info-value"><span data-lang="pt">Tour Combinado</span><span data-lang="en" class="on">Combined Tour</span></p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Duração</span><span data-lang="en" class="on">Duration</span></p><p class="info-value"><span data-lang="pt">Dia Inteiro</span><span data-lang="en" class="on">Full Day</span></p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Melhor Horário</span><span data-lang="en" class="on">Best time</span></p><p class="info-value"><span data-lang="pt">Início pela manhã</span><span data-lang="en" class="on">Start in the morning</span></p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">O Ano Todo</span><span data-lang="en" class="on">Year-round</span></p><p class="info-value"><span data-lang="pt">Sim</span><span data-lang="en" class="on">Yes</span></p></div>
+    <div class="info-item" style="grid-column:span 2;"><p class="info-label"><span data-lang="pt">Localização</span><span data-lang="en" class="on">Location</span></p><p class="info-value" style="font-size:15px;">Rio de Janeiro — <span data-lang="pt">Cristo Redentor + Pão de Açúcar</span><span data-lang="en" class="on">Christ the Redeemer + Sugarloaf Mountain</span></p></div>
+    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label"><span data-lang="pt">Preço</span><span data-lang="en" class="on">Price</span></p><p class="info-value" style="font-size:24px;font-weight:500;"><span data-lang="pt">R$ 1.100 <span style="font-size:12px;color:rgba(232,228,220,0.72);">por pessoa</span></span><span data-lang="en" class="on">R$ 1.100 <span style="font-size:12px;color:rgba(232,228,220,0.72);">per person</span></span></p></div><a href="https://wa.me/5521995413306?text=Hi%2C%20I'd%20like%20to%20book%20Christ%20the%20Redeemer%20%2B%20Sugarloaf%20Mountain." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></a></div>
   </div>
 </div>
 
 <div class="customize-section">
   <div class="customize-wrap">
-    <p class="customize-eyebrow">Customize Your Experience</p>
-    <h2 class="customize-title">Included and available on request</h2>
+    <p class="customize-eyebrow"><span data-lang="pt">Personalize Sua Experiência</span><span data-lang="en" class="on">Customize Your Experience</span></p>
+    <h2 class="customize-title"><span data-lang="pt">Incluído e disponível sob consulta</span><span data-lang="en" class="on">Included and available on request</span></h2>
     <div class="customize-grid">
       <div class="customize-panel">
         <p class="customize-panel-label">Included</p>
-        <h3 class="customize-panel-title">The essentials included</h3>
+        <h3 class="customize-panel-title"><span data-lang="pt">O essencial incluído</span><span data-lang="en" class="on">The essentials included</span></h3>
         <ul class="customize-list">
           <li class="customize-item customize-expandable">
-            <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Ticket to Christ the Redeemer</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-            <div class="customize-item-desc">Timed ticket to Christ the Redeemer at the summit of Corcovado — confirmed in advance by GOAT.</div>
+            <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Ingresso para o Cristo Redentor</span><span data-lang="en" class="on">Ticket to Christ the Redeemer</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+            <div class="customize-item-desc"><span data-lang="pt">Ingresso cronometrado para o Cristo Redentor no cume do Corcovado — confirmado com antecedência pelo GOAT.</span><span data-lang="en" class="on">Timed ticket to Christ the Redeemer at the summit of Corcovado — confirmed in advance by GOAT.</span></div>
           </li>
           <li class="customize-item customize-expandable">
-            <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Cable car tickets — both stages</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-            <div class="customize-item-desc">Timed tickets for both stages of the cable car — Praia Vermelha to Morro da Urca and to the summit of Sugarloaf Mountain.</div>
+            <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Ingressos do bondinho — ambos os estágios</span><span data-lang="en" class="on">Cable car tickets — both stages</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+            <div class="customize-item-desc">Timed tickets for both stages of the cable car — Praia Vermelha to Morro da Urca and to the summit of <span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span>.</div>
           </li>
           <li class="customize-item customize-expandable">
-            <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private transfer between the two landmarks</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-            <div class="customize-item-desc">Private transfer from your accommodation to Christ, and from Christ to Sugarloaf — no waiting, no logistics.</div>
+            <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Transfer privativo entre os dois pontos turísticos</span><span data-lang="en" class="on">Private transfer between the two landmarks</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+            <div class="customize-item-desc"><span data-lang="pt">Transfer privativo do seu alojamento ao Cristo, e do Cristo ao Pão de Açúcar — sem espera, sem logística.</span><span data-lang="en" class="on">Private transfer from your accommodation to Christ, and from Christ to Sugarloaf — no waiting, no logistics.</span></div>
           </li>
           <li class="customize-item customize-expandable">
-            <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Specialist local guide for the full day</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-            <div class="customize-item-desc">Your GOAT guide accompanies you at both landmarks — with deep local knowledge and full supervision.</div>
+            <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Guia local especializado para o dia inteiro</span><span data-lang="en" class="on">Specialist local guide for the full day</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+            <div class="customize-item-desc"><span data-lang="pt">Seu guia GOAT acompanha você nos dois pontos turísticos — com conhecimento local profundo e supervisão completa.</span><span data-lang="en" class="on">Your GOAT guide accompanies you at both landmarks — with deep local knowledge and full supervision.</span></div>
           </li>
           <li class="customize-item customize-expandable">
-            <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Timed queue-free access at both locations</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-            <div class="customize-item-desc">Pre-booked timed access at both locations — go straight in, no queues at either landmark.</div>
+            <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Acesso cronometrado sem fila nos dois locais</span><span data-lang="en" class="on">Timed queue-free access at both locations</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+            <div class="customize-item-desc"><span data-lang="pt">Acesso cronometrado pré-reservado nos dois locais — entre diretamente, sem filas em nenhum dos pontos.</span><span data-lang="en" class="on">Pre-booked timed access at both locations — go straight in, no queues at either landmark.</span></div>
           </li>
         </ul>
       </div>
       <div class="customize-panel">
-        <p class="customize-panel-label">On Request</p>
-        <h3 class="customize-panel-title">Customise as you like</h3>
+        <p class="customize-panel-label"><span data-lang="pt">Sob Consulta</span><span data-lang="en" class="on">On Request</span></p>
+        <h3 class="customize-panel-title"><span data-lang="pt">Personalize como quiser</span><span data-lang="en" class="on">Customise as you like</span></h3>
         <ul class="customize-list">
           <li class="customize-item customize-expandable">
-            <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Professional photography session</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-            <div class="customize-item-desc">Dedicated photographer accompanies both landmarks and captures the best moments at each summit. Digital delivery within 24 hours.</div>
+            <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Sessão de fotografia profissional</span><span data-lang="en" class="on">Professional photography session</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+            <div class="customize-item-desc"><span data-lang="pt">Fotógrafo dedicado acompanha os dois pontos turísticos e registra os melhores momentos em cada cume. Entrega digital em até 24 horas.</span><span data-lang="en" class="on">Dedicated photographer accompanies both landmarks and captures the best moments at each summit. Digital delivery within 24 hours.</span></div>
           </li>
           <li class="customize-item customize-expandable">
-            <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Sunrise visit to Christ the Redeemer</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-            <div class="customize-item-desc">Sunrise access to Christ the Redeemer — before the public opening, with golden light and complete silence at the summit.</div>
+            <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Visita ao amanhecer ao Cristo Redentor</span><span data-lang="en" class="on">Sunrise visit to Christ the Redeemer</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+            <div class="customize-item-desc"><span data-lang="pt">Acesso ao amanhecer ao Cristo Redentor — antes da abertura ao público, com luz dourada e silêncio absoluto no cume.</span><span data-lang="en" class="on">Sunrise access to Christ the Redeemer — before the public opening, with golden light and complete silence at the summit.</span></div>
           </li>
           <li class="customize-item customize-expandable">
-            <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Exclusive booking for private group</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-            <div class="customize-item-desc">The complete experience reserved exclusively for your group — no shared guides or transfers at either landmark.</div>
+            <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Reserva exclusiva para grupo privativo</span><span data-lang="en" class="on">Exclusive booking for private group</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+            <div class="customize-item-desc"><span data-lang="pt">A experiência completa reservada exclusivamente para o seu grupo — sem guias ou transfers compartilhados nos dois pontos.</span><span data-lang="en" class="on">The complete experience reserved exclusively for your group — no shared guides or transfers at either landmark.</span></div>
           </li>
           <li class="customize-item customize-expandable">
-            <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Add the Urca Trail to the day</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-            <div class="customize-item-desc">Extend the day with the Urca Trail — climb through the Atlantic Forest to Morro da Urca before taking the cable car to the summit of Sugarloaf Mountain.</div>
+            <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Adicionar Trilha da Urca ao dia</span><span data-lang="en" class="on">Add the Urca Trail to the day</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+            <div class="customize-item-desc">Extend the day with the Urca Trail — climb through the Atlantic Forest to Morro da Urca before taking the cable car to the summit of <span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span>.</div>
           </li>
         </ul>
       </div>
@@ -305,9 +306,9 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 </div>
 
 <div class="cta-bar">
-  <h2>Two of the world's greatest views. One day.</h2>
-  <p>Included in all <span class="notranslate" translate="no">GOAT Packages</span>. Contact us to arrange your full-day experience.</p>
-  <button class="cta-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20Christ%20the%20Redeemer%20%2B%20Sugarloaf%20Mountain.', '_blank')">Book Now</button>
+  <h2><span data-lang="pt">Duas das maiores vistas do mundo. Um dia.</span><span data-lang="en" class="on">Two of the world's greatest views. One day.</span></h2>
+  <p><span data-lang="pt">Incluído em todos os pacotes GOAT. Entre em contato para organizar sua experiência de dia inteiro.</span><span data-lang="en" class="on">Included in all <span class="notranslate" translate="no">GOAT Packages</span>. Contact us to arrange your full-day experience.</span></p>
+  <button class="cta-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20Christ%20the%20Redeemer%20%2B%20Sugarloaf%20Mountain.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
 </div>
 
 <script>
@@ -378,6 +379,18 @@ function toggleCustomize(top){
 <script src="currency.js"></script>
 <script>
 (function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+<script>
+(function(){
+  function applyLang(lang){
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('on', el.getAttribute('data-lang')===lang);
+    });
+  }
+  var saved;
+  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
+  applyLang(saved||'en');
+})();
 </script>
 </body>
 </html>

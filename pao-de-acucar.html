@@ -27,6 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 .nav-back:hover{background:var(--white);color:var(--black);}
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
+[data-lang]{display:none;}[data-lang].on{display:inline;}span[data-lang]{display:none;}span[data-lang].on{display:inline;}
 
 .hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
 .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=1600&q=80') center/cover no-repeat;}
@@ -235,11 +236,11 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 <nav>
   <a href="index.html" class="nav-logo">
     <img src="logo.png" alt="G.O.A.T Packages">
-    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+    <span class="nav-logo-text notranslate" translate="no"><span style="color:#009c3b" translate="no">G.O.A.T</span> <span style="color:#ffdf00" translate="no">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='experiences.html'">← Experiences</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Sugarloaf%20Mountain%20experience.', '_blank')">Book Now</button>
+    <button class="nav-back" onclick="window.location.href='experiences.html'"><span data-lang="pt">← Experiências</span><span data-lang="en" class="on">← Experiences</span></button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Sugarloaf%20Mountain%20experience.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
   </div>
 </nav>
 
@@ -250,20 +251,20 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   <div class="hero-path">
     <a href="index.html">Home</a>
     <span class="sep">/</span>
-    <a href="experiences.html">Experiences</a>
+    <a href="experiences.html"><span data-lang="pt">Experiências</span><span data-lang="en" class="on">Experiences</span></a>
     <span class="sep">/</span>
-    <span class="cur">Sugarloaf Mountain</span>
+    <span class="cur"><span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span></span>
   </div>
   <div class="hero-content">
-    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · Iconic Landmarks</p>
-    <h1 class="hero-title">Sugarloaf Mountain</h1>
-    <p class="hero-sub">Sugarloaf Mountain rises directly from the Atlantic — cable car, guide and transfer included in all <span class="notranslate" translate="no">GOAT Packages</span>.</p>
+    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · <span data-lang="pt">Pontos Turísticos Icônicos</span><span data-lang="en" class="on">Iconic Landmarks</span></p>
+    <h1 class="hero-title"><span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span></h1>
+    <p class="hero-sub"><span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span> rises directly from the Atlantic — cable car, guide and transfer included in all <span class="notranslate" translate="no">GOAT Packages</span>.</p>
   </div>
 </div>
 
 <div class="section">
-  <p class="section-label">Iconic Landmarks</p>
-  <h2 class="section-title">The Sugarloaf Experience</h2>
+  <p class="section-label"><span data-lang="pt">Pontos Turísticos Icônicos</span><span data-lang="en" class="on">Iconic Landmarks</span></p>
+  <h2 class="section-title"><span data-lang="pt">A Experiência do Pão de Açúcar</span><span data-lang="en" class="on">The Sugarloaf Experience</span></h2>
 
   <div class="exp-grid">
     <a href="pao-de-acucar-cable-car.html" class="exp-card wide" style="text-decoration:none;color:inherit;cursor:pointer;">
@@ -272,8 +273,8 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="exp-body">
         <p class="exp-tag">All Packages · Included</p>
-        <h3 class="exp-title">Cable Car to the Summit</h3>
-        <p class="exp-desc">Two aerial cable cars link the city to the summit of Sugarloaf Mountain, 396 metres above Guanabara Bay. Your GOAT visit includes timed tickets, private transfer and a local guide — all without a moment of planning or queueing.</p>
+        <h3 class="exp-title"><span data-lang="pt">Bondinho ao Cume</span><span data-lang="en" class="on">Cable Car to the Summit</span></h3>
+        <p class="exp-desc">Two aerial cable cars link the city to the summit of <span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span>, 396 metres above Guanabara Bay. Your GOAT visit includes timed tickets, private transfer and a local guide — all without a moment of planning or queueing.</p>
         <span class="exp-badge">Ticket + Transfer + Guide Included</span>
       </div>
     </a>
@@ -283,7 +284,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="exp-body">
         <p class="exp-tag">Active Option</p>
-        <h3 class="exp-title">Urca Trail + Cable Car</h3>
+        <h3 class="exp-title"><span data-lang="pt">Trilha da Urca + Bondinho</span><span data-lang="en" class="on">Urca Trail + Cable Car</span></h3>
         <p class="exp-desc">Climb Morro da Urca through the Atlantic Forest first, then take the cable car the rest of the way to the summit. A perfect half day combining a light hike with the full Sugarloaf panorama.</p>
         <span class="exp-badge">Half Day · Guide + Transfer + Ticket Included</span>
       </div>
@@ -295,9 +296,9 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 
 
 <div class="cta-bar">
-  <h2>Rio opening up below you.</h2>
-  <p>Sugarloaf Mountain is included in all <span class="notranslate" translate="no">GOAT Packages</span>. No extras, no surprises.</p>
-  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Packages</button>
+  <h2><span data-lang="pt">O Rio se abrindo abaixo de você.</span><span data-lang="en" class="on">Rio opening up below you.</span></h2>
+  <p><span data-lang="pt">Pão de Açúcar</span><span data-lang="en" class="on">Sugarloaf Mountain</span> is included in all <span class="notranslate" translate="no">GOAT Packages</span>. No extras, no surprises.</p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'"><span data-lang="pt">Ver Pacotes</span><span data-lang="en" class="on">See Packages</span></button>
 </div>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -319,6 +320,18 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script>
 (function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+<script>
+(function(){
+  function applyLang(lang){
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('on', el.getAttribute('data-lang')===lang);
+    });
+  }
+  var saved;
+  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
+  applyLang(saved||'en');
+})();
 </script>
 </body>
 </html>

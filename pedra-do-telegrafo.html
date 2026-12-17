@@ -27,6 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 .nav-back:hover{background:var(--white);color:var(--black);}
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
+[data-lang]{display:none;}[data-lang].on{display:inline;}span[data-lang]{display:none;}span[data-lang].on{display:inline;}
 .hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
 .hero-bg{position:absolute;inset:0;background:url('pedra-do-telegrafo-clifftop.png') center/cover no-repeat;}
 .hero-dim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.3) 60%,rgba(0,0,0,0.15) 100%);}
@@ -196,11 +197,11 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 <nav>
   <a href="index.html" class="nav-logo">
     <img src="logo.png" alt="G.O.A.T Packages">
-    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+    <span class="nav-logo-text notranslate" translate="no"><span style="color:#009c3b" translate="no">G.O.A.T</span> <span style="color:#ffdf00" translate="no">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='trilhas.html'">← Trails & Waterfalls</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Pedra%20do%20Tel%C3%A9grafo%20trail.', '_blank')">Book Now</button>
+    <button class="nav-back" onclick="window.location.href='trilhas.html'">← <span data-lang="pt">Trilhas e Cachoeiras</span><span data-lang="en" class="on">Trails & Waterfalls</span></button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20Pedra%20do%20Tel%C3%A9grafo%20trail.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
   </div>
 </nav>
 
@@ -210,43 +211,43 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   <div class="hero-path">
     <a href="index.html">Home</a>
     <span class="sep">/</span>
-    <a href="experiences.html">Experiences</a>
+    <a href="experiences.html"><span data-lang="pt">Experiências</span><span data-lang="en" class="on">Experiences</span></a>
     <span class="sep">/</span>
-    <a href="trilhas.html">Trails & Waterfalls</a>
+    <a href="trilhas.html"><span data-lang="pt">Trilhas e Cachoeiras</span><span data-lang="en" class="on">Trails & Waterfalls</span></a>
     <span class="sep">/</span>
     <span class="cur">Pedra do Telégrafo</span>
   </div>
   <div class="hero-content">
-    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · Trails & Waterfalls</p>
+    <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · <span data-lang="pt">Trilhas e Cachoeiras</span><span data-lang="en" class="on">Trails & Waterfalls</span></p>
     <h1 class="hero-title">Pedra do Telégrafo</h1>
-    <p class="hero-sub">A dramatic cliff edge above the Atlantic — the trail through Guaratiba Forest leads to views as far as Angra dos Reis. Guide and transfer included.</p>
+    <p class="hero-sub"><span data-lang="pt">Uma borda dramática do penhasco acima do Atlântico — a trilha pela Floresta de Guaratiba leva a vistas até Angra dos Reis. Guia e transfer incluídos.</span><span data-lang="en" class="on">A dramatic cliff edge above the Atlantic — the trail through Guaratiba Forest leads to views as far as Angra dos Reis. Guide and transfer included.</span></p>
   </div>
 </div>
 
 <div class="section">
-  <p class="section-label">Trails & Waterfalls</p>
-  <h2 class="section-title">The Trail</h2>
+  <p class="section-label"><span data-lang="pt">Trilhas e Cachoeiras</span><span data-lang="en" class="on">Trails & Waterfalls</span></p>
+  <h2 class="section-title"><span data-lang="pt">A Trilha</span><span data-lang="en" class="on">The Trail</span></h2>
 
   <div class="detail-block">
     <div class="detail-img-wrap">
       <img class="detail-img" src="pedra-do-telegrafo-hero.png" alt="Pedra do Telégrafo">
     </div>
     <div class="detail-body">
-      <p class="detail-tag">Adventure Trail</p>
-      <h3 class="detail-title">Through Guaratiba Forest to the Edge</h3>
-      <p class="detail-desc">The trail winds through Guaratiba Forest, in the far west of Rio, far from the city crowds, heading to one of the least explored stretches of the Rio coastline. The walk takes around 2 hours each way through dense native vegetation, with the Atlantic visible through the trees for much of the route.</p>
+      <p class="detail-tag"><span data-lang="pt">Trilha de Aventura</span><span data-lang="en" class="on">Adventure Trail</span></p>
+      <h3 class="detail-title"><span data-lang="pt">Pela Floresta de Guaratiba até a Borda</span><span data-lang="en" class="on">Through Guaratiba Forest to the Edge</span></h3>
+      <p class="detail-desc"><span data-lang="pt">A trilha serpenteia pela Floresta de Guaratiba, no extremo oeste do Rio, longe das multidões da cidade, rumo a um dos cantos menos explorados do litoral carioca. A caminhada leva cerca de 2 horas em cada sentido por vegetação nativa densa, com o Atlântico visível entre as árvores boa parte do percurso.</span><span data-lang="en" class="on">The trail winds through Guaratiba Forest, in the far west of Rio, far from the city crowds, heading to one of the least explored stretches of the Rio coastline. The walk takes around 2 hours each way through dense native vegetation, with the Atlantic visible through the trees for much of the route.</span></p>
       <p class="detail-desc" style="margin-top:12px;">The destination is a dramatic granite rock formation jutting out above the ocean — with views stretching south to Angra dos Reis on a clear day. It is one of Rio's most photogenic and least visited trail endings.</p>
-      <span class="detail-badge">Guide · Transfer · Hydration Included</span>
+      <span class="detail-badge"><span data-lang="pt">Guia · Transfer · Hidratação Incluídos</span><span data-lang="en" class="on">Guide · Transfer · Hydration Included</span></span>
     </div>
   </div>
 
   <div class="detail-block">
     <div class="detail-body">
-      <p class="detail-tag">What's Included</p>
-      <h3 class="detail-title">All Arranged</h3>
-      <p class="detail-desc">We arrange private transfer from your accommodation to the trailhead in Guaratiba, a specialist local guide for the entire trail and hydration throughout. The guide knows the hidden viewpoints and the best spots that most visitors never find.</p>
+      <p class="detail-tag"><span data-lang="pt">O Que Está Incluído</span><span data-lang="en" class="on">What's Included</span></p>
+      <h3 class="detail-title"><span data-lang="pt">Tudo Resolvido</span><span data-lang="en" class="on">All Arranged</span></h3>
+      <p class="detail-desc"><span data-lang="pt">Organizamos transfer privativo da sua acomodação até o início da trilha em Guaratiba, guia local especializado para toda a trilha e hidratação durante o percurso. O guia conhece os mirantes escondidos e os melhores pontos que a maioria dos visitantes nunca encontra.</span><span data-lang="en" class="on">We arrange private transfer from your accommodation to the trailhead in Guaratiba, a specialist local guide for the entire trail and hydration throughout. The guide knows the hidden viewpoints and the best spots that most visitors never find.</span></p>
       <p class="detail-desc" style="margin-top:12px;">Just bring comfortable trail footwear and your camera. Everything else is sorted.</p>
-      <span class="detail-badge">No Extras</span>
+      <span class="detail-badge"><span data-lang="pt">Sem Extras</span><span data-lang="en" class="on">No Extras</span></span>
     </div>
     <div class="detail-img-wrap">
       <img class="detail-img" src="pedra-do-telegrafo-vista.png" alt="Vista Pedra do Telégrafo">
@@ -254,64 +255,64 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   </div>
 
   <div class="info-strip">
-    <div class="info-item"><p class="info-label">Type</p><p class="info-value">Trail</p></div>
-    <div class="info-item"><p class="info-label">Level</p><p class="info-value">Easy to Moderate</p></div>
-    <div class="info-item"><p class="info-label">Distance</p><p class="info-value">3.5 km (one way)</p></div>
-    <div class="info-item"><p class="info-label">Altitude</p><p class="info-value">356 metres</p></div>
-    <div class="info-item"><p class="info-label">Best season</p><p class="info-value">Year-round</p></div>
-    <div class="info-item"><p class="info-label">Best time</p><p class="info-value">Early morning or late afternoon</p></div>
-    <div class="info-item" style="grid-column:span 2;"><p class="info-label">Location</p><p class="info-value" style="font-size:15px;">Pedra Branca State Park, Barra de Guaratiba — Rio de Janeiro</p></div>
-    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label">Price</p><p class="info-value" style="font-size:24px;font-weight:500;">R$ 350 <span style="font-size:12px;color:rgba(232,228,220,0.72);">per person</span></p></div><a href="https://wa.me/5521995413306?text=Hi%2C%20I'd%20like%20to%20book%20Pedra%20do%20Telegr%C3%A1fo." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;">Book Now</a></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Modalidade</span><span data-lang="en" class="on">Type</span></p><p class="info-value">Trail</p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Nível</span><span data-lang="en" class="on">Level</span></p><p class="info-value"><span data-lang="pt">Leve a Moderado</span><span data-lang="en" class="on">Easy to Moderate</span></p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Distância</span><span data-lang="en" class="on">Distance</span></p><p class="info-value"><span data-lang="pt">3,5 km (ida)</span><span data-lang="en" class="on">3.5 km (one way)</span></p></div>
+    <div class="info-item"><p class="info-label">Altitude</p><p class="info-value"><span data-lang="pt">356 metros</span><span data-lang="en" class="on">356 metres</span></p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Quando ir</span><span data-lang="en" class="on">Best season</span></p><p class="info-value"><span data-lang="pt">Ano todo</span><span data-lang="en" class="on">Year-round</span></p></div>
+    <div class="info-item"><p class="info-label"><span data-lang="pt">Melhor horário</span><span data-lang="en" class="on">Best time</span></p><p class="info-value"><span data-lang="pt">Manhã cedo ou final de tarde</span><span data-lang="en" class="on">Early morning or late afternoon</span></p></div>
+    <div class="info-item" style="grid-column:span 2;"><p class="info-label"><span data-lang="pt">Local</span><span data-lang="en" class="on">Location</span></p><p class="info-value" style="font-size:15px;"><span data-lang="pt">Parque Estadual da Pedra Branca, Barra de Guaratiba — Rio de Janeiro</span><span data-lang="en" class="on">Pedra Branca State Park, Barra de Guaratiba — Rio de Janeiro</span></p></div>
+    <div class="info-item" style="display:flex;flex-direction:column;gap:14px;"><div><p class="info-label"><span data-lang="pt">Preço</span><span data-lang="en" class="on">Price</span></p><p class="info-value" style="font-size:24px;font-weight:500;"><span data-lang="pt">R$ 350 <span style="font-size:12px;color:rgba(232,228,220,0.72);">por pessoa</span></span><span data-lang="en" class="on">R$ 350 <span style="font-size:12px;color:rgba(232,228,220,0.72);">per person</span></span></p></div><a href="https://wa.me/5521995413306?text=Hi%2C%20I'd%20like%20to%20book%20Pedra%20do%20Telegr%C3%A1fo." target="_blank" rel="noopener" style="display:block;background:#c8a97e;color:#000;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:10px 16px;text-decoration:none;text-align:center;"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></a></div>
   </div>
 </div>
 
 
 <div class="customize-section">
 <div class="customize-wrap">
-  <p class="customize-eyebrow">Customize Your Experience</p>
-  <h2 class="customize-title">Included and available on request</h2>
+  <p class="customize-eyebrow"><span data-lang="pt">Personalize Sua Experiência</span><span data-lang="en" class="on">Customize Your Experience</span></p>
+  <h2 class="customize-title"><span data-lang="pt">Incluído e disponível sob consulta</span><span data-lang="en" class="on">Included and available on request</span></h2>
   <div class="customize-grid">
     <div class="customize-panel">
       <p class="customize-panel-label">Included</p>
-      <h3 class="customize-panel-title">The essentials included</h3>
+      <h3 class="customize-panel-title"><span data-lang="pt">O essencial incluído</span><span data-lang="en" class="on">The essentials included</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Specialist local guide</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Guia local especializado</span><span data-lang="en" class="on">Specialist local guide</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private transfer</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Transfer privativo</span><span data-lang="en" class="on">Private transfer</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Trail access and safety support</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Acesso à trilha e suporte de segurança</span><span data-lang="en" class="on">Trail access and safety support</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Photo stop at the iconic cliff edge</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Parada fotográfica na borda do penhasco icônica</span><span data-lang="en" class="on">Photo stop at the iconic cliff edge</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluso em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
       </ul>
     </div>
     <div class="customize-panel">
-      <p class="customize-panel-label">On Request</p>
-      <h3 class="customize-panel-title">Customise as you like</h3>
+      <p class="customize-panel-label"><span data-lang="pt">Sob Consulta</span><span data-lang="en" class="on">On Request</span></p>
+      <h3 class="customize-panel-title"><span data-lang="pt">Personalize como quiser</span><span data-lang="en" class="on">Customise as you like</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Professional photographer on the trail</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Dedicated photographer accompanies your experience to capture moments at the summit and on the trail. Digital delivery within 24 hours.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Fotógrafo profissional na trilha</span><span data-lang="en" class="on">Professional photographer on the trail</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Fotógrafo dedicado acompanha sua experiência para registrar os momentos no cume e na trilha. Entrega digital em até 24 horas.</span><span data-lang="en" class="on">Dedicated photographer accompanies your experience to capture moments at the summit and on the trail. Digital delivery within 24 hours.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Sunset slot</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Arrive at the cliff edge at sunset — the most photographed moment, with views over the sea and mountains.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Horário no pôr do sol</span><span data-lang="en" class="on">Sunset slot</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Chegue ao cume no pôr do sol — o momento mais fotografado de Pedra Bonita, com vista para o mar e as montanhas.</span><span data-lang="en" class="on">Arrive at the cliff edge at sunset — the most photographed moment, with views over the sea and mountains.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Combined beach day after the trail</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">After the summit, head to Ipanema or Barra for an afternoon on the beach — transfer included.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Dia de praia combinado após a trilha</span><span data-lang="en" class="on">Combined beach day after the trail</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Após o cume, siga para Ipanema ou Barra para uma tarde na praia — transfer incluso.</span><span data-lang="en" class="on">After the summit, head to Ipanema or Barra for an afternoon on the beach — transfer included.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private group booking</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Private booking for your group. No other visitors, dedicated guide and exclusive transfer.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Reserva privativa para grupo</span><span data-lang="en" class="on">Private group booking</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Reserva privativa para o seu grupo. Nenhum outro visitante, guia dedicado e transfer exclusivo.</span><span data-lang="en" class="on">Private booking for your group. No other visitors, dedicated guide and exclusive transfer.</span></div>
         </li>
       </ul>
     </div>
@@ -320,9 +321,9 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 </div>
 
 <div class="cta-bar">
-  <h2>Rio's most dramatic cliff edge.</h2>
-  <p>Available to book with any GOAT experience. Contact us to arrange.</p>
-  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Packages</button>
+  <h2><span data-lang="pt">A borda do penhasco mais dramática do Rio.</span><span data-lang="en" class="on">Rio's most dramatic cliff edge.</span></h2>
+  <p><span data-lang="pt">Disponível para reserva com qualquer experiência GOAT. Entre em contato para organizar.</span><span data-lang="en" class="on">Available to book with any GOAT experience. Contact us to arrange.</span></p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'"><span data-lang="pt">Ver Pacotes</span><span data-lang="en" class="on">See Packages</span></button>
 </div>
 <script>
 function toggleCustomize(top){
@@ -340,6 +341,18 @@ function toggleCustomize(top){
 </script>
 <script>
 (function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+<script>
+(function(){
+  function applyLang(lang){
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('on', el.getAttribute('data-lang')===lang);
+    });
+  }
+  var saved;
+  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
+  applyLang(saved||'en');
+})();
 </script>
 </body>
 </html>

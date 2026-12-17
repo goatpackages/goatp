@@ -27,6 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 .nav-back:hover{background:var(--white);color:var(--black);}
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
+[data-lang]{display:none;}[data-lang].on{display:inline;}span[data-lang]{display:none;}span[data-lang].on{display:inline;}
 
 .hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
 .hero-bg{position:absolute;inset:0;background:url('20241103_20ES1_FOTO-PAULA-REIS-FLAMENGO.webp') center/cover no-repeat;}
@@ -210,11 +211,11 @@ div.exp-card .exp-img-wrap::after{display:none!important;}
 <nav>
   <a href="index.html" class="nav-logo">
     <img src="logo.png" alt="G.O.A.T Packages">
-    <span class="nav-logo-text notranslate"><span style="color:#009c3b">G.O.A.T</span> <span style="color:#ffdf00">PACKAGES</span></span>
+    <span class="nav-logo-text notranslate" translate="no"><span style="color:#009c3b" translate="no">G.O.A.T</span> <span style="color:#ffdf00" translate="no">PACKAGES</span></span>
   </a>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="nav-back" onclick="window.location.href='experiences.html'">← Experiences</button>
-    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20a%20football%20match%20experience.', '_blank')">Book Now</button>
+    <button class="nav-back" onclick="window.location.href='experiences.html'"><span data-lang="pt">← Experiências</span><span data-lang="en" class="on">← Experiences</span></button>
+    <button class="nav-book" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20a%20football%20match%20experience.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
   </div>
 </nav>
 
@@ -225,20 +226,20 @@ div.exp-card .exp-img-wrap::after{display:none!important;}
   <div class="hero-path">
     <a href="index.html">Home</a>
     <span class="sep">/</span>
-    <a href="experiences.html">Experiences</a>
+    <a href="experiences.html"><span data-lang="pt">Experiências</span><span data-lang="en" class="on">Experiences</span></a>
     <span class="sep">/</span>
-    <span class="cur">Football Matches</span>
+    <span class="cur"><span data-lang="pt">Jogos de Futebol</span><span data-lang="en" class="on">Football Matches</span></span>
   </div>
   <div class="hero-content">
     <p class="hero-label"><span class="notranslate" translate="no">G.O.A.T Packages</span> · Football</p>
-    <h1 class="hero-title">Football Matches</h1>
-    <p class="hero-sub">Maracanã. Flamengo. The noise, the flags, the flares. Ticket, transfer and local guide — included in all <span class="notranslate" translate="no">GOAT Packages</span>.</p>
+    <h1 class="hero-title"><span data-lang="pt">Jogos de Futebol</span><span data-lang="en" class="on">Football Matches</span></h1>
+    <p class="hero-sub"><span data-lang="pt">Maracanã. Flamengo. O barulho, as bandeiras, os sinalizadores. Ingresso, transfer e guia local — incluídos em todos os pacotes GOAT.</span><span data-lang="en" class="on">Maracanã. Flamengo. The noise, the flags, the flares. Ticket, transfer and local guide — included in all <span class="notranslate" translate="no">GOAT Packages</span>.</span></p>
   </div>
 </div>
 
 <div class="section">
   <p class="section-label">Football</p>
-  <h2 class="section-title">Live at the Maracanã</h2>
+  <h2 class="section-title"><span data-lang="pt">Ao Vivo no Maracanã</span><span data-lang="en" class="on">Live at the Maracanã</span></h2>
 
   <div class="exp-grid">
     <div class="exp-card wide">
@@ -247,7 +248,7 @@ div.exp-card .exp-img-wrap::after{display:none!important;}
       </div>
       <div class="exp-body">
         <p class="exp-tag">All Packages · Included</p>
-        <h3 class="exp-title">Live Match at the Maracanã</h3>
+        <h3 class="exp-title"><span data-lang="pt">Jogo ao Vivo no Maracanã</span><span data-lang="en" class="on">Live Match at the Maracanã</span></h3>
         <p class="exp-desc">The Maracanã is not just a stadium — it's the heart of Brazilian football. Your <span class="notranslate" translate="no">GOAT Package</span> includes a timed match ticket, private round-trip transfer and a local guide who knows when to arrive, where to stand and what everything means. No tourist traps. Just the real thing.</p>
         <span class="exp-badge">Ticket + Transfer + Guide Included</span>
       </div>
@@ -280,7 +281,7 @@ div.exp-card .exp-img-wrap::after{display:none!important;}
       </div>
       <div class="exp-body">
         <p class="exp-tag">Diamond Edition</p>
-        <h3 class="exp-title">VIP Hospitality</h3>
+        <h3 class="exp-title"><span data-lang="pt">Hospitalidade VIP</span><span data-lang="en" class="on">VIP Hospitality</span></h3>
         <p class="exp-desc">Premium seats, access to the Maracanã's exclusive hospitality areas and a dedicated guide for the entire match-day experience. The Diamond Edition elevates the football visit to a level most people never know.</p>
         <span class="exp-badge">Diamond · Premium Seating</span>
       </div>
@@ -291,54 +292,54 @@ div.exp-card .exp-img-wrap::after{display:none!important;}
 
 <div class="customize-section">
 <div class="customize-wrap">
-  <p class="customize-eyebrow">Customize Your Experience</p>
-  <h2 class="customize-title">Included and available on request</h2>
+  <p class="customize-eyebrow"><span data-lang="pt">Personalize Sua Experiência</span><span data-lang="en" class="on">Customize Your Experience</span></p>
+  <h2 class="customize-title"><span data-lang="pt">Incluído e disponível sob consulta</span><span data-lang="en" class="on">Included and available on request</span></h2>
   <div class="customize-grid">
     <div class="customize-panel">
       <p class="customize-panel-label">Included</p>
-      <h3 class="customize-panel-title">The essentials included</h3>
+      <h3 class="customize-panel-title"><span data-lang="pt">O essencial incluído</span><span data-lang="en" class="on">The essentials included</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Match ticket (seat category)</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Official ticket requested and delivered by GOAT in advance — no queue, no stress. <strong style="color:rgba(232,228,220,0.9);">Ticket prices vary depending on the schedule and the match.</strong></div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Ingresso para o jogo (categoria de assento)</span><span data-lang="en" class="on">Match ticket (seat category)</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Ingresso oficial solicitado e entregue pelo GOAT com antecedência — sem fila, sem estresse. <strong style="color:rgba(232,228,220,0.9);">Os preços dos ingressos variam conforme a programação e o jogo.</strong></span><span data-lang="en" class="on">Official ticket requested and delivered by GOAT in advance — no queue, no stress. <strong style="color:rgba(232,228,220,0.9);">Ticket prices vary depending on the schedule and the match.</strong></span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private round-trip transfer to the Maracanã</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Private door-to-door transfer in a GOAT vehicle — from your accommodation to the stadium and back.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Transfer privativo de ida e volta Maracanã</span><span data-lang="en" class="on">Private round-trip transfer to the Maracanã</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Transfer privativo de porta a porta em veículo GOAT — do seu alojamento ao estádio e de volta.</span><span data-lang="en" class="on">Private door-to-door transfer in a GOAT vehicle — from your accommodation to the stadium and back.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Local guide for the full match day</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Your GOAT guide stays with you from arrival at the Maracanã to the final whistle — handling logistics and enriching the experience.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Guia local para o dia de jogo inteiro</span><span data-lang="en" class="on">Local guide for the full match day</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Seu guia GOAT fica com você desde a chegada ao Maracanã até o apito final — cuidando da logística e enriquecendo a experiência.</span><span data-lang="en" class="on">Your GOAT guide stays with you from arrival at the Maracanã to the final whistle — handling logistics and enriching the experience.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Pre-match orientation and briefing</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Your guide presents the day's plan — stadium layout, local culture and what to expect from the experience.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Orientação e briefing pré-jogo</span><span data-lang="en" class="on">Pre-match orientation and briefing</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Seu guia apresenta o plano do dia — layout do estádio, cultura local e o que esperar da experiência.</span><span data-lang="en" class="on">Your guide presents the day's plan — stadium layout, local culture and what to expect from the experience.</span></div>
         </li>
       </ul>
     </div>
     <div class="customize-panel">
-      <p class="customize-panel-label">On Request</p>
-      <h3 class="customize-panel-title">Customise as you like</h3>
+      <p class="customize-panel-label"><span data-lang="pt">Sob Consulta</span><span data-lang="en" class="on">On Request</span></p>
+      <h3 class="customize-panel-title"><span data-lang="pt">Personalize como quiser</span><span data-lang="en" class="on">Customise as you like</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Upgrade to VIP / premium seats</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Upgrade to a premium category seat — better visibility and an elevated experience at the Maracanã.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Upgrade para assentos VIP / premium</span><span data-lang="en" class="on">Upgrade to VIP / premium seats</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Upgrade para assentos de categoria premium — melhor visibilidade e experiência elevada no Maracanã.</span><span data-lang="en" class="on">Upgrade to a premium category seat — better visibility and an elevated experience at the Maracanã.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Stadium tour before the match</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Visit the dressing rooms, the tunnel and the trophy room before the match with an official Maracanã guide.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Tour pelo estádio antes do jogo</span><span data-lang="en" class="on">Stadium tour before the match</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Visite os vestiários, o túnel do campo e a sala de troféus antes do jogo com um guia oficial do Maracanã.</span><span data-lang="en" class="on">Visit the dressing rooms, the tunnel and the trophy room before the match with an official Maracanã guide.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Dedicated photographer for the match</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Professional photographer documents your match day — the atmosphere, the goals, the reactions. Digital delivery within 24 hours.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Fotógrafo dedicado para o jogo</span><span data-lang="en" class="on">Dedicated photographer for the match</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Fotógrafo profissional documenta seu dia de jogo — a atmosfera, os gols, as reações. Entrega digital em 24 horas.</span><span data-lang="en" class="on">Professional photographer documents your match day — the atmosphere, the goals, the reactions. Digital delivery within 24 hours.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Access to the hospitality lounge</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Access to the stadium hospitality area — food, drinks and a privileged view of the match atmosphere.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Acesso ao lounge de hospitalidade</span><span data-lang="en" class="on">Access to the hospitality lounge</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Acesso à área de hospitalidade do estádio — comida, bebida e visão privilegiada da atmosfera de jogo.</span><span data-lang="en" class="on">Access to the stadium hospitality area — food, drinks and a privileged view of the match atmosphere.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Specific match or classic selection</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Choose your match — Fla-Flu classics, Libertadores nights or national team friendlies. Subject to availability.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Seleção de partida específica ou clássico</span><span data-lang="en" class="on">Specific match or classic selection</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Escolha seu jogo — clássicos Fla-Flu, noites da Libertadores ou amistosos da Seleção. Sujeito à disponibilidade.</span><span data-lang="en" class="on">Choose your match — Fla-Flu classics, Libertadores nights or national team friendlies. Subject to availability.</span></div>
         </li>
       </ul>
     </div>
@@ -347,9 +348,9 @@ div.exp-card .exp-img-wrap::after{display:none!important;}
 </div>
 
 <div class="cta-bar">
-  <h2>Feel the noise. Live the game.</h2>
-  <p>Football at the Maracanã is included in all <span class="notranslate" translate="no">GOAT Packages</span>. No extras, no surprises.</p>
-  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Packages</button>
+  <h2><span data-lang="pt">Sinta o barulho. Viva o jogo.</span><span data-lang="en" class="on">Feel the noise. Live the game.</span></h2>
+  <p><span data-lang="pt">Futebol no Maracanã está incluído em todos os pacotes GOAT. Sem extras, sem surpresas.</span><span data-lang="en" class="on">Football at the Maracanã is included in all <span class="notranslate" translate="no">GOAT Packages</span>. No extras, no surprises.</span></p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'"><span data-lang="pt">Ver Pacotes</span><span data-lang="en" class="on">See Packages</span></button>
 </div>
 <script>
 function toggleCustomize(top){
@@ -367,6 +368,18 @@ function toggleCustomize(top){
 </script>
 <script>
 (function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+<script>
+(function(){
+  function applyLang(lang){
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('on', el.getAttribute('data-lang')===lang);
+    });
+  }
+  var saved;
+  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
+  applyLang(saved||'en');
+})();
 </script>
 </body>
 </html>
