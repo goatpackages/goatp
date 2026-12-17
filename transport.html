@@ -27,6 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 48px;display:flex;
 .nav-back:hover{background:var(--white);color:var(--black);border-color:var(--white);}
 .nav-book{background:var(--gold);border:none;color:var(--black);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;padding:9px 22px;transition:opacity 0.2s;}
 .nav-book:hover{opacity:0.85;}
+[data-lang]{display:none;}[data-lang].on{display:inline;}span[data-lang]{display:none;}span[data-lang].on{display:inline;}
 
 .hero{position:relative;height:70vh;min-height:480px;display:flex;align-items:flex-end;padding:0 48px 64px;}
 .hero-bg{position:absolute;inset:0;background:url('transfer-van.jpg') center/cover no-repeat;}
@@ -257,23 +258,23 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
   <div class="hero-path">
     <a href="index.html">Home</a>
     <span class="sep">/</span>
-    <span class="cur">Transport</span>
+    <span class="cur"><span data-lang="pt">Transporte</span><span data-lang="en" class="on">Transport</span></span>
   </div>
   <div class="hero-content">
     <p class="hero-label">G.O.A.T Packages · Rio de Janeiro</p>
-    <h1 class="hero-title">Transport</h1>
-    <p class="hero-sub"><span class="notranslate" translate="no">GOAT Packages</span> provides coordinated transportation throughout the experiences included in each package. Airport transfers and additional private transportation are subject to the conditions of the selected package and must be confirmed at the time of booking. All included transportation services, routes and schedules will be specified in the final itinerary.</p>
+    <h1 class="hero-title"><span data-lang="pt">Transporte</span><span data-lang="en" class="on">Transport</span></h1>
+    <p class="hero-sub"><span data-lang="pt">A <span class="notranslate" translate="no">GOAT Packages</span> oferece transporte coordenado em todas as experiências incluídas em cada pacote. Os transfers para o aeroporto e o transporte privado adicional estão sujeitos às condições do pacote selecionado e devem ser confirmados no momento da reserva. Todos os serviços de transporte incluídos, rotas e horários serão detalhados no itinerário final.</span><span data-lang="en" class="on"><span class="notranslate" translate="no">GOAT Packages</span> provides coordinated transportation throughout the experiences included in each package. Airport transfers and additional private transportation are subject to the conditions of the selected package and must be confirmed at the time of booking. All included transportation services, routes and schedules will be specified in the final itinerary.</span></p>
   </div>
 </div>
 
 <!-- FLEET -->
 <div class="fleet-section" id="frota">
   <div class="fleet-section-inner">
-    <p class="section-label">Our Fleet</p>
-    <h2 class="section-title" style="margin-bottom:0;">Private vehicles, always black.</h2>
+    <p class="section-label"><span data-lang="pt">Nossa Frota</span><span data-lang="en" class="on">Our Fleet</span></p>
+    <h2 class="section-title" style="margin-bottom:0;"><span data-lang="pt">Veículos privativos, sempre pretos.</span><span data-lang="en" class="on">Private vehicles, always black.</span></h2>
 
     <!-- Carros de passeio -->
-    <p class="fleet-group-label">Passenger Cars</p>
+    <p class="fleet-group-label"><span data-lang="pt">Carros de Passeio</span><span data-lang="en" class="on">Passenger Cars</span></p>
     <div class="fleet-grid-2">
 
       <div class="fleet-card">
@@ -287,10 +288,10 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
           </div>
         </div>
         <div class="fleet-card-body">
-          <p class="fleet-card-type">Car</p>
+          <p class="fleet-card-type"><span data-lang="pt">Carro</span><span data-lang="en" class="on">Car</span></p>
           <p class="fleet-card-name">Toyota Corolla</p>
-          <p class="fleet-card-services">Airport Transfer · 5h Daily · 10h Daily · Interstate Transfer</p>
-          <p class="fleet-card-specs">2 passengers · 2 bags</p>
+          <p class="fleet-card-services"><span data-lang="pt">Transfer Aeroporto · Diária 5h · Diária 10h · Transfer Interestadual</span><span data-lang="en" class="on">Airport Transfer · 5h Daily · 10h Daily · Interstate Transfer</span></p>
+          <p class="fleet-card-specs"><span data-lang="pt">2 passageiros · 2 malas</span><span data-lang="en" class="on">2 passengers · 2 bags</span></p>
           <div class="fleet-card-divider"></div>
           <div class="fleet-card-footer">
             <span class="fleet-card-price">From R$ 300</span>
@@ -310,10 +311,10 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
           </div>
         </div>
         <div class="fleet-card-body">
-          <p class="fleet-card-type">SUV</p>
+          <p class="fleet-card-type"><span data-lang="pt">SUV</span><span data-lang="en" class="on">SUV</span></p>
           <p class="fleet-card-name">Mitsubishi Outlander</p>
-          <p class="fleet-card-services">Airport Transfer · 5h Daily · 10h Daily · Interstate Transfer</p>
-          <p class="fleet-card-specs">3 passengers · 2 bags</p>
+          <p class="fleet-card-services"><span data-lang="pt">Transfer Aeroporto · Diária 5h · Diária 10h · Transfer Interestadual</span><span data-lang="en" class="on">Airport Transfer · 5h Daily · 10h Daily · Interstate Transfer</span></p>
+          <p class="fleet-card-specs"><span data-lang="pt">3 passageiros · 2 malas</span><span data-lang="en" class="on">3 passengers · 2 bags</span></p>
           <div class="fleet-card-divider"></div>
           <div class="fleet-card-footer">
             <span class="fleet-card-price">From R$ 500</span>
@@ -325,7 +326,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
     </div><!-- end fleet-grid-2 -->
 
     <!-- Vans coletivas -->
-    <p class="fleet-group-label" style="margin-top:40px;">Vans · Group Transport</p>
+    <p class="fleet-group-label" style="margin-top:40px;"><span data-lang="pt">Vans · Transporte em Grupo</span><span data-lang="en" class="on">Vans · Group Transport</span></p>
     <div class="fleet-grid">
 
       <div class="fleet-card">
@@ -336,8 +337,8 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
         <div class="fleet-card-body">
           <p class="fleet-card-type">Van</p>
           <p class="fleet-card-name">Renault Master</p>
-          <p class="fleet-card-services">Airport Transfer · 6h Daily · 10h Daily · Events</p>
-          <p class="fleet-card-specs">14 passengers · 6 bags</p>
+          <p class="fleet-card-services"><span data-lang="pt">Transfer Aeroporto · Diária 6h · Diária 10h · Eventos</span><span data-lang="en" class="on">Airport Transfer · 6h Daily · 10h Daily · Events</span></p>
+          <p class="fleet-card-specs"><span data-lang="pt">14 passageiros · 6 malas</span><span data-lang="en" class="on">14 passengers · 6 bags</span></p>
           <div class="fleet-card-divider"></div>
           <div class="fleet-card-footer">
             <span class="fleet-card-price">From R$ 850</span>
@@ -355,7 +356,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
           <p class="fleet-card-type">Van</p>
           <p class="fleet-card-name">Mercedes Sprinter</p>
           <p class="fleet-card-services">Airport Transfer · 6h Daily · 10h Daily · Events</p>
-          <p class="fleet-card-specs">19 passengers · 8 bags</p>
+          <p class="fleet-card-specs"><span data-lang="pt">19 passageiros · 8 malas</span><span data-lang="en" class="on">19 passengers · 8 bags</span></p>
           <div class="fleet-card-divider"></div>
           <div class="fleet-card-footer">
             <span class="fleet-card-price">From R$ 1.000</span>
@@ -369,8 +370,8 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 </div>
 
 <div class="section">
-  <p class="section-label">Getting Around Rio</p>
-  <h2 class="section-title">Private Transport</h2>
+  <p class="section-label"><span data-lang="pt">Como se Locomover pelo Rio</span><span data-lang="en" class="on">Getting Around Rio</span></p>
+  <h2 class="section-title"><span data-lang="pt">Transporte Privativo</span><span data-lang="en" class="on">Private Transport</span></h2>
 
   <div class="list">
     <div class="list-item">
@@ -378,33 +379,33 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
       </div>
       <div class="list-body">
-        <p class="list-tag">Included · All Packages</p>
-        <p class="list-title">Airport Arrival Transfer</p>
-        <p class="list-desc">Private pickup at Galeão or Santos Dumont Airport, with direct transfer to your accommodation. Our team will be waiting with a name sign.</p>
+        <p class="list-tag"><span data-lang="pt">Incluído · Todos os Pacotes</span><span data-lang="en" class="on">Included · All Packages</span></p>
+        <p class="list-title"><span data-lang="pt">Transfer de Chegada</span><span data-lang="en" class="on">Airport Arrival Transfer</span></p>
+        <p class="list-desc"><span data-lang="pt">Busca privativa no Aeroporto do Galeão ou Santos Dumont, com transfer direto para a sua acomodação. Nossa equipe estará esperando com um cartaz com o seu nome.</span><span data-lang="en" class="on">Private pickup at Galeão or Santos Dumont Airport, with direct transfer to your accommodation. Our team will be waiting with a name sign.</span></p>
       </div>
-      <span class="list-badge">Included</span>
+      <span class="list-badge"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></span>
     </div>
     <div class="list-item">
       <div class="list-icon">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
       </div>
       <div class="list-body">
-        <p class="list-tag">Included · All Packages</p>
-        <p class="list-title">Airport Departure Transfer</p>
-        <p class="list-desc">Private transport from your accommodation back to the airport at the end of your stay. We handle the logistics so you enjoy every last minute.</p>
+        <p class="list-tag"><span data-lang="pt">Incluído · Todos os Pacotes</span><span data-lang="en" class="on">Included · All Packages</span></p>
+        <p class="list-title"><span data-lang="pt">Transfer de Partida</span><span data-lang="en" class="on">Airport Departure Transfer</span></p>
+        <p class="list-desc"><span data-lang="pt">Transporte privativo da sua acomodação até o aeroporto no encerramento da estadia. Cuidamos da logística para você aproveitar cada último minuto.</span><span data-lang="en" class="on">Private transport from your accommodation back to the airport at the end of your stay. We handle the logistics so you enjoy every last minute.</span></p>
       </div>
-      <span class="list-badge">Included</span>
+      <span class="list-badge"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></span>
     </div>
     <div class="list-item">
       <div class="list-icon">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M5 20h14a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0014.586 3H5a2 2 0 00-2 2v13a2 2 0 002 2z"/></svg>
       </div>
       <div class="list-body">
-        <p class="list-tag">All Packages</p>
-        <p class="list-title">Transfers for Events and Activities</p>
-        <p class="list-desc">Private round-trip transport to all scheduled activities — parties, tours, football matches, boat parties and more. No Uber, no stress.</p>
+        <p class="list-tag"><span data-lang="pt">Todos os Pacotes</span><span data-lang="en" class="on">All Packages</span></p>
+        <p class="list-title"><span data-lang="pt">Transfers para Eventos e Atividades</span><span data-lang="en" class="on">Transfers for Events and Activities</span></p>
+        <p class="list-desc"><span data-lang="pt">Transporte privativo de ida e volta para todas as atividades programadas — festas, passeios, jogos de futebol, festas no barco e muito mais. Sem Uber, sem estresse.</span><span data-lang="en" class="on">Private round-trip transport to all scheduled activities — parties, tours, football matches, boat parties and more. No Uber, no stress.</span></p>
       </div>
-      <span class="list-badge">Included</span>
+      <span class="list-badge"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></span>
     </div>
     <div class="list-item">
       <div class="list-icon">
@@ -412,8 +413,8 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       </div>
       <div class="list-body">
         <p class="list-tag">Premium</p>
-        <p class="list-title">Private Van Fleet</p>
-        <p class="list-desc">Air-conditioned private vans for groups of all sizes. Comfortable, punctual and guided by our local partners who know the city like the back of their hand.</p>
+        <p class="list-title"><span data-lang="pt">Frota de Vans Privativas</span><span data-lang="en" class="on">Private Van Fleet</span></p>
+        <p class="list-desc"><span data-lang="pt">Vans privativas climatizadas para grupos de todos os tamanhos. Confortáveis, pontuais e guiadas pelos nossos parceiros locais que conhecem a cidade como a palma da mão.</span><span data-lang="en" class="on">Air-conditioned private vans for groups of all sizes. Comfortable, punctual and guided by our local partners who know the city like the back of their hand.</span></p>
       </div>
       <span class="list-badge">Premium</span>
     </div>
@@ -422,9 +423,9 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z"/></svg>
       </div>
       <div class="list-body">
-        <p class="list-tag">Diamond Edition</p>
-        <p class="list-title">Helicopter Transfers</p>
-        <p class="list-desc">For Diamond guests, helicopter transfers are available for a unique experience in Rio — see the city from above and arrive in style.</p>
+        <p class="list-tag"><span data-lang="pt">Edição Diamond</span><span data-lang="en" class="on">Diamond Edition</span></p>
+        <p class="list-title"><span data-lang="pt">Transfers de Helicóptero</span><span data-lang="en" class="on">Helicopter Transfers</span></p>
+        <p class="list-desc"><span data-lang="pt">Para hóspedes Diamond, transfers de helicóptero estão disponíveis para uma experiência única no Rio — veja a cidade de cima e chegue com estilo.</span><span data-lang="en" class="on">For Diamond guests, helicopter transfers are available for a unique experience in Rio — see the city from above and arrive in style.</span></p>
       </div>
       <span class="list-badge">Diamond</span>
     </div>
@@ -432,65 +433,65 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 
   <div class="note-bar">
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-    <p>Airport transfer with reception — a GOAT representative meets you at arrivals — is included in all packages. Not available as a standalone service.</p>
+    <p><span data-lang="pt">O transfer com recepção no aeroporto — um representante GOAT recebe você no desembarque — está incluído em todos os pacotes. Não disponível como serviço avulso.</span><span data-lang="en" class="on">Airport transfer with reception — a GOAT representative meets you at arrivals — is included in all packages. Not available as a standalone service.</span></p>
   </div>
 </div>
 
 
 <div class="customize-section">
 <div class="customize-wrap">
-  <p class="customize-eyebrow">Customize Your Experience</p>
-  <h2 class="customize-title">Included and available on request</h2>
+  <p class="customize-eyebrow"><span data-lang="pt">Personalize sua Experiência</span><span data-lang="en" class="on">Customize Your Experience</span></p>
+  <h2 class="customize-title"><span data-lang="pt">Incluído e disponível sob pedido</span><span data-lang="en" class="on">Included and available on request</span></h2>
   <div class="customize-grid">
     <div class="customize-panel">
-      <p class="customize-panel-label">Included</p>
-      <h3 class="customize-panel-title">Everything essential</h3>
+      <p class="customize-panel-label"><span data-lang="pt">Incluído</span><span data-lang="en" class="on">Included</span></p>
+      <h3 class="customize-panel-title"><span data-lang="pt">Tudo o que é essencial</span><span data-lang="en" class="on">Everything essential</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Private vehicle with professional driver</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Veículo privativo com motorista profissional</span><span data-lang="en" class="on">Private vehicle with professional driver</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluído em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Door-to-door service</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Serviço porta a porta</span><span data-lang="en" class="on">Door-to-door service</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluído em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Bottled water on board</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Cold bottled water available throughout your transfer or daily hire.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Água mineral a bordo</span><span data-lang="en" class="on">Bottled water on board</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Água mineral gelada disponível durante todo o transfer ou diária contratada.</span><span data-lang="en" class="on">Cold bottled water available throughout your transfer or daily hire.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Flight and schedule monitoring</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">Included in all GOAT experiences. Contact us for more details.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Monitoramento de voo e horários</span><span data-lang="en" class="on">Flight and schedule monitoring</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Incluído em todas as experiências GOAT. Entre em contato para mais detalhes.</span><span data-lang="en" class="on">Included in all GOAT experiences. Contact us for more details.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Airport reception (packages only)</span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
-          <div class="customize-item-desc">A GOAT representative meets you at arrivals with a name sign, assists with luggage and accompanies you directly to your vehicle. Included exclusively for <span class="notranslate" translate="no">GOAT Package</span> subscribers.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Recepção no aeroporto (somente pacotes)</span><span data-lang="en" class="on">Airport reception (packages only)</span></span><button class="customize-toggle check-toggle" aria-expanded="false">&#10003;</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Um representante GOAT recebe você no desembarque com um cartaz com seu nome, auxilia com as bagagens e acompanha você diretamente até o veículo. Incluído exclusivamente para assinantes do <span class="notranslate" translate="no">GOAT Package</span>.</span><span data-lang="en" class="on">A GOAT representative meets you at arrivals with a name sign, assists with luggage and accompanies you directly to your vehicle. Included exclusively for <span class="notranslate" translate="no">GOAT Package</span> subscribers.</span></div>
         </li>
       </ul>
     </div>
     <div class="customize-panel">
-      <p class="customize-panel-label">On Request</p>
-      <h3 class="customize-panel-title">Customise as you like</h3>
+      <p class="customize-panel-label"><span data-lang="pt">Sob Pedido</span><span data-lang="en" class="on">On Request</span></p>
+      <h3 class="customize-panel-title"><span data-lang="pt">Personalize como quiser</span><span data-lang="en" class="on">Customise as you like</span></h3>
       <ul class="customize-list">
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Child safety seat</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Certified safety seat installed and ready for your transfer. Please provide the child's age and weight when booking.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Cadeirinha para criança</span><span data-lang="en" class="on">Child safety seat</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Cadeirinha de segurança certificada instalada e pronta para o seu transfer. Informe a idade e o peso da criança ao fazer a reserva.</span><span data-lang="en" class="on">Certified safety seat installed and ready for your transfer. Please provide the child's age and weight when booking.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Customised itinerary with multiple stops</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Create a full itinerary with multiple stops around Rio — GOAT-guided, driven to your schedule.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Roteiro personalizado com múltiplas paradas</span><span data-lang="en" class="on">Customised itinerary with multiple stops</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Monte um roteiro completo com múltiplas paradas pelo Rio — guiado pela GOAT, no seu próprio ritmo.</span><span data-lang="en" class="on">Create a full itinerary with multiple stops around Rio — GOAT-guided, driven to your schedule.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Dedicated greeter with personalised sign</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Upgrade the reception with a dedicated greeter holding a personalised sign — ideal for VIP arrivals or large groups.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Recepcionista dedicado com cartaz personalizado</span><span data-lang="en" class="on">Dedicated greeter with personalised sign</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Eleve a recepção com um recepcionista dedicado segurando um cartaz personalizado — ideal para chegadas VIP ou grandes grupos.</span><span data-lang="en" class="on">Upgrade the reception with a dedicated greeter holding a personalised sign — ideal for VIP arrivals or large groups.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Upgrade to van or premium vehicle</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Upgrade to a larger or premium vehicle — more comfort, luggage space or greater group capacity.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Upgrade para van ou veículo premium</span><span data-lang="en" class="on">Upgrade to van or premium vehicle</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Faça upgrade para um veículo maior ou premium — mais conforto, espaço para bagagem ou maior capacidade para o grupo.</span><span data-lang="en" class="on">Upgrade to a larger or premium vehicle — more comfort, luggage space or greater group capacity.</span></div>
         </li>
         <li class="customize-item customize-expandable">
-          <div class="customize-item-top" onclick="toggleCustomize(this)"><span>Night transfers</span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
-          <div class="customize-item-desc">Transfers after 10pm available on request. Night rate applicable — confirm at the time of booking.</div>
+          <div class="customize-item-top" onclick="toggleCustomize(this)"><span><span data-lang="pt">Transfers noturnos</span><span data-lang="en" class="on">Night transfers</span></span><button class="customize-toggle plus-toggle" aria-expanded="false">+</button></div>
+          <div class="customize-item-desc"><span data-lang="pt">Transfers após as 22h disponíveis sob pedido. Taxa noturna aplicável — confirme no momento da reserva.</span><span data-lang="en" class="on">Transfers after 10pm available on request. Night rate applicable — confirm at the time of booking.</span></div>
         </li>
       </ul>
     </div>
@@ -499,9 +500,9 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
 </div>
 
 <div class="cta-bar">
-  <h2>Transport sorted.</h2>
-  <p>Focus on the experience — we handle every journey from start to finish.</p>
-  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'">See Packages</button>
+  <h2><span data-lang="pt">Transporte resolvido.</span><span data-lang="en" class="on">Transport sorted.</span></h2>
+  <p><span data-lang="pt">Foque na experiência — cuidamos de cada trajeto do início ao fim.</span><span data-lang="en" class="on">Focus on the experience — we handle every journey from start to finish.</span></p>
+  <button class="cta-btn" onclick="window.location.href='index.html#pacotes'"><span data-lang="pt">Ver Pacotes</span><span data-lang="en" class="on">See Packages</span></button>
 </div>
 
 <script>
@@ -540,6 +541,18 @@ function toggleCustomize(top){
 </script>
 <script>
 (function(){var n=document.querySelector("nav");if(!n)return;window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>80);},{passive:true});})();
+</script>
+<script>
+(function(){
+  function applyLang(lang){
+    document.querySelectorAll('[data-lang]').forEach(function(el){
+      el.classList.toggle('on', el.getAttribute('data-lang')===lang);
+    });
+  }
+  var saved;
+  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
+  applyLang(saved||'en');
+})();
 </script>
 </body>
 </html>
