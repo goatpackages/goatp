@@ -1478,6 +1478,17 @@ nav { background: transparent !important; }
   section { padding: 56px 20px !important; }
   .fgroup input, .fgroup select, .fgroup textarea { font-size: 16px !important; }
 }
+
+/* ─── GOOGLE TRANSLATE ─── */
+.goog-te-banner-frame,.goog-te-gadget,.goog-te-balloon-frame{display:none!important;}
+body{top:0!important;}
+.skiptranslate{display:none!important;}
+/* ─── LANG SELECTOR ─── */
+.lang-selector{display:flex;align-items:center;gap:0;}
+.lang-sel-btn{background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.5);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;padding:4px 7px;font-weight:600;font-family:inherit;transition:color 0.2s;border-bottom:1px solid transparent;}
+.lang-sel-btn:hover{color:rgba(255,255,255,0.85);}
+.lang-sel-btn.active{color:#fff;border-bottom-color:#fff;}
+.lang-sel-divider{color:rgba(255,255,255,0.2);font-size:9px;user-select:none;}
 </style>
 </head>
 <body>
@@ -1499,6 +1510,7 @@ nav { background: transparent !important; }
   <button class="nav-cta" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
     <span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span><span data-lang="fr">Réserver</span><span data-lang="es">Reservar</span>
   </button>
+  <div class="lang-selector"><button class="lang-sel-btn" id="btn-pt" onclick="selectLang('pt')">PT</button><span class="lang-sel-divider">|</span><button class="lang-sel-btn" id="btn-es" onclick="selectLang('es')">ES</button><span class="lang-sel-divider">|</span><button class="lang-sel-btn" id="btn-fr" onclick="selectLang('fr')">FR</button></div>
   <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -1533,8 +1545,9 @@ nav { background: transparent !important; }
 <section class="hero" style="padding:0 48px 80px">
   <div class="hero-slides" id="heroSlides">
     <div class="hero-slide active" style="background-image:url('pao-de-acucar-sunset.png'); background-position:center 40%"></div>
+    <div class="hero-slide" style="background-image:url('fogos-cristo.png'); background-position:center 40%"></div>
     <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1775958489123-2101d2be03d4?w=1400&q=80'); background-position:center 30%"></div>
-    <div class="hero-slide" style="background-image:url('morro-dois-irmaos.jpg'); background-position:center 40%"></div>
+
     <div class="hero-slide" style="background-image:url('morro_dois_irmaos_cropped.png'); background-position:center 40%"></div>
   </div>
   <video class=hero-bg-video autoplay muted loop playsinline preload="auto">
@@ -2244,7 +2257,7 @@ function setLang(lang) {
 }
 
 // init PT as default language on page load
-document.addEventListener('DOMContentLoaded', function(){ setLang('en'); });
+document.addEventListener('DOMContentLoaded', function(){ setLang('pt'); });
 
 // ─── LIGHTBOX ───
 var lbGalleries = {
@@ -3132,7 +3145,7 @@ function initCurrency() {
     .catch(function() { updatePreçoDisplays(); });
 }
 
-document.addEventListener('DOMContentLoaded', function() { setLang('en'); initCurrency(); });
+document.addEventListener('DOMContentLoaded', function() { setLang('pt'); initCurrency(); });
 
 // Swipe down para fechar carrinho, checkout e modais no celular
 function addSwipeToClose(elOrId, closeFn) {
@@ -3380,7 +3393,7 @@ document.addEventListener('DOMContentLoaded', function() {
     '</span>' +
     '</div></div>';
   footer.insertAdjacentHTML('beforeend', linksHtml);
-  setLang('en');
+  setLang('pt');
 });
 var STRIPE_LINKS = {
   'PLUS EDITION': 'https://buy.stripe.com/9B600c4797oYfVh6rh2Ry07',
