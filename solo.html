@@ -340,9 +340,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       el.classList.toggle('on', el.getAttribute('data-lang')===lang);
     });
   }
-  var saved;
-  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
-  applyLang(saved||'en');
+  applyLang('en');
 })();
 </script>
 </body>

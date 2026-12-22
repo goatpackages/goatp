@@ -2259,7 +2259,7 @@ function setLang(lang) {
 }
 
 // init PT as default language on page load
-document.addEventListener('DOMContentLoaded', function(){ setLang('pt'); });
+document.addEventListener('DOMContentLoaded', function(){ setLang('en'); });
 
 // ─── LIGHTBOX ───
 var lbGalleries = {
@@ -2976,9 +2976,6 @@ modalEl.addEventListener('touchend', function(e) {
   <div class="checkout-modal">
     <button class="checkout-close" onclick="closeCheckout()">✕</button>
 
-    <div style="text-align:center; margin-bottom:24px;">
-      <img src="GOAT_Concierge_logo_exato.png" alt="GOAT Concierge" style="width:180px; max-width:70%; opacity:0.92;">
-    </div>
     <p class="checkout-eyebrow"><span class="notranslate" translate="no">G.O.A.T Packages</span></p>
     <h2 class="checkout-title">
       <span data-lang="pt">Reserva Privada</span>
@@ -3150,7 +3147,7 @@ function initCurrency() {
     .catch(function() { updatePreçoDisplays(); });
 }
 
-document.addEventListener('DOMContentLoaded', function() { setLang('pt'); initCurrency(); });
+document.addEventListener('DOMContentLoaded', function() { setLang('en'); initCurrency(); });
 
 // Swipe down para fechar carrinho, checkout e modais no celular
 function addSwipeToClose(elOrId, closeFn) {
@@ -3398,7 +3395,7 @@ document.addEventListener('DOMContentLoaded', function() {
     '</span>' +
     '</div></div>';
   footer.insertAdjacentHTML('beforeend', linksHtml);
-  setLang('pt');
+  setLang('en');
 });
 var STRIPE_LINKS = {
   'PLUS EDITION': 'https://buy.stripe.com/9B600c4797oYfVh6rh2Ry07',

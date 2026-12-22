@@ -384,9 +384,9 @@ function toggleCustomize(top){
       el.classList.toggle('on', el.getAttribute('data-lang')===lang);
     });
   }
-  var saved;
-  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
-  applyLang(saved||'en');
+  
+  
+  applyLang('en');
 })();
 </script>
 </body>

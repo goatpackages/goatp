@@ -151,7 +151,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       <img class="feat-img" src="residencia-plus.png" alt="Residence">
     </div>
     <div class="feature-card">
-      <p class="feature-tag">Residência · Santa Teresa</p>
+      <p class="feature-tag">Residence · Santa Teresa</p>
       <h3 class="feature-title">22 Private Suites. One Central Pool.</h3>
       <ul class="feature-list">
         <li>Exclusive accommodation in Santa Teresa, Rio's Historic Quarter</li>
@@ -301,7 +301,7 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
         <span class="price-amount">$1,190</span><span class="price-currency">USD</span>
       </div>
       <p class="price-per">per person</p>
-      <p class="price-nights">· 7 noites</p>
+      <p class="price-nights">· 7 nights</p>
       <button class="price-btn" onclick="window.open('https://wa.me/5521995413306?text=Hi%2C%20I%27d%20like%20to%20book%20the%20GOAT%20Friends%20package.', '_blank')"><span data-lang="pt">Reservar</span><span data-lang="en" class="on">Book Now</span></button>
     </div>
   </div>
@@ -322,9 +322,9 @@ nav.scrolled{background:rgba(0,0,0,0.78)!important;backdrop-filter:blur(14px);-w
       el.classList.toggle('on', el.getAttribute('data-lang')===lang);
     });
   }
-  var saved;
-  try{ saved=localStorage.getItem('goat_lang'); }catch(e){}
-  applyLang(saved||'en');
+  
+  
+  applyLang('en');
 })();
 </script>
 </body>
