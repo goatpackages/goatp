@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- HOME -->
+  <url>
+    <loc>https://www.goatpackages.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- PACKAGES HUB -->
+  <url>
+    <loc>https://www.goatpackages.com/packages/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/packages/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/packages/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/packages/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/packages/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/packages/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- GOAT PLUS -->
+  <url>
+    <loc>https://www.goatpackages.com/packages/plus/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/packages/plus/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/packages/plus/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/packages/plus/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/packages/plus/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/packages/plus/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- GOAT PLUS EXPRESS -->
+  <url>
+    <loc>https://www.goatpackages.com/packages/plus-express/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/packages/plus-express/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/packages/plus-express/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/packages/plus-express/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/packages/plus-express/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/packages/plus-express/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- GOAT PLATINUM -->
+  <url>
+    <loc>https://www.goatpackages.com/packages/platinum/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/packages/platinum/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/packages/platinum/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/packages/platinum/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/packages/platinum/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/packages/platinum/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- GOAT DIAMOND -->
+  <url>
+    <loc>https://www.goatpackages.com/packages/diamond/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/packages/diamond/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/packages/diamond/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/packages/diamond/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/packages/diamond/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/packages/diamond/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- ACCOMMODATION -->
+  <url>
+    <loc>https://www.goatpackages.com/stays.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/stays.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/stays.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/stays.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/stays.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/stays.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- EXPERIENCES -->
+  <url>
+    <loc>https://www.goatpackages.com/experiences.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/experiences.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/experiences.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/experiences.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/experiences.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/experiences.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- PARTIES -->
+  <url>
+    <loc>https://www.goatpackages.com/parties.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/parties.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/parties.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/parties.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/parties.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/parties.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- CONCIERGE -->
+  <url>
+    <loc>https://www.goatpackages.com/concierge.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/concierge.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/concierge.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/concierge.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/concierge.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/concierge.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- TRANSPORT -->
+  <url>
+    <loc>https://www.goatpackages.com/transport.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/transport.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/transport.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/transport.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/transport.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/transport.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- FOOTBALL -->
+  <url>
+    <loc>https://www.goatpackages.com/football.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goatpackages.com/football.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.goatpackages.com/football.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.goatpackages.com/football.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goatpackages.com/football.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goatpackages.com/football.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- EXPERIENCE SUB-PAGES -->
+  <url>
+    <loc>https://www.goatpackages.com/pao-de-acucar.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.goatpackages.com/cristo-redentor.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.goatpackages.com/morro-dois-irmaos.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.goatpackages.com/pedra-da-gavea.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.goatpackages.com/pedra-do-telegrafo.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.goatpackages.com/favela-tour.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.goatpackages.com/helicopter.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.goatpackages.com/trilhas.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+</urlset>
